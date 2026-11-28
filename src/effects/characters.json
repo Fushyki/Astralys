@@ -23298,6 +23298,11 @@
         "reaction": "stellarconduct",
         "talent": "normal",
         "label": "Gradient Detonation Stellar-Conduct DMG"
+      },
+      {
+        "reaction": "stellarconduct",
+        "talent": "skill",
+        "label": "Steady State Core DMG (Beacon Consumed)"
       }
     ],
     "pointMoves": [],

@@ -153,3 +153,12 @@ Corrigidos antes (#46, #47): Zibai, Illuga, Skirk, Mavuika.
 | Linnea | 11/11 |  | 8/11 (3 diferem) |
 | Nicole | 9/9 |  | 0/9 (9 diferem) |
 | Valeriy | 11/11 |  | 10/13 (1 diferem) (2 sem par) |
+
+## Varredura de 28/11/2026 (mesmo commit do GO)
+Publicado: Mualani (Mordida do Tubarão com acúmulos, #78); Kokomi A4, Albedo A1, Jahoda A1 Pyro, Lohen Will to Win, Nefer Véus e Vesna A1; golpes
+novos do Beidou (contra-ataque com 1 e 2 golpes) e do Mitya (Beacon consumido).
+No branch `go-motor`, aguardando aprovação (motor): multiplicador em golpe Estelar/Lunar (Vesna, Nefer), Lauma por Verdant Dew, Vodyanitsa
+multiplicando o dano base.
+Falta: bônus em % só em certos golpes sem janela (Furina A4, Alhaitham Rush, Nahida A4); Iansan receber o próprio ATK quando em campo; Venti
+Windsunder e Razor Soul Companion (% do Normal); Nefer C6; conferir Kinich, Varka, Raiden, Sigewinne, Navia, Cyno, Illuga, resíduo do Lohen
+e as diferenças de C6.

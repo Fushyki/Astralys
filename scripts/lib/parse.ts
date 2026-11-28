@@ -184,11 +184,13 @@ const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
 
 /**
  * Golpes que o jogo tem e o Lunaris só lista em partes: soma das escalas de outras linhas do mesmo talento (`[rótulo, vezes]`).
- * Fonte: ficha do Genshin Optimizer (Mualani: base + acúmulos de Impulso da Onda + adicional da Mordida do Tubarão Gigante).
+ * Fonte: fichas do Genshin Optimizer (Mualani: base + Impulso da Onda; Beidou: base + bônus por golpe recebido; Mitya: linha de consumo).
  */
 const MUALANI_BITE = "Sharky's Bite Base DMG";
 const MUALANI_WAVE = 'Wave Momentum DMG Bonus';
 export const DERIVED_MOVES: Record<string, { talent: Talent; label: string; labelPt: string; parts: [string, number][] }[]> = {
+  Beidou: [1, 2].map((n) => ({ talent: 'skill' as const, label: `Tidecaller DMG (${n} Hit${n > 1 ? 's' : ''} Taken)`, labelPt: `Dano do Contra-Ataque (${n} golpe${n > 1 ? 's' : ''} recebido${n > 1 ? 's' : ''})`, parts: [['Base DMG', 1], ['DMG Bonus on Hit Taken', n]] as [string, number][] })),
+  Mitya: [{ talent: 'skill', label: 'Steady State Core DMG (Beacon Consumed)', labelPt: 'Dano de Núcleo Homeoestável que Consumiu Sinalizadores', parts: [['Steady State Core Gradient Beacon Consumption DMG', 1]] }],
   Mualani: [
     { talent: 'skill', label: "Sharky's Bite DMG (1 Wave Momentum)", labelPt: 'Dano da Mordida do Tubarão (1 acúmulo)', parts: [[MUALANI_BITE, 1], [MUALANI_WAVE, 1]] },
     { talent: 'skill', label: "Sharky's Bite DMG (2 Wave Momentum)", labelPt: 'Dano da Mordida do Tubarão (2 acúmulos)', parts: [[MUALANI_BITE, 1], [MUALANI_WAVE, 2]] },

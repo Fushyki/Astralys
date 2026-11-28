@@ -49,7 +49,7 @@ export const EXTRA_SPECIAL: Record<string, KitSpecialMove[]> = {
     { talent: 'burst', label: 'Stellar-Conduct Ice Javelin Single Strike DMG', ...SC },
     { talent: 'burst', label: 'Stellar Swirl Ice Javelin Single Strike DMG', ...SS },
   ],
-  Mitya: [{ talent: 'normal', label: 'Gradient Detonation Stellar-Conduct DMG', ...SC }],
+  Mitya: [{ talent: 'normal', label: 'Gradient Detonation Stellar-Conduct DMG', ...SC }, { talent: 'skill', label: 'Steady State Core DMG (Beacon Consumed)', ...SC }],
 };
 
 const travelerCryo = (who: string): BuffCuration[] => [

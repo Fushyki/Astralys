@@ -92,6 +92,7 @@ export const CHARACTERS_2: Record<string, BuffCuration[]> = {
     { id: 'c2', label: 'Yoimiya C2', src: 'const2', scope: 'self', timed: true, stats: { dmgPct: { p: 0 } }, expect: 'gain a 25% Pyro DMG Bonus', note: '+25% de DMG Pyro por 6 s depois de um acerto crítico Pyro: ligue nas janelas.' },
   ],
   'Sangonomiya Kokomi': [
+    { id: 'a4', label: 'Kokomi A4', src: 'p2', scope: 'self', timed: false, flat: [{ name: 'Normal e Carregado pelo Bônus de Cura', sourceStat: 'HP', perPoint: { p: 0, x: 0.25 }, hitTypes: ['normal', 'charged'] }], expect: 'based on 15% of her Healing Bonus', note: 'Dentro do Supremo, Normal e Carregado somam 15% do Bônus de Cura dela × HP máximo; entram os 25% de nascença (3,75% do HP). O Bônus de Cura de artefato não entra.' },
     { id: 'c6', label: 'Kokomi C6', src: 'const6', scope: 'self', timed: true, stats: { dmgPct: { p: 1 } }, expect: 'gains a 40% Hydro DMG Bonus', note: '+40% de DMG Hydro por 4 s quando Normal/Carregado curam alguém com 80% de HP ou mais: ligue nas janelas.' },
   ],
   'Kujou Sara': [

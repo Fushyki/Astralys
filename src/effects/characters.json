@@ -3361,6 +3361,42 @@
         "note": "+125 de Maestria da equipe por 10 s depois do Supremo: a janela nasce sozinha."
       },
       {
+        "id": "a1",
+        "label": "Albedo A1",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "onlyLabels": [
+          "Transient Blossom DMG"
+        ],
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {
+            "skill": 0.25
+          },
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "+25% de DMG das Transient Blossoms contra inimigo com menos de 50% de HP: ligue na janela."
+      },
+      {
         "id": "c1",
         "label": "Albedo C1",
         "minConstellation": 1,
@@ -10773,6 +10809,25 @@
     "appliesToSelf": false,
     "buffs": [
       {
+        "id": "a4",
+        "label": "Kokomi A4",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "flat": [
+          {
+            "name": "Normal e Carregado pelo Bônus de Cura",
+            "sourceStat": "HP",
+            "perPoint": 0.0375,
+            "hitTypes": [
+              "normal",
+              "charged"
+            ]
+          }
+        ],
+        "note": "Dentro do Supremo, Normal e Carregado somam 15% do Bônus de Cura dela × HP máximo; entram os 25% de nascença (3,75% do HP). O Bônus de Cura de artefato não entra."
+      },
+      {
         "id": "c6",
         "label": "Kokomi C6",
         "minConstellation": 6,
@@ -17783,6 +17838,174 @@
     "appliesToSelf": false,
     "buffs": [
       {
+        "id": "pp",
+        "moveMult": {
+          "labels": [
+            "Phantasm Performance 1-Hit DMG (Nefer)",
+            "Phantasm Performance 2-Hit DMG (Nefer)"
+          ],
+          "extra": 0.24
+        },
+        "label": "Nefer A1: Phantasm por Véu",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "team": {
+          "moonsign": 2
+        },
+        "flat": [],
+        "stacks": {
+          "max": 3,
+          "unit": "stacks de Véu da Falsidade"
+        },
+        "note": "Os golpes da própria Nefer no Phantasm Performance causam +8% do dano original por Véu (3 stacks). Os das Shades não entram."
+      },
+      {
+        "id": "ppc2",
+        "moveMult": {
+          "labels": [
+            "Phantasm Performance 1-Hit DMG (Nefer)",
+            "Phantasm Performance 2-Hit DMG (Nefer)"
+          ],
+          "extra": 0.4
+        },
+        "label": "Nefer C2: Phantasm por Véu",
+        "minConstellation": 2,
+        "scope": "self",
+        "timed": false,
+        "replaces": "pp",
+        "team": {
+          "moonsign": 2
+        },
+        "flat": [],
+        "stacks": {
+          "max": 5,
+          "unit": "stacks de Véu da Falsidade"
+        },
+        "note": "Com a C2 o limite é 5 Véus: até 140% do dano original."
+      },
+      {
+        "id": "veils",
+        "label": "Nefer: Supremo por Véu",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {
+            "burst": 3
+          },
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "moonsign": 2
+        },
+        "level": {
+          "talent": "burst",
+          "table": [
+            0.13,
+            0.16,
+            0.19,
+            0.22,
+            0.25,
+            0.28,
+            0.31,
+            0.34,
+            0.37,
+            0.4,
+            0.43,
+            0.46,
+            0.49,
+            0.52,
+            0.55
+          ]
+        },
+        "flat": [],
+        "stacks": {
+          "max": 3,
+          "unit": "Véus consumidos no Supremo"
+        },
+        "note": "Bônus de DMG do Supremo por Véu consumido (linha \"DMG Bonus\" do Supremo)."
+      },
+      {
+        "id": "veilsc2",
+        "label": "Nefer C2: Supremo por Véu",
+        "minConstellation": 2,
+        "scope": "self",
+        "timed": false,
+        "replaces": "veils",
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {
+            "burst": 5
+          },
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "moonsign": 2
+        },
+        "level": {
+          "talent": "burst",
+          "table": [
+            0.13,
+            0.16,
+            0.19,
+            0.22,
+            0.25,
+            0.28,
+            0.31,
+            0.34,
+            0.37,
+            0.4,
+            0.43,
+            0.46,
+            0.49,
+            0.52,
+            0.55
+          ]
+        },
+        "flat": [],
+        "stacks": {
+          "max": 5,
+          "unit": "Véus consumidos no Supremo"
+        },
+        "note": "Com a C2, até 5 Véus."
+      },
+      {
         "id": "a0",
         "label": "Nefer: base do Lunar-Florescer",
         "minConstellation": 0,
@@ -18005,7 +18228,7 @@
       {
         "src": "const2",
         "kind": "partial",
-        "note": "A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance com até 140% do dano original não entra (depende dos stacks de Veil of Falsehood)."
+        "note": "A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra nos golpes da própria Nefer, não nos das Shades."
       },
       {
         "src": "p1",
@@ -18426,6 +18649,31 @@
     "em": 0,
     "appliesToSelf": false,
     "buffs": [
+      {
+        "id": "a1",
+        "moveMult": {
+          "labels": [
+            "Purrsonal Coordinated Assistance Robot DMG"
+          ],
+          "extra": 0.3
+        },
+        "label": "Jahoda A1 (Pyro)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "flat": [],
+        "stacks": {
+          "max": 2,
+          "unit": "Pyro é o elemento mais numeroso (0 = não; 1 ou 2 = sim)",
+          "table": [
+            0,
+            1,
+            1
+          ],
+          "default": 0
+        },
+        "note": "Com Pyro como elemento mais numeroso, os robôs causam 130% do dano: escolha 1."
+      },
       {
         "id": "a4",
         "label": "Jahoda A4",
@@ -20110,6 +20358,89 @@
     "appliesToSelf": false,
     "buffs": [
       {
+        "id": "will",
+        "moveMult": {
+          "labels": [
+            "Etched Into Bone and Soul DMG",
+            "Skill DMG"
+          ],
+          "extra": 100
+        },
+        "label": "Lohen: Will to Win",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "level": {
+          "talent": "skill",
+          "table": [
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        },
+        "flat": [],
+        "stacks": {
+          "max": 5,
+          "unit": "blocos de 20 de Will to Win consumida (5 = 100)",
+          "default": 5
+        },
+        "note": "A habilidade especial e o Supremo causam +0,4% do dano original por ponto de Will to Win (limite 100, do Genshin Optimizer)."
+      },
+      {
+        "id": "willc1",
+        "moveMult": {
+          "labels": [
+            "Etched Into Bone and Soul DMG",
+            "Skill DMG"
+          ],
+          "extra": 300
+        },
+        "label": "Lohen C1: Will to Win",
+        "minConstellation": 1,
+        "scope": "self",
+        "timed": false,
+        "replaces": "will",
+        "level": {
+          "talent": "skill",
+          "table": [
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        },
+        "flat": [],
+        "stacks": {
+          "max": 15,
+          "unit": "blocos de 20 de Will to Win consumida (15 = 300)",
+          "default": 15
+        },
+        "note": "Com a C1 o limite de Will to Win vai a 300."
+      },
+      {
         "id": "a4",
         "label": "Lohen A4 (própria)",
         "minConstellation": 0,
@@ -20305,11 +20636,6 @@
         "note": "Pendente: Will to Win aumenta o dano da habilidade especial e do Supremo (0,4% por ponto), mas o texto não traz o limite de pontos; não entra."
       },
       {
-        "src": "const1",
-        "kind": "partial",
-        "note": "Pendente: limite de Will to Win x3 e ganho x5 dos aliados (sem o limite base no texto, não dá para calcular)."
-      },
-      {
         "src": "const4",
         "kind": "partial",
         "note": "Energia é informativa. Pendente: Supremo com Will to Win no máximo (sem o limite no texto)."
@@ -20328,6 +20654,11 @@
         "src": "p4",
         "kind": "partial",
         "note": "Hexerei: entra +40% de DMG de Normal e Carregado por 6 s (janela, 2 ou mais Hexerei). A condição de Will to Win em 50% do limite é você ligar a janela."
+      },
+      {
+        "src": "const1",
+        "kind": "partial",
+        "note": "Pendente: limite de Will to Win x3 e ganho x5 dos aliados (sem o limite base no texto, não dá para calcular)."
       },
       {
         "src": "const2",
@@ -23564,6 +23895,28 @@
     "em": 0,
     "appliesToSelf": false,
     "buffs": [
+      {
+        "id": "a1",
+        "moveMult": {
+          "labels": [
+            "Windborne Sword Lv. 2 Spirit Blade DMG",
+            "Windborne Sword Lv. 3 Spirit Blade DMG",
+            "Windborne Sword Lv. 3 Spirit Blade Final Hit DMG",
+            "Spirit Blade DMG"
+          ],
+          "extra": 0.6
+        },
+        "label": "Vesna A1: Spirit Blades",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "flat": [],
+        "stacks": {
+          "max": 6,
+          "unit": "stacks de Disciplinary Action"
+        },
+        "note": "Os Spirit Blades causam +10% do dano original por stack (até 6). As versões de Redemoinho Estelar ainda não recebem."
+      },
       {
         "id": "c2",
         "label": "Vesna C2",

@@ -219,6 +219,7 @@ const COMP = 'depende da composição do time ou de acúmulos, sem duração';
 /** Buffs de janela que o texto não limita no tempo: continuam com a janela do usuário. */
 export const CHARACTER_NO_WINDOW: Record<string, Record<string, string>> = {
   Mavuika: { c6def: STATE, c2anel: STATE },
+  Albedo: { a1: HP },
   Lyney: { c2: STATE },
   'Shikanoin Heizou': { c6: INSTANT, c6cd: INSTANT },
   'Hu Tao': { a4: HP },

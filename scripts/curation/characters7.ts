@@ -38,6 +38,7 @@ export const CHARACTERS_11: Record<string, BuffCuration[]> = {
     { id: 'c4', label: 'Ganyu C4', src: 'const4', scope: 'team', timed: true, stats: { dmgPct: { lit: 0.25 } }, expect: 'up to a maximum of 25%', note: 'Assume o DMG recebido pelo inimigo no máximo (+25%) dentro da área da Chuva Celestial: ligue na janela. Entra como DMG% da equipe.' },
   ],
   Albedo: [
+    { id: 'a1', label: 'Albedo A1', src: 'p1', scope: 'self', timed: true, onlyLabels: ['Transient Blossom DMG'], stats: { byType: { skill: { p: 1 } } }, expect: 'deal 25% more DMG', note: '+25% de DMG das Transient Blossoms contra inimigo com menos de 50% de HP: ligue na janela.' },
     { id: 'c1', label: 'Albedo C1', src: 'const1', scope: 'self', timed: true, stats: { defPct: { p: 1 } }, expect: 'increases his DEF by 50% for the next 20s', note: '+50% de DEF por 20 s depois da habilidade (o dano dele escala com DEF): ligue na janela.' },
     { id: 'c4', label: 'Albedo C4', src: 'const4', scope: 'team', timed: true, stats: { byType: { plunge: { p: 0 } } }, expect: 'Plunging Attack DMG increased by 30%', note: '+30% de DMG do Imersivo de quem está no campo do Solar Isotoma: ligue na janela.' },
     { id: 'c6', label: 'Albedo C6', src: 'const6', scope: 'team', timed: true, stats: { dmgPct: { lit: 0.17 } }, expect: 'have their DMG increased by 17%', note: '+17% de DMG de quem está no campo e protegido por escudo de Cristalizar: ligue na janela.' },

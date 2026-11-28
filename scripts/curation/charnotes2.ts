@@ -35,7 +35,7 @@ export const NOTES_2: CharacterNotes = {
     const6: x('O dano extra do Daruma por Maestria (0,2% do ATK por ponto, até 400%) não entra.'),
   },
   'Sangonomiya Kokomi': {
-    p1: u('Só duração da Bake-Kurage.'), p2: x('O bônus de dano de Normal e Carregado por Bônus de Cura não entra: o motor não acompanha cura.'),
+    p1: u('Só duração da Bake-Kurage.'), p2: x('Entra o dano pelos 25% de Bônus de Cura de nascença; o Bônus de Cura de artefato não entra.'),
     const2: u('Só cura.'), const4: u('Só velocidade de ataque e energia.'),
   },
   Gorou: { const1: u('Só recarga da habilidade.'), const2: u('Só duração do campo.'), const4: u('Só cura.') },

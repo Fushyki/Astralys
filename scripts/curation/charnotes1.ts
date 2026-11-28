@@ -44,7 +44,7 @@ export const NOTES_1: CharacterNotes = {
   Chongyun: { p1: u('Só velocidade de ataque.'), const2: u('Só recarga.'), const4: u('Só energia.') },
   Ganyu: { const2: u('Só cargas da habilidade.'), const6: u('Só dispensa a carga da flecha.') },
   Albedo: {
-    p1: x('Os +25% de dano das Flores Transitórias (inimigo com menos de 50% de HP) e os +240% da DEF não entram.'),
+    p1: x('Entram os +25% das Flores Transitórias (janela). Os +240% da DEF não entram.'),
     const2: x('O dano extra por DEF (30% da DEF por stack, até 4) do Supremo e das Flores Fatais não entra.'),
   },
   Diona: { p1: u('Só mobilidade e estamina.'), p2: u('Só reduz o ATK do inimigo.'), const1: u('Só energia.'), const4: u('Só tempo de mira.') },

@@ -22,13 +22,13 @@ export const NOTES_5: CharacterNotes = {
   Nefer: {
     p2: u('Só gera mais Verdant Dew (recurso do Phantasm Performance).'),
     const1: x('Os +60% da Maestria na base do Lunar-Florescer do Phantasm Performance (e o reforço do Veil of Falsehood) não entram: o motor não soma escala só a alguns golpes do kit.'),
-    const2: x('A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance com até 140% do dano original não entra (depende dos stacks de Veil of Falsehood).'),
+    const2: x('A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra nos golpes da própria Nefer, não nos das Shades.'),
   },
   Durin: {
     const1: x('Os stacks de Cycle of Enlightenment dos aliados (dano extra por golpe) não entram: dano fixo que vem de outro personagem.'),
     const6: x('A redução de 30% de DEF do inimigo (6 s) e o dano extra do Principle of Darkness não entram.'),
   },
-  Jahoda: { p1: x('O Burst melhorado conforme os elementos do time não entra.'), const1: x('A segunda bola (50% de chance) não entra.'), const2: x('Só amplia o A1 (robôs melhorados pelos elementos do time), que não entra.'), const4: u('Só energia.') },
+  Jahoda: { p1: x('Entra o robô Pyro (130%, escolha manual). Electro (robô a mais) e Cryo (intervalo menor) não entram.'), const1: x('A segunda bola (50% de chance) não entra.'), const2: x('Só amplia o A1 (robôs melhorados pelos elementos do time), que não entra.'), const4: u('Só energia.') },
   Columbina: { p2: x('Os golpes extras por chance (33%) do Lunar-Carregado e do Lunar-Cristalizar e o Moonridge Dew não entram: dependem de chance; ponha os golpes a mais na rotação.') },
   Zibai: {
     p1: x('O dano extra do 2º golpe do Spirit Steed\'s Stride (60% da DEF) não entra: o motor não tem bônus Lunar só de um golpe.'),
@@ -39,8 +39,8 @@ export const NOTES_5: CharacterNotes = {
     const1: x('O uso extra da habilidade especial e o bônus do Lyrical Libation não entram.'),
   },
   Lohen: {
-    p1: x('A mecânica de Will to Win não entra.'), const1: x('A mecânica de Will to Win não entra.'),
-    const4: x('O Supremo no máximo de Will to Win e a energia não entram.'), const6: x('O Joy máximo e o dano da habilidade especial não entram.'),
+    p1: x('O ganho extra de Will to Win não entra; o dano por ponto sim.'),
+    const4: x('A energia não entra; o Will to Win é escolhido no buff.'), const6: x('O Joy máximo e o dano da habilidade especial não entram.'),
   },
   Nicole: {
     p2: u('Só faz o Grace of Kenosis virar Guidance of Theosis (o ATK está no A1).'),

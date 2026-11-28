@@ -15616,12 +15616,34 @@
               "normal"
             ],
             "labels": [
-              "Sharky's Bite Base DMG"
+              "Sharky's Surging Bite DMG"
             ],
             "stacks": 1
           }
         ],
-        "note": "Soma 66% do HP máximo ao primeiro golpe da habilidade (Sharky's Surging Bite), com a regra de dano decrescente do Surfshark Wavebreaker NÃO aplicada."
+        "note": "Soma 66% do HP máximo à primeira Mordida do Tubarão Gigante (sem a redução de dano por vários alvos)."
+      },
+      {
+        "id": "c6",
+        "label": "Mualani C6",
+        "minConstellation": 6,
+        "scope": "self",
+        "timed": false,
+        "replaces": "c1",
+        "flat": [
+          {
+            "name": "Sharky's Surging Bite por HP",
+            "sourceStat": "HP",
+            "perPoint": 0.66,
+            "hitTypes": [
+              "normal"
+            ],
+            "labels": [
+              "Sharky's Surging Bite DMG"
+            ]
+          }
+        ],
+        "note": "O bônus da C1 vale em toda Mordida do Tubarão Gigante."
       }
     ],
     "notes": [
@@ -15634,11 +15656,6 @@
         "src": "const2",
         "kind": "utility",
         "note": "Só pontos de Nightsoul (a mecânica de estado não muda o dano calculado)."
-      },
-      {
-        "src": "const6",
-        "kind": "utility",
-        "note": "Só remove o limite de uso do C1 (aplicado como se fosse sempre) ."
       }
     ],
     "infos": [],

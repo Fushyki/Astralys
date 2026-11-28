@@ -24,4 +24,9 @@ describe('varredura contra o Genshin Optimizer', () => {
     expect(buff('Xingqiu', 'a4').forElements).toEqual(['Hydro']);
     expect(buff('Kaedehara Kazuha', 'a4').forElements).not.toContain('Anemo');
   });
+  it("Mualani tem a Mordida do Tubarão com acúmulos (nível 10: 78,11% do HP no Surging Bite)", () => {
+    const bite = moves.find((m) => m.label === "Sharky's Surging Bite DMG") as unknown as { hitType: string; scale: { hp: number[] } };
+    expect(bite.hitType).toBe("normal");
+    expect(bite.scale.hp[9]).toBeCloseTo(0.1562 + 3 * 0.0781 + 0.3906, 4);
+  });
 });

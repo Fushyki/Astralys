@@ -32,6 +32,7 @@ import type { LevelsData } from '../src/data/levels';
 import { fetchJson, fetchVersion, mapLimit, type FetchOptions } from './lib/lunaris';
 import {
   hitTypeFor,
+  DERIVED_MOVES,
   isDamageLabel,
   isNonDamageLabel,
   normalizeStat,
@@ -214,6 +215,18 @@ function buildMoves(char: Character, detail: RawCharDetail, detailPt: RawCharDet
         });
       }
     }
+  }
+  for (const d of DERIVED_MOVES[char.name] ?? []) {
+    const scale: Scale = {};
+    for (const [label, times] of d.parts) {
+      const values = detail.skills[TALENTS.find(([, t]) => t === d.talent)![0]]?.multipliers?.[label]?.map(parseDamageValue);
+      if (values?.length !== TALENT_LEVELS || values.some((p) => !p)) throw new Error(`${char.name}: linha "${label}" não encontrada para "${d.label}"`);
+      for (const stat of ['atk', 'hp', 'def', 'em', 'flat'] as const) {
+        const arr = values.map((p, i) => round((scale[stat]?.[i] ?? 0) + times * p!.variants[0].scale[stat]));
+        if (arr.some((x) => x !== 0)) scale[stat] = arr;
+      }
+    }
+    moves.push({ id: `${char.id}:${d.talent}:${d.label}`, characterId: char.id, character: char.name, talent: d.talent, hitType: hitTypeFor(d.label, d.talent, char.name), label: d.label, labelPt: d.labelPt, variant: 0, variants: 1, hits: 1, scale });
   }
   return moves;
 }

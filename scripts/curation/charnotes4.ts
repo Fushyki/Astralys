@@ -36,7 +36,7 @@ export const NOTES_4: CharacterNotes = {
   Emilie: { const4: u('Só duração.') },
   Kachina: { const1: u('Só energia.'), const2: u(NIGHTSOUL) },
   Kinich: { p1: u(NIGHTSOUL) },
-  Mualani: { p1: u(NIGHTSOUL), const2: u(NIGHTSOUL), const6: u('Só remove o limite de uso do C1 (aplicado como se fosse sempre) .') },
+  Mualani: { p1: u(NIGHTSOUL), const2: u(NIGHTSOUL) },
   Xilonen: { p2: u('Só gera o Nightsoul Burst (energia).'), const1: u('Só consumo de Nightsoul.'), const4: x('O Blooming Blessing dos aliados (65% da DEF dela nos Normais, Carregados e Imersivos deles) não entra: dano fixo que vem de outro personagem.') },
   Chasca: {
     p1: x('Os stacks de Spirit of the Radiant Shadow (+15%/35%/65% nos Shining Shadowhunt Shell) e a conversão de elemento dos tiros não entram.'),

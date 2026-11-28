@@ -165,7 +165,7 @@ const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
   Lauma: [['normal', /Spiritcall Prayer/, 'charged'], ['skill', /Hold/, 'skill']],
   Lyney: [['normal', /Prop Arrow|Pyrotechnic|Spiritbreath/, 'charged']],
   Mitya: [['normal', /Gradient Detonation/, 'charged']],
-  Mualani: [['skill', /Sharky's Bite/, 'normal']],
+  Mualani: [['skill', /Sharky's .*Bite/, 'normal']],
   Nefer: [['skill', /Phantasm Performance .*\(Nefer\)/, 'charged'], ['burst', /-Hit/, 'burst']],
   Nilou: [['skill', /-Hit/, 'skill']],
   Ningguang: [['normal', /Star Jade/, 'charged']],
@@ -180,6 +180,20 @@ const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
   Yelan: [['normal', /Breakthrough Barb/, 'charged']],
   Yoimiya: [['normal', /Kindling/, 'charged']],
   Zibai: [['skill', /Stride 1-Hit/, 'skill'], ['burst', /Skill 1-Hit/, 'burst']],
+};
+
+/**
+ * Golpes que o jogo tem e o Lunaris só lista em partes: soma das escalas de outras linhas do mesmo talento (`[rótulo, vezes]`).
+ * Fonte: ficha do Genshin Optimizer (Mualani: base + acúmulos de Impulso da Onda + adicional da Mordida do Tubarão Gigante).
+ */
+const MUALANI_BITE = "Sharky's Bite Base DMG";
+const MUALANI_WAVE = 'Wave Momentum DMG Bonus';
+export const DERIVED_MOVES: Record<string, { talent: Talent; label: string; labelPt: string; parts: [string, number][] }[]> = {
+  Mualani: [
+    { talent: 'skill', label: "Sharky's Bite DMG (1 Wave Momentum)", labelPt: 'Dano da Mordida do Tubarão (1 acúmulo)', parts: [[MUALANI_BITE, 1], [MUALANI_WAVE, 1]] },
+    { talent: 'skill', label: "Sharky's Bite DMG (2 Wave Momentum)", labelPt: 'Dano da Mordida do Tubarão (2 acúmulos)', parts: [[MUALANI_BITE, 1], [MUALANI_WAVE, 2]] },
+    { talent: 'skill', label: "Sharky's Surging Bite DMG", labelPt: 'Dano da Mordida do Tubarão Gigante', parts: [[MUALANI_BITE, 1], [MUALANI_WAVE, 3], ["Sharky's Surging Bite Additional DMG Bonus", 1]] },
+  ],
 };
 
 /** Tipo de golpe para os bônus de DMG% por tipo (Normal/Carregado/Imersivo/Habilidade/Supremo). */

@@ -15,7 +15,7 @@ const effectOf = (name: string) => (effects.characters as { character: string; b
 const buffOf = (name: string, id: string) => effectOf(name).buffs.find((b) => b.id === id);
 
 type Act = { member?: number; talent: 'normal' | 'skill' | 'burst' | 'proc'; label: string; tags?: string[] };
-type Mem = { character: string; constellation?: number };
+type Mem = { character: string; constellation?: number; stacks?: Record<string, number> };
 function run(members: Mem[], a: Act) {
   const p = {
     ...sampleProject(), compat: 'none', elementMode: 'personagem',
@@ -53,12 +53,12 @@ describe('Vodyanitsa: debuffs em janela, Supremo na Song, C1 para ela também, R
     expect(on.stats.resShred.Hydro).toBeCloseTo(0.3, 9);
     expect(on.stats.resShred.Cryo).toBeCloseTo(0.3, 9);
   });
-  it('Supremo na Song of Ages Past: +86,4% de DMG do Supremo no nível 10, só na janela', () => {
+  it('Supremo na Song of Ages Past: +86,4% do dano original no Supremo no nível 10, só na janela', () => {
     const act: Act = { talent: 'burst', label: 'Skill DMG' };
     const off = solo('Vodyanitsa', 0, act);
     const on = solo('Vodyanitsa', 0, { ...act, tags: [label('Vodyanitsa', 'burst')] });
-    expect(on.stats.dmgByType.burst - off.stats.dmgByType.burst).toBeCloseTo(0.864, 9);
-    expect(on.stats.dmgByType.skill).toBe(off.stats.dmgByType.skill);
+    expect((on.stats.baseMultByType?.burst ?? 0) - (off.stats.baseMultByType?.burst ?? 0)).toBeCloseTo(0.864, 9);
+    expect(on.stats.baseMultByType?.skill).toBe(off.stats.baseMultByType?.skill);
   });
   it('C1: o ATK fixo também vale para ela', () => {
     const act: Act = { talent: 'skill', label: 'Skill DMG' };
@@ -108,4 +108,10 @@ describe('Viajante Hydro (Aether e Lumine): Carregado: Tidebound', () => {
       expect(plain.flatDamage).toBe(0);
     });
   }
+});
+
+it('moveMult vale em golpe Estelar do kit: Vesna com 6 stacks causa 1,6x no Spirit Blade (A1)', () => {
+  const act: Act = { talent: 'burst', label: 'Spirit Blade Stellar Swirl DMG' };
+  const hit = (a1: number) => run([{ character: 'Vesna', stacks: { a1 } }], act).noCrit;
+  expect(hit(6) / hit(0)).toBeCloseTo(1.6, 6);
 });

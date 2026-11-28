@@ -17842,7 +17842,10 @@
         "moveMult": {
           "labels": [
             "Phantasm Performance 1-Hit DMG (Nefer)",
-            "Phantasm Performance 2-Hit DMG (Nefer)"
+            "Phantasm Performance 2-Hit DMG (Nefer)",
+            "Phantasm Performance 1-Hit DMG (Shades)",
+            "Phantasm Performance 2-Hit DMG (Shades)",
+            "Phantasm Performance 3-Hit DMG (Shades)"
           ],
           "extra": 0.24
         },
@@ -17858,14 +17861,17 @@
           "max": 3,
           "unit": "stacks de Véu da Falsidade"
         },
-        "note": "Os golpes da própria Nefer no Phantasm Performance causam +8% do dano original por Véu (3 stacks). Os das Shades não entram."
+        "note": "Os golpes do Phantasm Performance (Nefer e Shades) causam +8% do dano original por Véu (3 stacks)."
       },
       {
         "id": "ppc2",
         "moveMult": {
           "labels": [
             "Phantasm Performance 1-Hit DMG (Nefer)",
-            "Phantasm Performance 2-Hit DMG (Nefer)"
+            "Phantasm Performance 2-Hit DMG (Nefer)",
+            "Phantasm Performance 1-Hit DMG (Shades)",
+            "Phantasm Performance 2-Hit DMG (Shades)",
+            "Phantasm Performance 3-Hit DMG (Shades)"
           ],
           "extra": 0.4
         },
@@ -18228,7 +18234,7 @@
       {
         "src": "const2",
         "kind": "partial",
-        "note": "A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra nos golpes da própria Nefer, não nos das Shades."
+        "note": "A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra pelo buff dos Véus."
       },
       {
         "src": "p1",
@@ -23701,12 +23707,12 @@
           "er": 0,
           "hpPct": 0,
           "defPct": 0,
-          "dmgPctByType": {
-            "burst": 1
-          },
+          "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {},
-          "baseMultByType": {},
+          "baseMultByType": {
+            "burst": 1
+          },
           "defIgnore": 0,
           "atkFlat": 0,
           "atkBaseFlat": 0,
@@ -23737,7 +23743,7 @@
           ]
         },
         "flat": [],
-        "note": "+48% a +114% por nível de DMG do Supremo (linha \"Song of Ages Past DMG Bonus\" do Lunaris) enquanto a Song of Ages Past estiver ativa (16 s depois da habilidade): a janela nasce sozinha no Supremo."
+        "note": "O Supremo causa +48% a +114% do dano original por nível, multiplicando o dano base como no Genshin Optimizer (linha \"Song of Ages Past DMG Bonus\" do Lunaris) enquanto a Song of Ages Past estiver ativa (16 s depois da habilidade): a janela nasce sozinha no Supremo."
       },
       {
         "id": "c1",
@@ -23902,7 +23908,11 @@
             "Windborne Sword Lv. 2 Spirit Blade DMG",
             "Windborne Sword Lv. 3 Spirit Blade DMG",
             "Windborne Sword Lv. 3 Spirit Blade Final Hit DMG",
-            "Spirit Blade DMG"
+            "Spirit Blade DMG",
+            "Windborne Sword Lv. 2 Spirit Blade Stellar Swirl DMG",
+            "Windborne Sword Lv. 3 Spirit Blade Stellar Swirl DMG",
+            "Windborne Sword Lv. 3 Spirit Blade Final Hit Stellar Swirl DMG",
+            "Spirit Blade Stellar Swirl DMG"
           ],
           "extra": 0.6
         },
@@ -23915,7 +23925,7 @@
           "max": 6,
           "unit": "stacks de Disciplinary Action"
         },
-        "note": "Os Spirit Blades causam +10% do dano original por stack (até 6). As versões de Redemoinho Estelar ainda não recebem."
+        "note": "Os Spirit Blades causam +10% do dano original por stack (até 6)."
       },
       {
         "id": "c2",
@@ -24220,14 +24230,14 @@
     ],
     "notes": [
       {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Pendente: os Spirit Blades causam 100% + 10% por stack do dano original (até 6 stacks); o formato não multiplica o dano de golpes específicos."
-      },
-      {
         "src": "const1",
         "kind": "partial",
         "note": "Entra o +20% de DMG de Redemoinho Estelar. O uso extra do Windborne Sword não muda o dano por golpe."
+      },
+      {
+        "src": "p1",
+        "kind": "partial",
+        "note": "Pendente: os Spirit Blades causam 100% + 10% por stack do dano original (até 6 stacks); o formato não multiplica o dano de golpes específicos."
       }
     ],
     "infos": [],
@@ -26480,6 +26490,45 @@
     "em": 0,
     "appliesToSelf": false,
     "buffs": [
+      {
+        "id": "dew",
+        "moveMult": {
+          "labels": [
+            "2-Hit Hold DMG"
+          ],
+          "extra": 2
+        },
+        "label": "Lauma: Verdant Dew",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "level": {
+          "talent": "skill",
+          "table": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "flat": [],
+        "stacks": {
+          "max": 2,
+          "unit": "Verdant Dew além do primeiro (2 = três orvalhos)"
+        },
+        "note": "O 2º golpe segurado vale por Verdant Dew consumido (até 3): o padrão são 3."
+      },
       {
         "id": "a4",
         "label": "Lauma A4",

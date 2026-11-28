@@ -62,9 +62,9 @@ export const LOTE: Lote = {
       },
       {
         id: 'burst', label: 'Vodyanitsa: Koda na Canção (DMG do Supremo)', src: 'kit', kit: { talent: 'burst', key: 'Song of Ages Past DMG Bonus' }, scope: 'self', timed: true,
-        stats: { byType: { burst: { lit: 1 } } },
+        stats: { baseMultByType: { burst: { lit: 1 } } },
         expect: 'DMG dealt is further increased',
-        note: '+48% a +114% por nível de DMG do Supremo (linha "Song of Ages Past DMG Bonus" do Lunaris) enquanto a Song of Ages Past estiver ativa (16 s depois da habilidade): ligue a janela no Supremo.',
+        note: 'O Supremo causa +48% a +114% do dano original por nível, multiplicando o dano base como no Genshin Optimizer (linha "Song of Ages Past DMG Bonus" do Lunaris) enquanto a Song of Ages Past estiver ativa (16 s depois da habilidade): ligue a janela no Supremo.',
       },
       {
         id: 'c1', label: 'Vodyanitsa C1', src: 'const1', scope: 'team', timed: true, convert: { from: 'hp', perPoint: { p: 0 }, to: ['atkFlat'] },

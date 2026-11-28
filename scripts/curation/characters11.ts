@@ -18,6 +18,7 @@ export const CHARACTERS_15: Record<string, BuffCuration[]> = {
     { id: 'a4', label: 'Ineffa A4', src: 'p2', scope: 'team', timed: true, convert: { from: 'atk', perPoint: { p: 0 }, to: ['em'] }, expect: "Elemental Mastery by 6% of Ineffa's ATK", note: '+6% do ATK dela como Maestria para ela e o personagem ativo por 20 s: ligue na janela (entra para toda a equipe).' },
   ],
   Lauma: [
+    { id: 'dew', label: 'Lauma: Verdant Dew', src: 'kit', kit: { talent: 'skill', table: Array(15).fill(1) }, scope: 'self', timed: false, moveMult: { labels: ['2-Hit Hold DMG'], extra: { lit: 2 } }, stacks: { max: 2, unit: 'Verdant Dew além do primeiro (2 = três orvalhos)' }, expect: 'Verdant Dew', note: 'O 2º golpe segurado vale por Verdant Dew consumido (até 3): o padrão são 3.' },
     { id: 'a4', label: 'Lauma A4', src: 'p2', scope: 'self', timed: false, convert: { from: 'em', perPoint: { p: 0 }, cap: { p: 1 }, to: ['skill'] }, expect: 'DMG dealt by her Elemental Skill is increased by 0.04%', note: '+0,04% de DMG da habilidade por ponto de Maestria, até 32%.' },
   ],
   Flins: [

@@ -505,6 +505,8 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
       defIgnore: Math.min(1, (config.enemyDefIgnore ?? 0) + (stats.defIgnore ?? 0)),
     };
     const kind = damageKind(move);
+    // Multiplicador só de certos golpes (Membros do Salon da Furina, ×1,1 a ×1,4): vale sobre a escala × stat, como o de tipo.
+    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
 
     // Golpe Lunar/Estelar ou reação: fórmula própria, sem DMG% nem dano fixo comuns (não consome stacks).
     if (kind !== 'direct') {
@@ -528,7 +530,9 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
         const next = { ...bonus, [key]: (bonus[key] ?? 0) + (o.dmg ?? 0) * share, [`${key}Flat`]: (bonus[`${key}Flat`] ?? 0) + (o.defFlat ?? 0) * own.def * share };
         own = { ...own, reactionBonus: next as StatBlock['reactionBonus'] };
       }
-      const r = reactionAction({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale, characterLevel: member.level ?? config.characterLevel, enemy });
+      // Golpe Lunar/Estelar do kit também recebe o multiplicador do golpe (Spirit Blades da Vesna); reação do time não.
+      const kitScale = move.special && !move.reactionHit && labelMult !== 1 ? { atk: scale.atk * labelMult, em: scale.em * labelMult, hp: scale.hp * labelMult, def: scale.def * labelMult, flat: scale.flat * labelMult } : scale;
+      const r = reactionAction({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale: kitScale, characterLevel: member.level ?? config.characterLevel, enemy });
       const hit = move.reactionHit;
       if (hit && (hit.kind === 'lunar' || hit.kind === 'stellarswirl')) {
         // Reação do time: cada contribuinte vale por si (EM e crítico próprios) e o total é a soma ponderada 1 + 1/2 + 1/12 + 1/12.
@@ -569,8 +573,6 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
     const level = move.talent === 'proc' || move.talent === 'reaction' ? 1 : member.talents[move.talent];
     const scale = scaleAt(move, level);
     // O multiplicador sobre o dano base (Skirk A4: ×1,7 no Normal) vale para a parte que vem da escala × stat, não para o valor fixo do golpe.
-    // Multiplicador só de certos golpes (Membros do Salon da Furina, ×1,1 a ×1,4): vale sobre a escala × stat, como o de tipo.
-    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
     const baseMult = (1 + ((move.hitType === 'other' ? undefined : stats.baseMultByType?.[move.hitType]) ?? 0)) * labelMult;
     const base = (stats.atk * scale.atk + stats.em * scale.em + stats.hp * scale.hp + stats.def * scale.def) * baseMult + scale.flat;
 

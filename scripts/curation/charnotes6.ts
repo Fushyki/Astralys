@@ -37,7 +37,7 @@ const out: CharacterNotes = {
     p2: u('Os 25 stacks de Lead Vocal e 10 de Chorus já estão no dano fixo cadastrado dela.'),
   },
   Vesna: {
-    p1: x('O dano por stack entra nos Spirit Blades comuns, não nos de Redemoinho Estelar.'), p2: x(LUNAR), const1: u('Só uso extra da habilidade (e dano Estelar, que não entra).'),
+    p2: x(LUNAR), const1: u('Só uso extra da habilidade (e dano Estelar, que não entra).'),
     const4: x(LUNAR), const6: x('O Windborne Sword: Transpose (150% do ATK + 200% dos Spirit Blades) não entra.'),
   },
   Alyosha: { p1: u('Só cura.'), const1: u('Só energia.'), const2: u('Só duração e marca.'), const4: u('Só cura.') },

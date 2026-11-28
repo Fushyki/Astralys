@@ -22,7 +22,7 @@ export const NOTES_5: CharacterNotes = {
   Nefer: {
     p2: u('Só gera mais Verdant Dew (recurso do Phantasm Performance).'),
     const1: x('Os +60% da Maestria na base do Lunar-Florescer do Phantasm Performance (e o reforço do Veil of Falsehood) não entram: o motor não soma escala só a alguns golpes do kit.'),
-    const2: x('A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra nos golpes da própria Nefer, não nos das Shades.'),
+    const2: x('A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra pelo buff dos Véus.'),
   },
   Durin: {
     const1: x('Os stacks de Cycle of Enlightenment dos aliados (dano extra por golpe) não entram: dano fixo que vem de outro personagem.'),

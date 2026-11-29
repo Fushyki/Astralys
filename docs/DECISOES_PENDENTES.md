@@ -144,3 +144,9 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 - **Supercondutor** (-40% de RES Física, 12 s) e **Campo da Estrela Polar** (0 a 12 acúmulos, 4 s) são faixas na linha do tempo quando o time tem Cryo ou Electro. Sem janela posta à mão nada muda, nem abrem sozinhas (no GO também são ligadas à mão). Se quiser que a ação "Supercondutor" na rotação abra a janela sozinha, é pouca coisa.
 - No GO esses efeitos valem para quem está em campo; aqui, para todos os golpes dentro da janela (a rotação não guarda quem está em campo).
 - Todo time com Cryo ou Electro ganha as duas faixas vazias no fim do plano de combate. Se poluir, dá para mostrar só quando o usuário pedir.
+
+## 87. Efeitos que pediram peça nova no motor (noite de 29/11, branch `efeitos-motor`, em cima de `reacoes-go`)
+
+- **Sigewinne A1/C1:** o dano fixo vale só nas habilidades dos aliados FORA de campo (texto do jogo). O Genshin Optimizer soma na habilidade de qualquer um, ela incluída. Ficam 10 acúmulos; o acúmulo extra por quique da C1 não entra.
+- **Durin forma sombria** e **Rosaria A4** são janelas; a do Durin não abre sozinha (depende da forma escolhida).
+- **Ficaram de fora:** Vodyanitsa A4 no Redemoinho Estelar (o dano direto já vem de flatDamage.json), Valeriy A4, Xinyan C6 (ATK por tipo de golpe), passiva do Viajante que depende de progresso no jogo e as condições com "Revelation" que o texto 7.2.0 não traz (ex.: Wriothesley).

@@ -43,7 +43,9 @@ function total(character: string, tags: string[]): string {
  * Buffs que NÃO mudaram nada neste cenário (time fixo, sem stacks, sem Hexerei/Moonsign, sem reação). Podem ser só condicionados
  * (Gorou pede 2 Geo, Furina pede Fanfarra, Fischl hex pede Hexerei) ou podem ser erro: revisar um a um. A lista só pode ENCOLHER.
  */
-const NAO_VERIFICADOS = new Set(["Albedo:a4hs","Albedo:a4hx","Gorou:skill","Shenhe:c4","Nilou:a1","Wriothesley:a1","Mona:c4h","Sucrose:p4s","Sucrose:p4l","Sucrose:c6hex","Wanderer:c2","Chevreuse:a1","Xilonen:c2hydro","Flins:c2res","Aino:c6g","Nefer:c2","Nefer:a1","Durin:a1hex","Jahoda:c6","Columbina:c2lc","Columbina:c2lb","Columbina:c2lcr","Illuga:a1","Illuga:c6","Illuga:a1g","Illuga:c6g","Varka:c4-hydro","Lohen:a4hex","Aether (Dendro):c6h","Lumine (Dendro):c6h","Prune:hex-self","Prune:hex-trig","Mitya:c2em","Mitya:a1","Escoffier:c1","Yanfei:a1","Furina:burst","Lauma:a1a","Fischl:hex-atk","Fischl:hex-em","Fischl:c6atk","Fischl:c6em"]);
+const NAO_VERIFICADOS = new Set(["Albedo:a4hs","Albedo:a4hx","Gorou:skill","Shenhe:c4","Nilou:a1","Wriothesley:a1","Mona:c4h","Sucrose:p4s","Sucrose:p4l","Sucrose:c6hex","Wanderer:c2","Chevreuse:a1","Xilonen:c2hydro","Flins:c2res","Aino:c6g","Nefer:c2","Nefer:a1","Durin:a1hex","Jahoda:c6","Columbina:c2lc","Columbina:c2lb","Columbina:c2lcr","Illuga:a1","Illuga:c6","Illuga:a1g","Illuga:c6g","Varka:c4-hydro","Lohen:a4hex","Aether (Dendro):c6h","Lumine (Dendro):c6h","Prune:hex-self","Prune:hex-trig","Mitya:c2em","Mitya:a1","Escoffier:c1","Yanfei:a1","Furina:burst","Lauma:a1a","Fischl:hex-atk","Fischl:hex-em","Fischl:c6atk","Fischl:c6em",
+  // Sigewinne só soma acima de 30.000 de HP (build padrão fica abaixo; ver efeitosMotorNoite.test.ts); o Durin pede Hexerei.
+  "Sigewinne:c1flat","Durin:a1ddhex"]);
 
 it('cada buff em janela dos personagens muda o dano ou os stats quando ligado (salvo os não verificados)', () => {
   const dead: string[] = [];
@@ -53,7 +55,9 @@ it('cada buff em janela dos personagens muda o dano ou os stats quando ligado (s
     const replaced = new Set((e.buffs ?? []).flatMap((x) => (x.replaces ? [x.replaces] : [])));
     for (const b of (e.buffs ?? []).filter((x) => x.timed && !replaced.has(x.id) && !x.onlyLabels && !x.team?.fewerThan && !x.team?.ownerFaction)) { // golpe, time ou facção específicos: ver loteGo2.test.ts e janelasDePersonagem.test.ts
       checked++;
-      if (total(e.character, OTHERS) === total(e.character, [...OTHERS, b.onCharTag ? CHARS[0] : `label:${b.label}`])) dead.push(`${e.character}:${b.id}`);
+      // Dano fixo em janela tem a faixa própria (`flat:dono|nome`).
+      const own = [b.onCharTag ? CHARS[0] : `label:${b.label}`, ...(b.flat ?? []).map((f) => `flat:${e.character}|${b.label}: ${f.name}`)];
+      if (total(e.character, OTHERS) === total(e.character, [...OTHERS, ...own])) dead.push(`${e.character}:${b.id}`);
     }
   }
   expect(total('Mavuika', []).length).toBeGreaterThan(100);

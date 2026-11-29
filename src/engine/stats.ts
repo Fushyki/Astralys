@@ -331,6 +331,7 @@ export function characterBuffDelta(stats: BuffStats | undefined, elemental = fal
     atkFlat: stats.atkFlat ?? 0, atkBaseFlat: stats.atkBaseFlat ?? 0, hpFlat: stats.hpFlat ?? 0, defFlat: stats.defFlat ?? 0,
     physDmg: stats.physDmgPct ?? 0, physCritDmg: stats.physCritDmg ?? 0, reactionBonus: stats.reactionBonus ?? {},
     ...(stats.vaporizeBonus ? { vaporizeBonus: stats.vaporizeBonus } : {}),
+    ...(stats.meltBonus ? { meltBonus: stats.meltBonus } : {}),
     // Buff só para certos elementos ("DMG Pyro +X%" para membros Pyro): é bônus elemental, não vale em golpe Físico.
     ...(elemental ? { eleDmg: stats.dmgPct ?? 0 } : {}),
   };

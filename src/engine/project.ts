@@ -618,7 +618,7 @@ export function gearFlat(members: MemberInput[], off: ReadonlySet<string> = new 
         const targets = f.targets === 'team' ? 'all' as const : f.targets === 'others' ? others : [m.character.name];
         if (Array.isArray(targets) && targets.length === 0) continue;
         out.push({
-          name: `${origin}: ${f.name}`, source: m.character.name, sourceStat: f.sourceStat, perPoint: f.perPoint, threshold: 0,
+          name: `${origin}: ${f.name}`, source: m.character.name, sourceStat: f.sourceStat, perPoint: f.perPoint, threshold: f.threshold ?? 0,
           ...(f.capPerHit !== undefined ? { capPerHit: f.capPerHit } : {}), targets, elements: f.elements ?? [], hitTypes: f.hitTypes, ...(f.labels?.length ? { labels: f.labels } : {}),
           ...(f.stacks !== undefined ? { stacks: f.stacks } : {}), ...(f.decay ? { decay: f.decay } : {}), ...(f.reaction ? { reaction: f.reaction } : {}), ...(f.pool ? { pool: f.pool } : {}), ...(f.afterBurst ? { afterBurst: f.afterBurst } : {}), ...(f.field ? { field: f.field } : {}), active: true, fonte_info: `Passiva de ${origin} (curadoria do Lunaris)`,
           ...(f.duration ? { window: true, ...autoOfFlat(f.auto, f.duration, i, m) } : {}),

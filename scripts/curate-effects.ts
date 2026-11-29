@@ -672,13 +672,14 @@ function buildCharacters(): CharacterEffect[] {
                 ...(s.normalEle !== undefined ? { normalEleDmg: v(s.normalEle) } : {}),
                 reactionBonus: Object.fromEntries(Object.entries(s.reactionBonus ?? {}).map(([k, x]) => [k, v(x)])),
                 ...(s.vaporizeBonus !== undefined ? { vaporizeBonus: v(s.vaporizeBonus) } : {}),
+                ...(s.meltBonus !== undefined ? { meltBonus: v(s.meltBonus) } : {}),
               },
             }
           : {}),
         ...(b.flat
           ? {
               flat: b.flat.map((f) => ({
-                name: f.name, sourceStat: f.sourceStat, perPoint: v(f.perPoint), ...(f.cap !== undefined ? { capPerHit: v(f.cap) } : {}),
+                name: f.name, sourceStat: f.sourceStat, perPoint: v(f.perPoint), ...(f.threshold !== undefined ? { threshold: v(f.threshold) } : {}), ...(f.cap !== undefined ? { capPerHit: v(f.cap) } : {}),
                 hitTypes: f.hitTypes, ...(f.labels ? { labels: f.labels } : {}), ...(f.stacks !== undefined ? { stacks: f.stacks } : {}),
                 ...(f.targets ? { targets: f.targets } : {}), ...(f.elements ? { elements: f.elements } : {}), ...(f.decay ? { decay: f.decay } : {}),
                 ...(f.reaction ? { reaction: f.reaction } : {}), ...(f.pool ? { pool: f.pool } : {}), ...(f.extra ? { extra: f.extra } : {}), ...(f.afterBurst ? { afterBurst: f.afterBurst } : {}), ...(f.field ? { field: f.field } : {}),

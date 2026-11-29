@@ -122,7 +122,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
     // Só o elemento absorvido ganha: a rotação não diz qual foi.
     ...each(['c6', 'c6hex'], r('burst', 'Duration', undefined, { plus: [2, 2, '2s', 'const2'] })),
   },
-  Rosaria: { a1: t(5, USE_SKILL), c1: t(4, OWN), c6: t(10, BURST) },
+  Rosaria: { a1: t(5, USE_SKILL), a4: t(10, USE_BURST), c1: t(4, OWN), c6: t(10, BURST) },
   Yoimiya: { a1: t(3, NORMAL), ...each(['a4', 'a4s'], t(15, USE_BURST)), c1: t(20), c2: t(6, OWN) },
   'Sangonomiya Kokomi': { c6: t(4, { on: ['normal', 'charged'] }), burst: r('burst', 'Duration', USE_BURST) },
   'Kujou Sara': each(['skill', 'c6'], r('skill', 'ATK Bonus Duration', USE_BOTH)),
@@ -147,7 +147,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Chevreuse: { c6: t(8, SKILL), a4: t(30, USE_SKILL), a1: t(6, TEAM) },
   Gaming: { c2: t(5) },
   Xianyun: { c2: t(15, USE_SKILL), a1: t(20, USE_SKILL), c6: t(16, USE_BURST) },
-  Sigewinne: { a1: t(18, USE_SKILL), ...each(['c6', 'c6d'], t(15, USE_BOTH)), c2: t(8, SKILL) },
+  Sigewinne: { ...each(['a1', 'a1flat'], t(18, USE_SKILL)), c1flat: t(18, USE_SKILL, { from: 'p1' }), ...each(['c6', 'c6d'], t(15, USE_BOTH)), c2: t(8, SKILL) },
   Arlecchino: { c6: t(20, { ...USE_BURST, cd: 15 }) },
   Sethos: { c2: t(10, CHARGED), c4: t(10, { on: ['charged', 'burst'] }), a4: t(5, { on: ['charged'], cd: 15 }) },
   Emilie: { c2: t(10, BOTH), c6: t(5, { ...USE_BOTH, cd: 12 }) },
@@ -165,7 +165,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Flins: { c2res: t(7, OWN) },
   Aino: { c1: t(15, USE_BOTH), ...each(['c6', 'c6g'], t(15, USE_BURST)) },
   Nefer: { ...each(['c2', 'a1'], t(8, OWN)), c4: r('skill', 'Shadow Dance Duration', USE_SKILL) },
-  Durin: { c2: t(20, USE_BURST), ...each(['c6', 'c6dark', 'c6def'], t(6, BURST)), a1: t(6, TEAM), a1hex: t(6, TEAM, { from: 'p1' }), a4: t(20), ...each(['c1p', 'c1d'], t(20, USE_BURST)) },
+  Durin: { c2: t(20, USE_BURST), ...each(['c6', 'c6dark', 'c6def'], t(6, BURST)), a1: t(6, TEAM), a1hex: t(6, TEAM, { from: 'p1' }), a4: t(20), ...each(['c1p', 'c1d'], t(20, USE_BURST)), ...each(['a1dd', 'a1ddhex'], r('burst', 'Dragon of Dark Decay Duration')) },
   Jahoda: { a4: t(6, USE_BURST), c6: t(20, USE_SKILL) },
   // Só um tipo de reação Lunar vale por vez (e no C6 não somam no mesmo elemento): as variantes são do usuário.
   Columbina: { a1: t(10, TEAM), c2: t(8, TEAM), ...each(['c2lc', 'c2lb', 'c2lcr', 'c6lc', 'c6lb', 'c6lcr'], t(8)), domain: r('burst', 'Lunar Domain Duration', USE_BURST) },

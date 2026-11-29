@@ -29,6 +29,13 @@ const weapons = load<Weapon[]>('weapons.json');
 const artifacts = load<unknown[]>('artifacts.json');
 const meta = load<unknown>('meta.json');
 
+describe('armas de 1 e 2 estrelas', () => {
+  it('usam o ATK do nível 70, o máximo delas (como no Genshin Optimizer)', () => {
+    const weapons = JSON.parse(readFileSync(path.resolve(__dirname, '../../src/data/generated/weapons.json'), 'utf8')) as { name: string; baseAtk: number }[];
+    expect(['Dull Blade', 'Silver Sword'].map((n) => weapons.find((w) => w.name === n)!.baseAtk)).toEqual([185, 243]);
+  });
+});
+
 describe('dados gerados: estrutura', () => {
   it('passam nos esquemas Zod', () => {
     characters.forEach((c) => CharacterSchema.parse(c));

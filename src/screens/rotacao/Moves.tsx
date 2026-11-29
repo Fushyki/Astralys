@@ -1,6 +1,7 @@
 /** Painel "Golpes": como inserir (em ordem ou no instante marcado), abas dos personagens, busca e golpes por talento. */
 import { useMemo, useState } from 'react';
 import type { ProjectView } from '../../app/ProjectContext';
+import { Button } from '../../design/Button';
 import { Panel } from '../../design/primitives';
 import { FamilyBadge, damageColor } from '../../design/damageFamily';
 import { specialOfMoveRef } from '../../features/rotation/screenModel';
@@ -26,6 +27,7 @@ export function Moves({ v }: { v: ProjectView }) {
   const setMode = useRotationStore((s) => s.setInsertMode);
   const setGap = useRotationStore((s) => s.setGap);
   const insert = useRotationStore((s) => s.insertAction);
+  const updateMember = useRotationStore((s) => s.updateMember);
 
   const names = v.project.members.map((m) => m.character);
   const character = names[member] ?? names[0];
@@ -36,6 +38,7 @@ export function Moves({ v }: { v: ProjectView }) {
   const colorOf = (m: { talent: string; hitType: string; label: string; variant: number }) =>
     damageColor(kitMode && charInfo ? kitElement(charInfo, m, infusion) : charInfo?.element, specialOfMove(m, m.variant, effect)) ?? 'var(--el-physical)';
 
+  const geoOn = v.project.members[member]?.normalInfusion === 'Geo';
   const next = insertTime(v.project, { mode, gap, marker: playhead, member });
 
   const q = query.trim().toLowerCase();
@@ -68,6 +71,14 @@ export function Moves({ v }: { v: ProjectView }) {
           </button>
         ))}
       </div>
+      {character === 'Navia' && kitMode && (
+        <div className="rt-mv-box">
+          <Button variant={geoOn ? 'primary' : 'secondary'} size="sm" aria-pressed={geoOn} onClick={() => updateMember(member, { normalInfusion: geoOn ? undefined : 'Geo' })}>
+            {geoOn ? 'Infusão Geo ligada' : 'Ligar infusão Geo'}
+          </Button>
+          <span className="rt-note">Normal, carregado e de queda viram Geo na rotação inteira (no jogo, por 4 s depois da habilidade).</span>
+        </div>
+      )}
       <input className="rt-search" type="search" placeholder="Buscar golpe…" aria-label="Buscar golpe" value={query} onChange={(e) => setQuery(e.target.value)} />
 
       <div className="rt-mvs">

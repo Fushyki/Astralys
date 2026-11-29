@@ -75,7 +75,7 @@ export const LOTE: Lote = {
   buffs,
   notes: {
     Navia: {
-      p1: x('Entra o +40% de DMG de Normal, Carregado e Imersivo (janela de 4 s). A conversão para Geo (infusão) não entra: escolha o elemento do golpe à mão.'),
+      p1: x('Entra o +40% de DMG de Normal, Carregado e Imersivo (janela de 4 s). A infusão Geo é ligada pelo botão da Rotação (ou na aba Talentos) e vale para a rotação inteira, não só os 4 s.'),
     },
     Chiori: {
       p1: x('Entra o ataque coordenado do Tamoto (100% do golpe para cima, conta como habilidade). A infusão Geo do efeito Tailoring (5 s) não entra: escolha o elemento do golpe à mão.'),

@@ -27,6 +27,8 @@ export interface NewAction {
   executions?: number;
   reaction?: ActionRef['reaction'];
   activeTags?: string[];
+  /** Elemento do dano, quando o golpe escolhido não segue o do kit (Navia: Físico ou Geo). */
+  element?: ActionRef['element'];
   /** Pontos do recurso do golpe (Espírito Lutador): ver `ActionRef.points`. */
   points?: number;
 }
@@ -46,6 +48,7 @@ export function addAction(project: RotationProject, input: NewAction): RotationP
     reaction: input.reaction ?? 'none',
     activeTags: input.activeTags ?? [],
     ...(input.points !== undefined ? { points: input.points } : {}),
+    ...(input.element ? { element: input.element } : {}),
     // Ações novas seguem as janelas de buff: arrastar no tempo muda os buffs que valem.
     tagSource: 'windows',
     dmgAdjust: 0,

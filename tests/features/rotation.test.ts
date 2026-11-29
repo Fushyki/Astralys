@@ -207,3 +207,12 @@ describe('persistência local', () => {
     expect(loadProject(SAMPLE_ID)).not.toBeNull(); // o exemplo continua disponível
   });
 });
+
+describe('golpe com elemento escolhido na lista', () => {
+  it('guarda o elemento (Navia: Físico ou Geo) e não cria o campo sem escolha', () => {
+    const p = fresh();
+    const move = { character: 'Bennett', talent: 'normal', label: '1-Hit DMG', variant: 0 } as const;
+    expect(ops.addAction(p, { member: 3, move, time: 1, element: 'Geo' }).actions.at(-1)!.element).toBe('Geo');
+    expect(ops.addAction(p, { member: 3, move, time: 1 }).actions.at(-1)).not.toHaveProperty('element');
+  });
+});

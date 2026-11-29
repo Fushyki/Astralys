@@ -241,6 +241,8 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   // Masque of the Red Death da Arlecchino: ligar o bônus liga a infusão Pyro junto, e sem a infusão o bônus fica desligado (os dois valem juntos no jogo).
   const masque = ref.character === 'Arlecchino' ? buffs.find((b) => b.id === 'normal') : undefined;
   const masqueId = masque ? conditionIds(index, masque)[0] : undefined;
+  // O que depende do Masque (C1) liga e desliga junto com ele.
+  const masqueExtra = masque ? buffs.filter((b) => b.stacks?.of === masque.id).flatMap((b) => conditionIds(index, b)) : [];
   const masqueOff = !!masqueId && !disabled.includes(masqueId) && ref.normalInfusion !== 'Pyro';
   useEffect(() => {
     if (masqueOff && masqueId) setSourceEnabled(masqueId, false);
@@ -257,7 +259,7 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   if (!tl) return <p className="note" role="status">Carregando os textos dos talentos…</p>;
 
   const conds = (pred: (b: CharacterBuff) => boolean) =>
-    buffs.filter(pred).map((b) => { const cap = b.team?.stackPerMate && teamElements.filter((e, i) => i !== index && b.team!.stackPerMate!.includes(e)).length; const picked = ref.stacks?.[b.stacks?.of ?? b.id]; const toggle = (ids: string[], on: boolean) => setCondition(ids, on, []); return <Condition key={b.id} now={member.characterEffect?.buffs.find((x) => x.id === b.id)} cap={cap === undefined ? undefined : Math.min(cap, b.stacks?.max ?? cap)} buff={b} index={index} constellation={constellation} disabled={disabled} chips={chipsOf(b)} stats={v.bundle.memberStats[index]} scale={b.level ? b.level.table[eff[b.level.talent] - 1] ?? 1 : 1} onToggle={b === masque ? (ids, on) => { updateMember(index, { normalInfusion: on ? 'Pyro' : undefined }); toggle(ids, on); } : toggle} chosen={cap === undefined ? picked : Math.min(stacksOf(b, picked), cap)} onStacks={(n) => updateMember(index, { stacks: { ...ref.stacks, [b.stacks?.of ?? b.id]: n } })} />; });
+    buffs.filter(pred).map((b) => { const cap = b.team?.stackPerMate && teamElements.filter((e, i) => i !== index && b.team!.stackPerMate!.includes(e)).length; const picked = ref.stacks?.[b.stacks?.of ?? b.id]; const toggle = (ids: string[], on: boolean) => setCondition(ids, on, []); return <Condition key={b.id} now={member.characterEffect?.buffs.find((x) => x.id === b.id)} cap={cap === undefined ? undefined : Math.min(cap, b.stacks?.max ?? cap)} buff={b} index={index} constellation={constellation} disabled={disabled} chips={chipsOf(b)} stats={v.bundle.memberStats[index]} scale={b.level ? b.level.table[eff[b.level.talent] - 1] ?? 1 : 1} onToggle={b === masque ? (ids, on) => { updateMember(index, { normalInfusion: on ? 'Pyro' : undefined }); toggle([...ids, ...masqueExtra], on); } : toggle} chosen={cap === undefined ? picked : Math.min(stacksOf(b, picked), cap)} onStacks={(n) => updateMember(index, { stacks: { ...ref.stacks, [b.stacks?.of ?? b.id]: n } })} />; });
   const noteOf = (src: string) => notes.find((n) => n.src === src);
   const valueOf = (l: MoveLine) => formatHits(l[crit], l.result.hitShare);
   const rowsOf = (lines: MoveLine[]) => lines.map((l) => ({ key: l.id, name: l.name, value: valueOf(l), tone: damageColor(l.element, l.special), special: l.special }));

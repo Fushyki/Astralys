@@ -110,7 +110,7 @@ describe('Gorou C6: o Dano Crítico Geo depende de quantos Geo há no time', () 
   });
 });
 
-describe('Itto: A4 só no Arataki Kesagiri; C6 saiu (pendente)', () => {
+describe('Itto: A4 só no Arataki Kesagiri; C6 no Carregado', () => {
   it('A4: Combo e Final Slash somam 35% da DEF; Saichimonji e Normal não', () => {
     const combo = solo('Arataki Itto', 0, { talent: 'normal', label: 'Arataki Kesagiri Combo Slash DMG' });
     const fin = solo('Arataki Itto', 0, { talent: 'normal', label: 'Arataki Kesagiri Final Slash DMG' });
@@ -119,7 +119,10 @@ describe('Itto: A4 só no Arataki Kesagiri; C6 saiu (pendente)', () => {
     expect(solo('Arataki Itto', 0, { talent: 'normal', label: 'Saichimonji Slash DMG' }).flatDamage).toBe(0);
     expect(solo('Arataki Itto', 0, { talent: 'normal', label: '1-Hit DMG' }).flatDamage).toBe(0);
   });
-  it('o C6 antigo (tipo "charged", que não casa com nenhum golpe) foi removido', () => {
-    expect(buffOf('Arataki Itto', 'c6')).toBeUndefined();
+  it('C6: +70% de Dano Crítico no Kesagiri (Carregado) e nada no Normal', () => {
+    const slash = (c: number) => solo('Arataki Itto', c, { talent: 'normal', label: 'Arataki Kesagiri Combo Slash DMG' }).critDmg;
+    const normal = (c: number) => solo('Arataki Itto', c, { talent: 'normal', label: '1-Hit DMG' }).critDmg;
+    expect(slash(6) - slash(5)).toBeCloseTo(0.7);
+    expect(normal(6) - normal(5)).toBeCloseTo(0);
   });
 });

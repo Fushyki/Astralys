@@ -70,7 +70,9 @@ export const FOUR_PIECE: Record<string, FourCuration> = {
   },
   'Vermillion Hereafter': {
     atkPct: { p: 1 },
-    note: 'Só os 8% de ATK do Supremo. Os +10% por perda de HP (até 4 vezes) NÃO entram.',
+    buffs: [{ id: 'stacks-extra', label: 'Perdas de Vida (+10% de ATK cada)', timed: true, stats: { atkPct: { p: 2, x: 4 } }, stacks: { max: 4, unit: 'perdas de Vida', default: 0 } }],
+    expect: 'maximum of 4 times',
+    note: '+8% de ATK depois do Supremo e, na faixa das perdas de Vida (começa em 0), +10% por perda, até 4.',
   },
   'Deepwood Memories': {
     resShred: { value: { p: 0 }, elements: ['Dendro'] },
@@ -104,6 +106,9 @@ export const FOUR_PIECE: Record<string, FourCuration> = {
   },
   "Vourukasha's Glow": {
     byType: { skill: { p: 0 }, burst: { p: 0 } },
-    note: 'Só os +10% de dano de habilidade e Supremo. O aumento por levar dano (até 5 stacks) NÃO entra.',
+    // Cada acúmulo vale 80% do bônus base; os 5 somam 4 vezes ele.
+    buffs: [{ id: 'stacks-extra', label: 'Acúmulos por sofrer dano', timed: true, stats: { byType: { skill: { p: 0, x: 4 }, burst: { p: 0, x: 4 } } }, stacks: { max: 5, unit: 'acúmulos', default: 0 } }],
+    expect: 'increased by 80% for 5s',
+    note: '+10% de dano da Habilidade e do Supremo sempre e, na faixa de acúmulos (começa em 0; ligue a janela quando sofrer dano), +8% por acúmulo, até 5.',
   },
 };

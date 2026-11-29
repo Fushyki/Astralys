@@ -241,7 +241,8 @@ export const SET_TIMING: Record<string, TimeCur[]> = {
   'Pale Flame': each(['stacks', 'fisico'], p(1), SKILL),
   "Shimenawa's Reminiscence": [{ root: ['dmgPctByType'], s: p(2), auto: USE_SKILL }],
   'Husk of Opulent Dreams': [{ buff: 'stacks', s: p(4), auto: ANY }],
-  'Vermillion Hereafter': [{ root: ['atkPct'], s: p(0), auto: USE_BURST }],
+  'Vermillion Hereafter': [{ root: ['atkPct'], s: p(0), auto: USE_BURST }, { buff: 'stacks-extra', s: p(0), auto: USE_BURST }],
+  "Vourukasha's Glow": [{ buff: 'stacks-extra', s: p(2) }],
   'Deepwood Memories': [{ res: true, s: p(1), auto: SKILL_BURST }],
   'Gilded Dreams': each(['mesmo', 'outro'], p(2), { cd: p(3) }),
   'Desert Pavilion Chronicle': [{ root: ['dmgPctByType'], s: p(2), auto: CHARGED }],
@@ -285,5 +286,5 @@ export const NO_WINDOW: Record<string, string> = {
   'Unfinished Reverie': STATE, Adventurer: 'O tempo é só da cura.', 'Golden Troupe': STATE, 'Aubade of Morningstar and Moon': STATE,
   'Finale of the Deep Galleries': 'O tempo é a trava entre Normal e Supremo, que o motor já aplica golpe a golpe.',
   'Thundering Fury': 'O tempo é só o da recarga da Habilidade.',
-  "Vourukasha's Glow": UNMODELED, 'Ocean-Hued Clam': UNMODELED, 'Echoes of an Offering': UNMODELED, 'Song of Days Past': UNMODELED,
+  'Ocean-Hued Clam': UNMODELED, 'Echoes of an Offering': UNMODELED, 'Song of Days Past': UNMODELED,
 };

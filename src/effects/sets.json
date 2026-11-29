@@ -1402,19 +1402,65 @@
       "er": 0,
       "hpPct": 0,
       "defPct": 0,
-      "buffs": [],
+      "buffs": [
+        {
+          "id": "stacks-extra",
+          "label": "Perdas de Vida (+10% de ATK cada)",
+          "minConstellation": 0,
+          "scope": "self",
+          "timed": true,
+          "stats": {
+            "atkPct": 0.4,
+            "dmgPct": 0,
+            "critRate": 0,
+            "critDmg": 0,
+            "em": 0,
+            "er": 0,
+            "hpPct": 0,
+            "defPct": 0,
+            "dmgPctByType": {},
+            "critRateByType": {},
+            "critDmgByType": {},
+            "baseMultByType": {},
+            "defIgnore": 0,
+            "atkFlat": 0,
+            "atkBaseFlat": 0,
+            "hpFlat": 0,
+            "defFlat": 0,
+            "physDmgPct": 0,
+            "physCritDmg": 0,
+            "reactionBonus": {}
+          },
+          "flat": [],
+          "stacks": {
+            "max": 4,
+            "unit": "perdas de Vida",
+            "default": 0
+          }
+        }
+      ],
       "flat": [],
       "reactionBonus": {},
       "procs": []
     },
     "twoPieceBuffs": [],
-    "note": "Só os 8% de ATK do Supremo. Os +10% por perda de HP (até 4 vezes) NÃO entram.",
+    "note": "+8% de ATK depois do Supremo e, na faixa das perdas de Vida (começa em 0), +10% por perda, até 4.",
     "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
           "atkPct"
         ],
+        "duration": 16,
+        "auto": {
+          "on": [
+            "burst"
+          ],
+          "cast": true
+        }
+      },
+      {
+        "buff": "stacks-extra",
         "duration": 16,
         "auto": {
           "on": [
@@ -1904,14 +1950,59 @@
       "er": 0,
       "hpPct": 0,
       "defPct": 0,
-      "buffs": [],
+      "buffs": [
+        {
+          "id": "stacks-extra",
+          "label": "Acúmulos por sofrer dano",
+          "minConstellation": 0,
+          "scope": "self",
+          "timed": true,
+          "stats": {
+            "atkPct": 0,
+            "dmgPct": 0,
+            "critRate": 0,
+            "critDmg": 0,
+            "em": 0,
+            "er": 0,
+            "hpPct": 0,
+            "defPct": 0,
+            "dmgPctByType": {
+              "skill": 0.4,
+              "burst": 0.4
+            },
+            "critRateByType": {},
+            "critDmgByType": {},
+            "baseMultByType": {},
+            "defIgnore": 0,
+            "atkFlat": 0,
+            "atkBaseFlat": 0,
+            "hpFlat": 0,
+            "defFlat": 0,
+            "physDmgPct": 0,
+            "physCritDmg": 0,
+            "reactionBonus": {}
+          },
+          "flat": [],
+          "stacks": {
+            "max": 5,
+            "unit": "acúmulos",
+            "default": 0
+          }
+        }
+      ],
       "flat": [],
       "reactionBonus": {},
       "procs": []
     },
     "twoPieceBuffs": [],
-    "note": "Só os +10% de dano de habilidade e Supremo. O aumento por levar dano (até 5 stacks) NÃO entra.",
-    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "note": "+10% de dano da Habilidade e do Supremo sempre e, na faixa de acúmulos (começa em 0; ligue a janela quando sofrer dano), +8% por acúmulo, até 5.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "timing": [
+      {
+        "buff": "stacks-extra",
+        "duration": 5
+      }
+    ]
   },
   {
     "set": "Marechaussee Hunter",

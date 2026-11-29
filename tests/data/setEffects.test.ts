@@ -65,6 +65,10 @@ describe('efeitos de sets cadastrados', () => {
 
   it('valores conferidos à mão contra o texto do Lunaris', () => {
     const get = (n: string) => sets.find((s) => s.set === n)!;
+    // Acúmulos que começam em 0 (os números são os do máximo).
+    const extra = (n: string) => get(n).fourPiece!.buffs.find((b) => b.id === 'stacks-extra')!;
+    expect(extra('Vermillion Hereafter')).toMatchObject({ stats: { atkPct: 0.4 }, stacks: { max: 4, default: 0 } });
+    expect(extra("Vourukasha's Glow")).toMatchObject({ stats: { dmgPctByType: { skill: 0.4, burst: 0.4 } }, stacks: { max: 5, default: 0 } });
     /** Soma da raiz do 4 peças com o buff `stacks` (no máximo de stacks). */
     const stack = (n: string) => get(n).fourPiece!.buffs.filter((b) => b.stacks).map((b) => b.stats);
     expect(stack("Nymph's Dream").reduce((a, x) => ({ atk: a.atk + (x?.atkPct ?? 0), dmg: a.dmg + (x?.dmgPct ?? 0) }), { atk: 0, dmg: 0 })).toEqual({ atk: 0.25, dmg: 0.15 });

@@ -29,6 +29,14 @@ const weapons = load<Weapon[]>('weapons.json');
 const artifacts = load<unknown[]>('artifacts.json');
 const meta = load<unknown>('meta.json');
 
+describe('Viajante Pyro', () => {
+  it('tem os golpes Blazing e Scorching Threshold', () => {
+    const moves = JSON.parse(readFileSync(path.resolve(__dirname, '../../src/data/generated/moves.json'), 'utf8')) as { character: string; label: string; scale: { atk?: number[] } }[];
+    const mine = moves.filter((m) => m.character === 'Aether (Pyro)' && m.label.endsWith('Threshold'));
+    expect(mine.map((m) => [m.label, m.scale.atk?.[0]])).toEqual([['Blazing Threshold', 0.2808], ['Scorching Threshold', 0.8144]]);
+  });
+});
+
 describe('armas de 1 e 2 estrelas', () => {
   it('usam o ATK do nível 70, o máximo delas (como no Genshin Optimizer)', () => {
     const weapons = JSON.parse(readFileSync(path.resolve(__dirname, '../../src/data/generated/weapons.json'), 'utf8')) as { name: string; baseAtk: number }[];

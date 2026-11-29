@@ -136,9 +136,12 @@ const IS_DAMAGE = /\b(DMG|Damage|Aimed Shot|DoT|Charged Attack|Slash)\b/i;
 const NOT_DAMAGE =
   /(Bonus|Increase|Decrease|Absorption|Heal|Regenerat|Reduction|Mitigation|Cost|Cooldown|Duration|Interval|Limit|Shield|Threshold|Trigger|Quota|Stamina|Conversion|Consumption|Maximum|Gain|Inherited|\bCD\b)/i;
 
+// Golpes que o nome não denuncia: os campos do Viajante Pyro causam dano (conferido no Genshin Optimizer).
+const NAMED_DAMAGE = /^(Blazing|Scorching) Threshold$/;
+
 /** O rótulo descreve dano direto (e não bônus, cura, duração, custo...)? */
 export function isDamageLabel(label: string): boolean {
-  return IS_DAMAGE.test(label) && !NOT_DAMAGE.test(label);
+  return NAMED_DAMAGE.test(label) || (IS_DAMAGE.test(label) && !NOT_DAMAGE.test(label));
 }
 
 /** O rótulo é claramente algo que não é dano (usado só para filtrar o relatório de candidatos). */

@@ -201,6 +201,8 @@ export interface MemberInput {
   receivers?: Record<string, string[]>;
   /** Recurso dos golpes com bônus por ponto (ver `MemberRef.points`). */
   points?: number;
+  /** Tiros que acertam (ver `MemberRef.shots`). */
+  shots?: number;
   weaponEffect?: WeaponEffect;
   /** Refinamento da arma (1 a 5) para efeitos com tabela por refinamento. Padrão: 1. */
   refinement?: number;

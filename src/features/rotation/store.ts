@@ -53,7 +53,7 @@ export interface RotationState {
   /** Quantos golpes um buff de dano fixo atinge (número, "all" ou undefined = o do cadastro). */
   setFlatStacks: (id: string, value: number | 'all' | undefined) => void;
   resetFlat: (id: string) => void;
-  setMemberPoints: (member: number, points: number, takes: (move: ActionRef['move']) => boolean) => void;
+  setMemberPoints: (member: number, points: number, takes: (move: ActionRef['move']) => boolean, field?: 'points' | 'shots') => void;
   addExtra: (extra: ExtraBuff) => void;
   removeExtra: (index: number) => void;
   moveAction: (id: string, time: number) => void;
@@ -191,7 +191,7 @@ export const useRotationStore = create<RotationState>((set, get) => {
     removeExtra: (index) => commit(get().project && ops.removeExtra(get().project!, index)),
     setFlatStacks: (id, value) => commit(get().project && ops.setFlatStacks(get().project!, id, value)),
     resetFlat: (id) => commit(get().project && ops.resetFlat(get().project!, id)),
-    setMemberPoints: (member, points, takes) => commit(get().project && ops.setMemberPoints(get().project!, member, points, takes)),
+    setMemberPoints: (member, points, takes, field) => commit(get().project && ops.setMemberPoints(get().project!, member, points, takes, field)),
     moveAction: (id, time) => commit(get().project && ops.moveAction(get().project!, id, time)),
     applyProject: (next) => commit(next, null),
     pushFrom: (at, delta) => {

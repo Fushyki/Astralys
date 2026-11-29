@@ -22,7 +22,8 @@ function orphans(): string[] {
     if (!t) continue;
     const notes = new Set((e.notes ?? []).map((n) => n.src));
     const hasEffect = [e.buffs, e.procs, e.specialMoves, e.pointMoves, e.infos].some((l) => (l ?? []).length > 0);
-    const byConst = new Set((e.buffs ?? []).filter((b) => b.minConstellation).map((b) => `const${b.minConstellation}`));
+    // Constelação no cálculo: por um buff dela ou por um bônus das escolhas do golpe (Crystal Shrapnel da Navia).
+    const byConst = new Set([...(e.buffs ?? []), ...(e.pointMoves ?? []).flatMap((p) => p.bonus ?? [])].filter((b) => b.minConstellation).map((b) => `const${b.minConstellation}`));
     const ids = [e.buffs, e.procs, e.specialMoves, e.pointMoves].flatMap((l) => ((l ?? []) as { id?: string }[]).map((x) => x.id ?? ''));
     const nodes: [string, string][] = [...t.passives.map((p): [string, string] => [p.id, p.description]), ...t.constellations.map((c): [string, string] => [`const${c.n}`, c.description])];
     for (const [id, text] of nodes) {

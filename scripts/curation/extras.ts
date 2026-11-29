@@ -150,9 +150,6 @@ export const EXTRA_BUFFS: Record<string, BuffCuration[]> = {
   Albedo: [
     { id: 'c2', label: 'Albedo C2 (Fatal Reckoning)', src: 'const2', scope: 'self', timed: false, flat: [{ name: 'Fatal Reckoning', sourceStat: 'DEF', perPoint: { p: 0, x: 4 }, hitTypes: ['burst'] }], stacks: { max: 4, unit: 'stacks de Fatal Reckoning' }, expect: "increases the DMG dealt by Fatal Blossoms and Rite of Progeniture: Tectonic Tide's burst DMG by 30% of Albedo's DEF", note: 'Assume 4 stacks: soma 120% da DEF a todo golpe do Supremo dele.' },
   ],
-  Navia: [
-    { id: 'c6', label: 'Navia C6', src: 'const6', scope: 'self', timed: true, stats: { critDmgByType: { skill: { p: 0, x: 3 } } }, expect: 'each stack consumed beyond the first 3 increases the CRIT DMG of that Ceremonial Crystalshot by 45%', note: 'Assume 6 stacks de Crystal Shrapnel (3 acima de 3): +135% de Dano Crítico no Ceremonial Crystalshot: ligue na janela do golpe.' },
-  ],
 };
 
 const ofProc = (id: string, label: string, src: ProcCuration['src'], talent: 'normal' | 'skill' | 'burst', move: string, fraction: ProcCuration['scale']['atk'], expect: string, note: string, extra: Partial<ProcCuration> = {}): ProcCuration =>

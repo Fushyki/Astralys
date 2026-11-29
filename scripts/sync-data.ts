@@ -78,6 +78,7 @@ interface RawCharDetail {
   energy?: { source: string; particles: string; chance: string; cd: string }[];
 }
 interface RawWeaponDetail {
+  stats?: Record<string, { atk?: number }>;
   passive?: { name: string; refinements: Record<string, { description: string; params?: number[] }> };
 }
 interface RawArtifactDetail {
@@ -403,7 +404,8 @@ async function main() {
         namePt: e.ptName,
         type: WEAPON_TYPES[e.weaponType],
         rarity: QUALITY[e.qualityType],
-        baseAtk: atk,
+        // Armas de 1 e 2 estrelas vão só até o nível 70; o "máximo" da lista é um nível 90 que não existe, sem as ascensões.
+        baseAtk: QUALITY[e.qualityType] <= 2 ? detail.stats?.['70']?.atk ?? atk : atk,
         substat: ascension,
         ...(e.weaponIcon ? { icon: e.weaponIcon } : {}),
         passive:

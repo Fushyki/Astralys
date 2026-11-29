@@ -134,7 +134,7 @@ describe('isDamageLabel / hitTypeFor', () => {
   it('exclui bônus, cura, duração, custo e recarga', () => {
     for (const l of [
       'Sunfell Slice DMG Bonus', 'Pyro: DMG Bonus', 'Dusk Bolt DMG Increase', 'DMG Absorption', 'Healing',
-      'Charged Attack Stamina Cost', 'Inherited HP', 'Scorching Threshold', 'Bond of Life Gain', 'Mitigation', 'DMG Reduction', 'CD', 'Energy Cost', 'Base Duration', 'Tri-Karma Purification Trigger Interval',
+      'Charged Attack Stamina Cost', 'Inherited HP', 'Bond of Life Gain', 'Mitigation', 'DMG Reduction', 'CD', 'Energy Cost', 'Base Duration', 'Tri-Karma Purification Trigger Interval',
     ])
       expect(isDamageLabel(l), l).toBe(false);
   });

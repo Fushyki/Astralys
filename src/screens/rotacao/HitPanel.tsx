@@ -138,7 +138,14 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
   const pointsSection = point?.cadinho ? (
     <span className="rt-lbl" title={`Os pontos são os do último Supremo, até ${point.cadinho} s depois e enquanto o personagem fica em campo (Cadinho da Vida e da Morte). Fora disso, 0.`}>{point.unit}: do Supremo (janela de {point.cadinho} s)</span>
   ) : point ? (
-    <Num label={point.unit} value={action.points ?? 0} unit="pts" digits={0} min={0} onCommit={(n) => (chainId ? setAll({ points: Math.min(point.max, Math.max(0, Math.round(n))) }) : update(action.id, { points: Math.min(point.max, Math.max(0, Math.round(n))) }))} />
+    <>
+      <Num label={point.unit} value={action.points ?? (point.full ? point.max : 0)} unit="pts" digits={0} min={0} onCommit={(n) => (chainId ? setAll({ points: Math.min(point.max, Math.max(0, Math.round(n))) }) : update(action.id, { points: Math.min(point.max, Math.max(0, Math.round(n))) }))} />
+      {point.fired && (() => {
+        const fired = point.fired[Math.min(point.max, action.points ?? point.max)];
+        const set = (n: number) => { const shots = Math.min(fired, Math.max(1, Math.round(n))); if (chainId) setAll({ shots }); else update(action.id, { shots }); };
+        return <Num label={`Tiros que acertam (de ${fired})`} value={Math.min(fired, action.shots ?? fired)} digits={0} min={1} onCommit={set} />;
+      })()}
+    </>
   ) : null;
   const cutNote = result?.setCut ? (
     <span className="rt-lbl" role="note">{v.resolved.team.members[action.member]?.primarySet?.name}: o +{formatPercent(result.setCut)} deste tipo de golpe está desligado (dano do outro tipo nos 6 s anteriores).</span>

@@ -16,7 +16,7 @@ import { weaponStatsAt, type CharacterBuff, type CharacterEffect, type FlatDamag
 import { SUBSTATS, zeroRolls, type Rolls } from './artifacts';
 import { RealPieceSchema, buildFromPieces } from './pieces';
 import { AMP_EM_COEFFICIENT_SHEET } from './constants/reactions';
-import { flatId, type ExtraScale, type ReactionChoice, type ReactionHit, type ResolvedMove, type RotationAction } from './rotation';
+import { flatId, type ExtraScale, type HitBonus, type ReactionChoice, type ReactionHit, type ResolvedMove, type RotationAction } from './rotation';
 import type { SpecialReaction } from './reactions';
 import type { MemberInput } from './stats';
 import type { GlobalConfig, TeamInput } from './team';
@@ -93,6 +93,8 @@ export const MemberRefSchema = z.object({
   receivers: z.record(z.string(), z.array(z.string())).optional(),
   /** Recurso dos golpes com bônus por ponto (Serpent's Subtlety, Espírito Lutador), escolhido na aba Talentos. Ausente = o máximo. */
   points: z.number().int().min(0).optional(),
+  /** Tiros que acertam o alvo (E da Navia). Ausente = todos os que saem. */
+  shots: z.number().int().min(1).optional(),
   /** Elementos com que o personagem reage em campo (buffs `forReacted`, ex.: Scroll of the Hero of Cinder City). */
   reacted: z.array(ElementSchema).optional(),
   /** Infusão dos ataques normais, carregados e de queda (Hu Tao no Paramita, Xiao no Supremo…). Ausente = sem infusão (Físico em quem usa arma física). */
@@ -179,6 +181,8 @@ export const ActionSchema = z.object({
   extraScale: ExtraScaleSchema.optional(),
   /** Pontos do recurso do golpe (Espírito Lutador da Mavuika): soma "% do ATK por ponto" ao dano. Ausente = sem o bônus (projetos antigos). */
   points: z.number().min(0).optional(),
+  /** Tiros que acertam o alvo neste golpe. Ausente = todos os que saem. */
+  shots: z.number().int().min(1).optional(),
   executions: z.number().positive().default(1),
   reaction: ReactionChoiceSchema.default('none'),
   /** Elemento do dano, se diferente do padrão (ex.: 'Physical' num Normal sem infusão). Ausente = o do golpe/personagem. */
@@ -528,23 +532,49 @@ export function specialOfMove(move: { talent: string; label: string }, variant: 
   return effect?.specialMoves?.find((x) => x.talent === move.talent && x.label === move.label && (x.variant === undefined || x.variant === variant))?.reaction;
 }
 
+type PointMoveRef = { talent: string; label: string };
+type PointEffect = Pick<CharacterEffect, 'pointMoves'> | undefined;
+const findPointMove = (move: PointMoveRef, effect: PointEffect) => effect?.pointMoves?.find((p) => p.talent === move.talent && p.labels.includes(move.label));
+const clampPoints = (max: number, points?: number) => Math.min(max, Math.max(0, points ?? max));
+
 /**
  * Bônus por ponto de recurso de um golpe (ex.: Mavuika, Espírito Lutador: 2,88% do ATK por ponto no Supremo nível 10): fração do ATK
- * somada à escala do golpe. `points` ausente = o máximo do recurso. Devolve undefined se o golpe não tem esse bônus.
+ * somada à escala do golpe. `points` ausente = o máximo do recurso. Com `shots` (Navia), o que soma é a fração do próprio golpe
+ * pelos tiros que acertam. Devolve undefined se o golpe não tem esse bônus.
  */
-export function pointExtra(move: { talent: string; label: string }, effect: Pick<CharacterEffect, 'pointMoves'> | undefined, talents: { normal: number; skill: number; burst: number }, points?: number): ExtraScale | undefined {
-  const pm = effect?.pointMoves?.find((p) => p.talent === move.talent && p.labels.includes(move.label));
+export function pointExtra(move: PointMoveRef, effect: PointEffect, talents: { normal: number; skill: number; burst: number }, points?: number, shots?: number): ExtraScale | undefined {
+  const pm = findPointMove(move, effect);
   if (!pm) return undefined;
-  const n = Math.min(pm.max, Math.max(0, points ?? pm.max));
+  const n = clampPoints(pm.max, points);
   const level = Math.min(15, Math.max(1, Math.round(talents[pm.levelTalent])));
-  const atk = pm.perPoint[level - 1] * n + (n === pm.max ? pm.full?.[level - 1] ?? 0 : 0);
+  const per = pm.perPoint[level - 1];
+  if (pm.shots) {
+    const hit = Math.min(pm.shots.fired[n], Math.max(1, shots ?? pm.shots.fired[n]));
+    const atk = move.label === pm.shots.label ? per * pm.shots.mult[hit - 1] : 0;
+    return atk > 0 ? { atk } : undefined;
+  }
+  const atk = per * n + (n === pm.max ? pm.full?.[level - 1] ?? 0 : 0);
   return atk > 0 ? { atk } : undefined;
 }
 
-/** Pontos do recurso que o golpe aceita (máximo e nome), se tiver. */
-export function pointMoveOf(move: { talent: string; label: string }, effect: Pick<CharacterEffect, 'pointMoves'> | undefined): { max: number; unit: string; cadinho?: number } | undefined {
-  const pm = effect?.pointMoves?.find((p) => p.talent === move.talent && p.labels.includes(move.label));
-  return pm ? { max: pm.max, unit: pm.unit, ...(pm.cadinho ? { cadinho: pm.cadinho } : {}) } : undefined;
+/** DMG% e crítico que as escolhas do kit dão a este golpe. */
+export function pointBonus(move: PointMoveRef, effect: PointEffect, constellation: number, points?: number): HitBonus | undefined {
+  const pm = findPointMove(move, effect);
+  if (!pm?.bonus) return undefined;
+  const n = clampPoints(pm.max, points);
+  const out: HitBonus = { dmg: 0, critRate: 0, critDmg: 0 };
+  for (const b of pm.bonus) {
+    if (constellation < (b.minConstellation ?? 0) || (b.onlyShot && move.label !== pm.shots?.label)) continue;
+    out[b.stat] += b.per * Math.max(0, Math.min(n, b.upTo) - b.above);
+  }
+  return out.dmg || out.critRate || out.critDmg ? out : undefined;
+}
+
+/** Pontos do recurso que o golpe aceita (máximo e nome), se tiver. `full` = sem escolha, vale o máximo; `fired` = tiros por ponto. */
+export function pointMoveOf(move: PointMoveRef, effect: PointEffect): { max: number; unit: string; cadinho?: number; full?: boolean; fired?: number[] } | undefined {
+  const pm = findPointMove(move, effect);
+  if (!pm) return undefined;
+  return { max: pm.max, unit: pm.unit, ...(pm.cadinho ? { cadinho: pm.cadinho } : {}), ...(pm.shots ? { full: true } : {}), ...(pm.shots?.label === move.label ? { fired: pm.shots.fired } : {}) };
 }
 
 /** Golpe do kit com dano Lunar/Estelar (curadoria `CharacterEffect.specialMoves`): marca a reação e aplica o multiplicador extra. */
@@ -660,6 +690,7 @@ export function resolveMember(ref: MemberRef, data: GameData, effects: EffectsDa
     characterEffect,
     reacted: ref.reacted,
     points: ref.points,
+    shots: ref.shots,
     receivers: ref.receivers,
     weaponEffect: planilha ? planilhaWeapon(weaponEffect) : weaponEffect,
     primarySet,
@@ -937,12 +968,12 @@ export function effectivePoints(chronological: Pick<ActionRef, 'member' | 'move'
   });
 }
 
-/** Escala extra da ação: a manual (planilha) mais o bônus por pontos de recurso, se a ação tem pontos. */
-function withPoints(a: Pick<ActionRef, 'move' | 'extraScale'>, points: number | undefined, member: MemberInput | undefined): ExtraScale | undefined {
-  if (points === undefined || !member) return a.extraScale;
-  const p = pointExtra(a.move, member.characterEffect, member.talents, points);
-  if (!p) return a.extraScale;
-  return { ...a.extraScale, atk: (a.extraScale?.atk ?? 0) + (p.atk ?? 0) };
+/** O golpe com a escala e os bônus das escolhas do kit. Sem pontos, só vale para quem assume o máximo (Navia). */
+function withChoices(move: ResolvedMove, a: Pick<ActionRef, 'move' | 'shots'>, points: number | undefined, member: MemberInput | undefined): ResolvedMove {
+  if (!member || (points === undefined && !pointMoveOf(a.move, member.characterEffect)?.full)) return move;
+  const extra = pointExtra(a.move, member.characterEffect, member.talents, points, a.shots);
+  const bonus = pointBonus(a.move, member.characterEffect, member.constellation ?? 0, points);
+  return { ...move, ...(extra ? { extra: { ...move.extra, atk: (move.extra?.atk ?? 0) + (extra.atk ?? 0) } } : {}), ...(bonus ? { bonus } : {}) };
 }
 
 /** Transforma o projeto salvo nas entradas do motor. Lança ProjectResolveError se algo não existir nos dados. */
@@ -968,7 +999,7 @@ export function resolveProject(project: RotationProject, data: GameData, effects
     const base =
       a.move.talent === 'proc' ? procMove(procs[a.member] ?? [], a.move, a.displayName)
       : a.move.talent === 'reaction' ? reactionMove(a.move, a.displayName)
-      : withSpecial(resolveMove(moves, a.move, a.displayName, withPoints(a, points[i], members[a.member])), a.move.variant, members[a.member]?.characterEffect);
+      : withSpecial(withChoices(resolveMove(moves, a.move, a.displayName, a.extraScale), a, points[i], members[a.member]), a.move.variant, members[a.member]?.characterEffect);
     // Sem `element` na ação, o golpe é do elemento do personagem (no modo planilha, sempre).
     const move = a.element ? { ...base, element: a.element } : base;
     const mine = lastHit[a.member] ?? {};

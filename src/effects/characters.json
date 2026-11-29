@@ -1160,6 +1160,250 @@
     "fonte_info": "planilha Mavuika_Iansan_Combo2, aba \"Personagens (efeitos)\". Supremo: 139% do ATK base (nv 13 + C1, sua planilha)."
   },
   {
+    "character": "Navia",
+    "atkPct": 0,
+    "dmgPct": 0,
+    "critRate": 0,
+    "critDmg": 0,
+    "em": 0,
+    "appliesToSelf": false,
+    "buffs": [
+      {
+        "id": "a1",
+        "label": "Navia A1",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 4,
+        "auto": {
+          "on": [
+            "skill"
+          ],
+          "cast": true
+        },
+        "infusion": "Geo",
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {
+            "normal": 0.4,
+            "charged": 0.4,
+            "plunge": 0.4
+          },
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "+40% de DMG de Normal, Carregado e Imersivo por 4 s depois da habilidade: a janela nasce sozinha. A conversão para Geo não entra."
+      },
+      {
+        "id": "a4",
+        "label": "Navia A4",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "stats": {
+          "atkPct": 0.2,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "scale": {
+            "of": [
+              "Pyro",
+              "Electro",
+              "Cryo",
+              "Hydro"
+            ],
+            "table": [
+              1,
+              2,
+              2
+            ]
+          }
+        },
+        "flat": [],
+        "note": "+20% de ATK por membro Pyro, Electro, Cryo ou Hydro do time (até 2)."
+      },
+      {
+        "id": "c4",
+        "label": "Navia C4",
+        "minConstellation": 4,
+        "scope": "self",
+        "timed": true,
+        "duration": 8,
+        "auto": {
+          "on": [
+            "burst"
+          ]
+        },
+        "resShred": {
+          "value": 0.2,
+          "elements": [
+            "Geo"
+          ]
+        },
+        "flat": [],
+        "note": "RES Geo do inimigo -20% por 8 s depois do Singing Salute acertar: janela de tempo, o usuário liga e decide a duração (antes estava sempre ligado)."
+      }
+    ],
+    "notes": [
+      {
+        "src": "const1",
+        "kind": "utility",
+        "note": "Só energia e recarga."
+      },
+      {
+        "src": "p1",
+        "kind": "partial",
+        "note": "Entra o +40% de DMG de Normal, Carregado e Imersivo (janela de 4 s). A infusão Geo da A1 entra escolhendo o golpe em \"Ataque normal (Geo)\" na Rotação."
+      }
+    ],
+    "infos": [
+      {
+        "src": "const6",
+        "kind": "energia",
+        "label": "Acúmulos acima de 3",
+        "text": "cada um dá 45% de Dano Crítico ao disparo (já no cálculo, pela escolha de acúmulos no golpe) e volta para a Navia"
+      },
+      {
+        "src": "const1",
+        "kind": "energia",
+        "label": "Energia por Crystal Shrapnel",
+        "text": "cada acúmulo gasto devolve 3 de Energia (até 9) e reduz a recarga do Singing Salute em 1 s (até 3 s)"
+      }
+    ],
+    "procs": [
+      {
+        "id": "c2",
+        "label": "Navia C2: Cannon Fire Support",
+        "scale": {},
+        "minConstellation": 2,
+        "src": "const2",
+        "of": {
+          "talent": "burst",
+          "label": "Cannon Fire Support DMG",
+          "variant": 0,
+          "fraction": 1
+        },
+        "note": "Um tiro de Cannon Fire Support (100% do golpe do Supremo, conta como Supremo) por Ceremonial Crystalshot."
+      }
+    ],
+    "factions": [],
+    "specialMoves": [],
+    "pointMoves": [
+      {
+        "talent": "skill",
+        "labels": [
+          "Rosula Shardshot Base DMG",
+          "Surging Blade DMG"
+        ],
+        "levelTalent": "skill",
+        "perPoint": [
+          3.948,
+          4.2441,
+          4.5402,
+          4.935,
+          5.2311,
+          5.5272,
+          5.922,
+          6.3168,
+          6.7116,
+          7.1064,
+          7.5012,
+          7.896,
+          8.3895,
+          8.883,
+          9.3765
+        ],
+        "max": 6,
+        "unit": "Crystal Shrapnel gastos",
+        "shots": {
+          "label": "Rosula Shardshot Base DMG",
+          "fired": [
+            5,
+            7,
+            9,
+            11,
+            11,
+            11,
+            11
+          ],
+          "mult": [
+            0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.36,
+            0.4,
+            0.6,
+            0.66,
+            0.9,
+            1
+          ]
+        },
+        "bonus": [
+          {
+            "stat": "dmg",
+            "per": 0.15,
+            "above": 3,
+            "upTo": 6
+          },
+          {
+            "stat": "critRate",
+            "per": 0.12,
+            "above": 0,
+            "upTo": 3,
+            "minConstellation": 2,
+            "onlyShot": true
+          },
+          {
+            "stat": "critDmg",
+            "per": 0.45,
+            "above": 3,
+            "upTo": 6,
+            "minConstellation": 6,
+            "onlyShot": true
+          }
+        ]
+      }
+    ],
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+  },
+  {
     "character": "Lyney",
     "atkPct": 0,
     "dmgPct": 0,
@@ -6585,239 +6829,6 @@
         "minConstellation": 6,
         "src": "const6",
         "note": "Cada ataque do Glimbright Shade vale 200% do ATK (200% é literal do texto) e conta como Normal. No máximo 1 por segundo e 6 por Night Vigil: adicione até 6 execuções."
-      }
-    ],
-    "factions": [],
-    "specialMoves": [],
-    "pointMoves": [],
-    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
-  },
-  {
-    "character": "Navia",
-    "atkPct": 0,
-    "dmgPct": 0,
-    "critRate": 0,
-    "critDmg": 0,
-    "em": 0,
-    "appliesToSelf": false,
-    "buffs": [
-      {
-        "id": "a1",
-        "label": "Navia A1",
-        "minConstellation": 0,
-        "scope": "self",
-        "timed": true,
-        "duration": 4,
-        "auto": {
-          "on": [
-            "skill"
-          ],
-          "cast": true
-        },
-        "stats": {
-          "atkPct": 0,
-          "dmgPct": 0,
-          "critRate": 0,
-          "critDmg": 0,
-          "em": 0,
-          "er": 0,
-          "hpPct": 0,
-          "defPct": 0,
-          "dmgPctByType": {
-            "normal": 0.4,
-            "charged": 0.4,
-            "plunge": 0.4
-          },
-          "critRateByType": {},
-          "critDmgByType": {},
-          "baseMultByType": {},
-          "defIgnore": 0,
-          "atkFlat": 0,
-          "atkBaseFlat": 0,
-          "hpFlat": 0,
-          "defFlat": 0,
-          "physDmgPct": 0,
-          "physCritDmg": 0,
-          "reactionBonus": {}
-        },
-        "flat": [],
-        "note": "+40% de DMG de Normal, Carregado e Imersivo por 4 s depois da habilidade: a janela nasce sozinha. A conversão para Geo não entra."
-      },
-      {
-        "id": "a4",
-        "label": "Navia A4",
-        "minConstellation": 0,
-        "scope": "self",
-        "timed": false,
-        "stats": {
-          "atkPct": 0.2,
-          "dmgPct": 0,
-          "critRate": 0,
-          "critDmg": 0,
-          "em": 0,
-          "er": 0,
-          "hpPct": 0,
-          "defPct": 0,
-          "dmgPctByType": {},
-          "critRateByType": {},
-          "critDmgByType": {},
-          "baseMultByType": {},
-          "defIgnore": 0,
-          "atkFlat": 0,
-          "atkBaseFlat": 0,
-          "hpFlat": 0,
-          "defFlat": 0,
-          "physDmgPct": 0,
-          "physCritDmg": 0,
-          "reactionBonus": {}
-        },
-        "team": {
-          "scale": {
-            "of": [
-              "Pyro",
-              "Electro",
-              "Cryo",
-              "Hydro"
-            ],
-            "table": [
-              1,
-              2,
-              2
-            ]
-          }
-        },
-        "flat": [],
-        "note": "+20% de ATK por membro Pyro, Electro, Cryo ou Hydro do time (até 2)."
-      },
-      {
-        "id": "c2",
-        "label": "Navia C2",
-        "minConstellation": 2,
-        "scope": "self",
-        "timed": true,
-        "stats": {
-          "atkPct": 0,
-          "dmgPct": 0,
-          "critRate": 0,
-          "critDmg": 0,
-          "em": 0,
-          "er": 0,
-          "hpPct": 0,
-          "defPct": 0,
-          "dmgPctByType": {},
-          "critRateByType": {
-            "skill": 0.36
-          },
-          "critDmgByType": {},
-          "baseMultByType": {},
-          "defIgnore": 0,
-          "atkFlat": 0,
-          "atkBaseFlat": 0,
-          "hpFlat": 0,
-          "defFlat": 0,
-          "physDmgPct": 0,
-          "physCritDmg": 0,
-          "reactionBonus": {}
-        },
-        "flat": [],
-        "stacks": {
-          "max": 3
-        },
-        "note": "Assume 3 stacks de Crystal Shrapnel gastos (+36% de Taxa Crítica na habilidade): ligue na janela. O tiro do canhão não entra."
-      },
-      {
-        "id": "c6",
-        "label": "Navia C6",
-        "minConstellation": 6,
-        "scope": "self",
-        "timed": true,
-        "stats": {
-          "atkPct": 0,
-          "dmgPct": 0,
-          "critRate": 0,
-          "critDmg": 0,
-          "em": 0,
-          "er": 0,
-          "hpPct": 0,
-          "defPct": 0,
-          "dmgPctByType": {},
-          "critRateByType": {},
-          "critDmgByType": {
-            "skill": 1.35
-          },
-          "baseMultByType": {},
-          "defIgnore": 0,
-          "atkFlat": 0,
-          "atkBaseFlat": 0,
-          "hpFlat": 0,
-          "defFlat": 0,
-          "physDmgPct": 0,
-          "physCritDmg": 0,
-          "reactionBonus": {}
-        },
-        "flat": [],
-        "stacks": {
-          "max": 3,
-          "unit": "stacks acima de 3"
-        },
-        "note": "Assume 6 stacks de Crystal Shrapnel (3 acima de 3): +135% de Dano Crítico no Ceremonial Crystalshot: ligue na janela do golpe."
-      },
-      {
-        "id": "c4",
-        "label": "Navia C4",
-        "minConstellation": 4,
-        "scope": "self",
-        "timed": true,
-        "duration": 8,
-        "auto": {
-          "on": [
-            "burst"
-          ]
-        },
-        "resShred": {
-          "value": 0.2,
-          "elements": [
-            "Geo"
-          ]
-        },
-        "flat": [],
-        "note": "RES Geo do inimigo -20% por 8 s depois do Singing Salute acertar: janela de tempo, o usuário liga e decide a duração (antes estava sempre ligado)."
-      }
-    ],
-    "notes": [
-      {
-        "src": "const1",
-        "kind": "utility",
-        "note": "Só energia e recarga."
-      },
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Entra o +40% de DMG de Normal, Carregado e Imersivo (janela de 4 s). A infusão Geo da A1 entra escolhendo o golpe em \"Ataque normal (Geo)\" na Rotação."
-      }
-    ],
-    "infos": [
-      {
-        "src": "const1",
-        "kind": "energia",
-        "label": "Energia por Crystal Shrapnel",
-        "text": "cada acúmulo gasto devolve 3 de Energia (até 9) e reduz a recarga do Singing Salute em 1 s (até 3 s)"
-      }
-    ],
-    "procs": [
-      {
-        "id": "c2",
-        "label": "Navia C2: Cannon Fire Support",
-        "scale": {},
-        "minConstellation": 2,
-        "src": "const2",
-        "of": {
-          "talent": "burst",
-          "label": "Cannon Fire Support DMG",
-          "variant": 0,
-          "fraction": 1
-        },
-        "note": "Um tiro de Cannon Fire Support (100% do golpe do Supremo, conta como Supremo) por Ceremonial Crystalshot."
       }
     ],
     "factions": [],

@@ -218,7 +218,7 @@ export const LOTE: Lote = {
       p4: u('Só mini-mapa.'),
     },
     Nefer: {
-      p1: x('Entra a Maestria +100 com 3 stacks de Véu da Falsidade (Moonsign: Ascendant Gleam). Pendente: o +40% de DMG do Supremo por stack (linha "DMG Bonus" do Supremo) não entra: o formato não aplica esse bônus por stack ao Supremo.'),
+      p1: null,
     },
     'Aether (Dendro)': travelerNotes,
     'Lumine (Dendro)': travelerNotes,

@@ -113,7 +113,7 @@ export const LOTE: Lote = {
       p4: x('Pendente: os stacks de Astral Glow of Mercury aumentam em 5% cada o Vaporizar de OUTRO aliado, e o formato não tem bônus de Vaporizar. Só a extensão do Presságio (+2 s) é utilidade.'),
     },
     'Sangonomiya Kokomi': {
-      p2: x('Pendente: o dano extra de Normal e Carregado por 15% do Bônus de Cura não entra, porque o motor não tem o stat Bônus de Cura (nem o 25% do A4, nem o do artefato).'),
+      p2: x('Entra o dano pelos 25% de Bônus de Cura de nascença (3,75% do HP máximo no Normal e no Carregado). O Bônus de Cura de artefato não entra.'),
       p4: x('Entra a Taxa Crítica -100%. O Bônus de Cura de 25% é só informativo.'),
     },
   },

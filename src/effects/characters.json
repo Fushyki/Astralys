@@ -3589,7 +3589,7 @@
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Pendente: os +25% de DMG das Transient Blossoms (inimigo com menos de 50% de HP) não entram, porque o formato não limita um bônus em % a um golpe só (valeria para o Skill DMG também). Os +240% da DEF só valem com um Silver Isotoma dele em campo (Hexerei) e dano fixo não tem liga/desliga."
+        "note": "Entram os +25% das Transient Blossoms (inimigo com menos de 50% de HP: ligue na janela). Os +240% da DEF só valem com um Silver Isotoma dele em campo (Hexerei) e não entram."
       },
       {
         "src": "p4",
@@ -10917,7 +10917,7 @@
       {
         "src": "p2",
         "kind": "partial",
-        "note": "Pendente: o dano extra de Normal e Carregado por 15% do Bônus de Cura não entra, porque o motor não tem o stat Bônus de Cura (nem o 25% do A4, nem o do artefato)."
+        "note": "Entra o dano pelos 25% de Bônus de Cura de nascença (3,75% do HP máximo no Normal e no Carregado). O Bônus de Cura de artefato não entra."
       },
       {
         "src": "const2",
@@ -18183,11 +18183,6 @@
         "src": "const2",
         "kind": "partial",
         "note": "A Maestria extra (200 no lugar de 100) entra; o Phantasm Performance de até 140% entra pelo buff dos Véus."
-      },
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Entra a Maestria +100 com 3 stacks de Véu da Falsidade (Moonsign: Ascendant Gleam). Pendente: o +40% de DMG do Supremo por stack (linha \"DMG Bonus\" do Supremo) não entra: o formato não aplica esse bônus por stack ao Supremo."
       }
     ],
     "infos": [],
@@ -18709,7 +18704,7 @@
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Pendente: o Supremo reforçado depende de qual elemento domina o time (Pyro 130% do dano; Hydro cura; Electro mais um robô; Cryo menos intervalo), com regra de desempate que o formato não expressa."
+        "note": "Entra o robô Pyro (130% do dano, escolha manual). Hydro (cura), Electro (um robô a mais) e Cryo (intervalo menor) não entram."
       },
       {
         "src": "const1",
@@ -18719,7 +18714,7 @@
       {
         "src": "const2",
         "kind": "partial",
-        "note": "Só amplia o A1 (robôs melhorados pelos elementos do time), que não entra."
+        "note": "Só amplia o A1 (robôs melhorados pelos elementos do time); dele só o robô Pyro entra."
       },
       {
         "src": "const4",
@@ -20545,12 +20540,12 @@
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Pendente: Will to Win aumenta o dano da habilidade especial e do Supremo (0,4% por ponto), mas o texto não traz o limite de pontos; não entra."
+        "note": "Entra o dano por Will to Win consumida (0,4% por ponto, limite do Genshin Optimizer). O ganho de pontos não entra."
       },
       {
         "src": "const4",
-        "kind": "partial",
-        "note": "Energia é informativa. Pendente: Supremo com Will to Win no máximo (sem o limite no texto)."
+        "kind": "utility",
+        "note": "Só energia; o Will to Win do Supremo é escolhido no efeito."
       },
       {
         "src": "const6",
@@ -20570,7 +20565,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Pendente: limite de Will to Win x3 e ganho x5 dos aliados (sem o limite base no texto, não dá para calcular)."
+        "note": "Entra o limite de Will to Win triplicado. O ganho 5x dos aliados não entra."
       },
       {
         "src": "const2",
@@ -24096,11 +24091,6 @@
         "src": "const1",
         "kind": "partial",
         "note": "Entra o +20% de DMG de Redemoinho Estelar. O uso extra do Windborne Sword não muda o dano por golpe."
-      },
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Pendente: os Spirit Blades causam 100% + 10% por stack do dano original (até 6 stacks); o formato não multiplica o dano de golpes específicos."
       }
     ],
     "infos": [],

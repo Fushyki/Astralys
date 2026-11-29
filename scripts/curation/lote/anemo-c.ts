@@ -135,7 +135,7 @@ export const LOTE: Lote = {
       p4: x('Entram a Maestria do time, o dano periódico reforçado e o Redemoinho Estelar extra (golpes extras). Pendente: quantas vezes o reforço dispara depende dos Redemoinhos (1 por 2,5 s), por isso você coloca um golpe por gatilho.'),
     },
     Jahoda: {
-      p1: x('Pendente: o Supremo reforçado depende de qual elemento domina o time (Pyro 130% do dano; Hydro cura; Electro mais um robô; Cryo menos intervalo), com regra de desempate que o formato não expressa.'),
+      p1: x('Entra o robô Pyro (130% do dano, escolha manual). Hydro (cura), Electro (um robô a mais) e Cryo (intervalo menor) não entram.'),
       const1: x('Pendente: 50% de chance de ricochete, sem valor de dano no texto além do próprio Meowball.'),
     },
     Varka: {
@@ -147,7 +147,7 @@ export const LOTE: Lote = {
       p1: x('Entra o martelo (golpe extra "Prune A1"). O elemento é o da conversão: escolha no golpe.'),
     },
     Vesna: {
-      p1: x('Pendente: os Spirit Blades causam 100% + 10% por stack do dano original (até 6 stacks); o formato não multiplica o dano de golpes específicos.'),
+      p1: null,
       const1: x('Entra o +20% de DMG de Redemoinho Estelar. O uso extra do Windborne Sword não muda o dano por golpe.'),
     },
   },

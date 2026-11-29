@@ -28,7 +28,7 @@ export const NOTES_5: CharacterNotes = {
     const1: x('Os stacks de Cycle of Enlightenment dos aliados (dano extra por golpe) não entram: dano fixo que vem de outro personagem.'),
     const6: x('A redução de 30% de DEF do inimigo (6 s) e o dano extra do Principle of Darkness não entram.'),
   },
-  Jahoda: { p1: x('Entra o robô Pyro (130%, escolha manual). Electro (robô a mais) e Cryo (intervalo menor) não entram.'), const1: x('A segunda bola (50% de chance) não entra.'), const2: x('Só amplia o A1 (robôs melhorados pelos elementos do time), que não entra.'), const4: u('Só energia.') },
+  Jahoda: { p1: x('Entra o robô Pyro (130%, escolha manual). Electro (robô a mais) e Cryo (intervalo menor) não entram.'), const1: x('A segunda bola (50% de chance) não entra.'), const2: x('Só amplia o A1 (robôs melhorados pelos elementos do time); dele só o robô Pyro entra.'), const4: u('Só energia.') },
   Columbina: { p2: x('Os golpes extras por chance (33%) do Lunar-Carregado e do Lunar-Cristalizar e o Moonridge Dew não entram: dependem de chance; ponha os golpes a mais na rotação.') },
   Zibai: {
     p1: x('O dano extra do 2º golpe do Spirit Steed\'s Stride (60% da DEF) não entra: o motor não tem bônus Lunar só de um golpe.'),

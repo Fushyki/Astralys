@@ -91,7 +91,7 @@ export const LOTE: Lote = {
       const6: x('Pendente: o +70% de Dano Crítico dos Carregados não entra. No cadastro (moves.json) os golpes de Carregado dele (Arataki Kesagiri e Saichimonji Slash) são "normal", e o formato só filtra o crítico por tipo: valer para "normal" subiria também os 4 golpes do Normal. A curadoria antiga usava "charged", que não casa com nenhum golpe dele. A chance de 50% de não gastar stacks também não entra.'),
     },
     Albedo: {
-      p1: x('Pendente: os +25% de DMG das Transient Blossoms (inimigo com menos de 50% de HP) não entram, porque o formato não limita um bônus em % a um golpe só (valeria para o Skill DMG também). Os +240% da DEF só valem com um Silver Isotoma dele em campo (Hexerei) e dano fixo não tem liga/desliga.'),
+      p1: x('Entram os +25% das Transient Blossoms (inimigo com menos de 50% de HP: ligue na janela). Os +240% da DEF só valem com um Silver Isotoma dele em campo (Hexerei) e não entram.'),
       p4: x('Entram os dois bônus de DMG por DEF do Secret Rite (Solar Isotoma, 12%; Silver Isotoma para Hexerei, 30%). A geração do Silver Isotoma e das Transient Blossoms extras não entra.'),
       const4: x('Entra o +30% de Imersivo dentro do Solar Isotoma. Pendente: o +30% do impacto no solo depois de pular num Silver Isotoma (3 s) é de um golpe só e não entra.'),
       const6: x('Entra o +17% de DMG (janela). Pendente: o +250% da DEF no Fatal Blossom por 20 s depende de destruir Silver Isotomas (Hexerei) e dano fixo não tem liga/desliga.'),

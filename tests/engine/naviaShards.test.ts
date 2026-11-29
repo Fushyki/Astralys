@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { analyzeProject, resolveProject, type EffectsData, type GameData, type RotationProject } from '../../src/engine';
+import { analyzeProject, assembleTeam, damageTable, resolveProject, type EffectsData, type GameData, type RotationProject } from '../../src/engine';
 import { sampleProject } from '../../src/features/rotation/persistence';
 
 const json = <T>(p: string): T => JSON.parse(readFileSync(path.resolve(__dirname, '../..', p), 'utf8'));
@@ -14,6 +14,7 @@ function run(constellation: number, choices: { label?: string; points?: number; 
   const base = sampleProject();
   const project = {
     ...base,
+    compat: undefined,
     elementMode: 'kit',
     buffWindows: [],
     members: base.members.map((m, i) => (i === 0 ? { character: 'Navia', constellation, weapon: "Wolf's Gravestone", refinement: 1, artifacts: m.artifacts, talents: { normal: 10, skill: 10, burst: 10 } } : m)),
@@ -57,5 +58,20 @@ describe('Navia: Crystal Shrapnel no disparo', () => {
     expect(six.critRate - c0.critRate).toBeCloseTo(0.36);
     expect(six.critDmg - c0.critDmg).toBeCloseTo(1.35);
     expect(blade.critDmg).toBeCloseTo(c0.critDmg);
+  });
+});
+
+describe('Navia: A1 na aba Talentos', () => {
+  const table = (disabled: string[]) => {
+    const base = sampleProject();
+    const project = { ...base, compat: undefined,
+    elementMode: 'kit', disabled, members: base.members.map((m, i) => (i === 0 ? { ...m, character: 'Navia', weapon: "Wolf's Gravestone" } : m)), actions: [], buffWindows: [] } as unknown as RotationProject;
+    const r = resolveProject(project, game, effects);
+    const assembly = assembleTeam(r.team);
+    return damageTable({ team: r.team, assembly, rolls: r.team.members.map(() => ({ ATK: 0, 'ATK%': 0, HP: 0, 'HP%': 0, DEF: 0, 'DEF%': 0, EM: 0, ER: 0, CR: 0, CD: 0 })), member: 0, moves: game.moves, reaction: 'none' }).find((x) => x.move.label === '1-Hit DMG')!.element;
+  };
+  it('ligada infunde Geo; desligada fica Físico', () => {
+    expect(table([])).toBe('Geo');
+    expect(table(['cbuff-0-a1'])).toBe('Physical');
   });
 });

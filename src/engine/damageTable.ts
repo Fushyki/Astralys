@@ -67,8 +67,10 @@ export function damageTable(input: DamageTableInput): DamageRow[] {
     activeTags: tags,
     dmgAdjust: 0,
   }));
+  // Como no Genshin Optimizer, a condição ligada também infunde (A1 da Navia), salvo infusão escolhida pelo usuário.
+  const infused = team.members[member].characterEffect?.buffs.find((b) => b.infusion && assembly.buffs.some((x) => x.id === `cbuff-${member}-${b.id}`))?.infusion;
   const ctx: RotationContext = {
-    members: team.members,
+    members: infused ? team.members.map((m, i) => (i === member ? { ...m, normalInfusion: m.normalInfusion ?? infused } : m)) : team.members,
     assembly,
     config: team.config,
     rolls: input.rolls,

@@ -1181,6 +1181,7 @@
           ],
           "cast": true
         },
+        "infusion": "Geo",
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,

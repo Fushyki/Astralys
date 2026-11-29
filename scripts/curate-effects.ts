@@ -652,6 +652,7 @@ function buildCharacters(): CharacterEffect[] {
         ...(b.forFactions ? { forFactions: b.forFactions } : {}),
         ...(b.condition ? { condition: b.condition } : {}),
         ...(b.onlyLabels ? { onlyLabels: b.onlyLabels } : {}),
+        ...(b.infusion ? { infusion: b.infusion } : {}),
         ...(b.onMove ? { onMove: { labels: b.onMove.labels, ...(b.onMove.defFlat !== undefined ? { defFlat: v(b.onMove.defFlat) } : {}), ...(b.onMove.dmg !== undefined ? { dmg: v(b.onMove.dmg) } : {}), ...(b.onMove.first ? { first: true } : {}) } } : {}),
         ...(b.moveMult ? { moveMult: { labels: b.moveMult.labels, extra: v(b.moveMult.extra), ...(b.moveMult.talents ? { talents: b.moveMult.talents } : {}) } } : {}),
         ...(b.replaces ? { replaces: b.replaces } : {}),

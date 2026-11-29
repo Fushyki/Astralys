@@ -23,7 +23,7 @@ export const CHARACTERS_14: Record<string, BuffCuration[]> = {
     { id: 'c2', label: 'Furina C2', src: 'const2', scope: 'self', timed: true, stats: { hpPct: { p: 4 } }, expect: 'Her maximum Max HP increase is 140%', note: 'Assume o aumento máximo de HP (+140%, com Fanfare muito acima do limite): ligue na janela do Supremo.' },
   ],
   Navia: [
-    { id: 'a1', label: 'Navia A1', src: 'p1', scope: 'self', timed: true, stats: { byType: { normal: { p: 0 }, charged: { p: 0 }, plunge: { p: 0 } } }, expect: 'will be increased by 40%', note: '+40% de DMG de Normal, Carregado e Imersivo por 4 s depois da habilidade: ligue na janela. A conversão para Geo não entra.' },
+    { id: 'a1', label: 'Navia A1', src: 'p1', scope: 'self', timed: true, infusion: 'Geo', stats: { byType: { normal: { p: 0 }, charged: { p: 0 }, plunge: { p: 0 } } }, expect: 'will be increased by 40%', note: '+40% de DMG de Normal, Carregado e Imersivo por 4 s depois da habilidade: ligue na janela. A conversão para Geo não entra.' },
     { id: 'a4', label: 'Navia A4', src: 'p2', scope: 'self', timed: false, stats: { atkPct: { p: 0 } }, team: { scale: { of: ['Pyro', 'Electro', 'Cryo', 'Hydro'], table: [1, 2, 2] } }, expect: 'Navia gains 20% increased ATK', note: '+20% de ATK por membro Pyro, Electro, Cryo ou Hydro do time (até 2).' },
   ],
   Xianyun: [

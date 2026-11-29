@@ -369,6 +369,8 @@ export const CharacterBuffSchema = z.object({
   onMove: z.object({ labels: z.array(z.string()).min(1), defFlat: z.number().optional(), dmg: z.number().optional(), first: z.boolean().optional() }).optional(),
   /** Buff próprio com janela que só vale nestes golpes (rótulos do kit). */
   onlyLabels: z.array(z.string()).min(1).optional(),
+  /** Infusão dos ataques normais enquanto o buff vale (aba Talentos; na Rotação o elemento é escolhido no golpe). */
+  infusion: ElementSchema.optional(),
   /** Id de outro buff do mesmo personagem que este REFORÇA: com este ativo (constelação), o outro sai e este entra no lugar (não somam; ex.: Flins C4 sobre o A4). */
   replaces: z.string().optional(),
   /** Usa a faixa do personagem (`char:<membro>`) em vez de uma faixa com o nome do buff: mantém as janelas de projetos que já tinham o ATK fixo dele. */

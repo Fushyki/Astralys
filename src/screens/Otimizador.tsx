@@ -516,7 +516,7 @@ export function OtimizadorPanel({ index }: { index: number }) {
     const lo = loadoutFromPieces(pieces, data.game);
     const probe = { ...ref, pieces: undefined, piecesChoice: 'generic' as const, noArtifacts: undefined, manualRolls: undefined, artifacts: lo.artifacts, primarySet: lo.primarySet, secondarySet: lo.secondarySet, fourPiece: lo.fourPiece, ...(comum ? { totalRolls: undefined } : {}) };
     const r = resolveProject({ ...project, members: project.members.map((m, i) => (i === index ? probe : m)) }, data.game, data.effects);
-    const team = comum ? { ...r.team, members: r.team.members.map((m, i) => (i === index ? { ...m, liquidRolls: undefined } : m)) } : r.team;
+    const team = comum ? { ...r.team, members: r.team.members.map((m, i) => (i === index ? { ...m, liquidRolls: undefined, teamCrit: true } : m)) } : r.team;
     return analyzeProject({ team, actions: r.actions, flatEffects: r.flatEffects, ampCoefficient: r.ampCoefficient }).optimization.rolls[index];
   };
   const manualBox = character ? (

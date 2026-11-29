@@ -233,6 +233,8 @@ export interface MemberInput {
   minOwnAtk?: number;
   /** Padrão KQM (KQMS): procs LIVRES (20; menos 2 por peça 4★) além dos 2 fixos de cada substat; no máximo 2 livres por substat em cada peça, nenhum no stat principal da peça. Ausente = regra da planilha. */
   liquidRolls?: number;
+  /** Sem `liquidRolls`: a busca do KQM (que enxerga o crítico dos buffs) com o orçamento e os tetos comuns (botão "Otimizado Comum"). */
+  teamCrit?: boolean;
   /** Foco do KQM: id do golpe cujo dano o otimizador de substats maximiza. Ausente = a rotação inteira do membro. */
   kqmFocus?: string;
   /** Foco do KQM em um stat (personagem que escala em HP, ER…): os procs livres vão para ele em vez de seguir o dano. Tem prioridade sobre `kqmFocus`. */

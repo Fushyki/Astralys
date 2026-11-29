@@ -107,6 +107,15 @@ describe('sets no motor', () => {
     expect(pyroSet.dmgBonus - none.dmgBonus).toBeCloseTo(0.15, 9);
   });
 
+  it('Crimson Witch 4 peças: +40% de Sobrecarga, Queimadura e Brotar e mais 2 stacks opcionais (padrão 0)', () => {
+    const s = statsOf(withSets('Crimson Witch of Flames'));
+    expect(s.reactionBonus.overloaded).toBeCloseTo(0.4, 9);
+    expect(s.reactionBonus.burning).toBeCloseTo(0.4, 9);
+    expect(s.reactionBonus.burgeon).toBeCloseTo(0.4, 9);
+    const stacks = sets.find((x) => x.set === 'Crimson Witch of Flames')!.fourPiece!.buffs![0];
+    expect([stacks.stacks?.max, stacks.stacks?.default, stacks.stats?.dmgPct]).toEqual([2, 0, 0.15]);
+  });
+
   it('2 peças soltas (fourPiece=false) não ativam o bônus de 4 peças', () => {
     const four = statsOf(withSets('Obsidian Codex'));
     const two = statsOf(withSets('Obsidian Codex', undefined, false));

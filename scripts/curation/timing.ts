@@ -232,7 +232,7 @@ export const SET_TIMING: Record<string, TimeCur[]> = {
   Instructor: [{ team: true, s: p(0), auto: ANY }],
   'Viridescent Venerer': [{ res: true, s: p(2), auto: ANY }],
   'Glacier and Snowfield': [{ root: ['dmgPct'], s: p(2), auto: BURST }],
-  'Crimson Witch of Flames': [{ root: ['dmgPct'], label: 'Stack depois da Habilidade', s: p(4), auto: USE_SKILL }],
+  'Crimson Witch of Flames': [{ root: ['dmgPct'], label: 'Stack depois da Habilidade', s: p(4), auto: USE_SKILL }, { buff: 'stacks-extra', s: p(4), auto: USE_SKILL }],
   'Noblesse Oblige': [{ team: true, s: p(1), auto: USE_BURST }],
   'Bloodstained Chivalry': [{ buff: 'carregado', s: p(0) }],
   'Archaic Petra': [{ buff: 'geo', s: p(1) }],

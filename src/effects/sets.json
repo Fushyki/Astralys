@@ -715,15 +715,48 @@
       "em": 0,
       "dmgPctByType": {},
       "meltBonus": 0.15,
-      "vaporizeBonus": 0.15
+      "vaporizeBonus": 0.15,
+      "reactionBonus": {
+        "overloaded": 0.4,
+        "burning": 0.4,
+        "burgeon": 0.4
+      },
+      "buffs": [
+        {
+          "id": "stacks-extra",
+          "label": "Stacks além do primeiro",
+          "scope": "self",
+          "timed": false,
+          "minConstellation": 0,
+          "stats": {
+            "dmgPct": 0.15
+          },
+          "stacks": {
+            "max": 2,
+            "default": 0,
+            "unit": "usos extras da Habilidade em 10 s (além do primeiro)"
+          },
+          "note": "O primeiro stack (+7,5% de DMG) já conta; escolha mais 1 ou 2 (+7,5% cada)."
+        }
+      ]
     },
-    "fonte_info": "planilha Mavuika_Iansan_Combo2, aba \"Sets (efeitos)\". 1 stack",
+    "fonte_info": "planilha Mavuika_Iansan_Combo2, aba \"Sets (efeitos)\" (1 stack por padrão); até mais 2 stacks e +40% de Sobrecarga, Queimadura e Brotar: Lunaris 7.2.0 (descrição do 4 peças) e Genshin Optimizer.",
     "timing": [
       {
         "root": [
           "dmgPct"
         ],
         "label": "Stack depois da Habilidade",
+        "duration": 10,
+        "auto": {
+          "on": [
+            "skill"
+          ],
+          "cast": true
+        }
+      },
+      {
+        "buff": "stacks-extra",
         "duration": 10,
         "auto": {
           "on": [

@@ -473,24 +473,24 @@ export function OtimizadorPanel({ index }: { index: number }) {
     }
   })();
 
-  /** Foco do KQM: o mesmo seletor de golpes da otimização; sem golpe vale a rotação inteira. */
+  /** Foco dos dois botões de otimizar: o mesmo seletor de golpes da otimização; sem golpe vale a rotação inteira. */
   const focusNode = (
     <div className="ot-field">
-      <span className="lbl">Foco do KQM</span>
-      <div className="ot-seg" role="group" aria-label="Foco do KQM: dano ou um stat">
+      <span className="lbl">Foco da otimização</span>
+      <div className="ot-seg" role="group" aria-label="Foco da otimização: dano ou um stat">
         <button type="button" aria-pressed={!ref.kqmStat} onClick={() => update(index, { kqmStat: undefined })}>Dano</button>
         {(Object.keys(STAT_LABEL) as StatKey[]).map((k) => (
           <button key={k} type="button" aria-pressed={ref.kqmStat === k} onClick={() => update(index, { kqmStat: k })}>{STAT_LABEL[k]}</button>
         ))}
       </div>
       {ref.kqmStat && <p className="note small">Os procs livres vão para {STAT_LABEL[ref.kqmStat]}; o golpe de foco não pesa.</p>}
-      <button type="button" className="ot-movebtn" aria-haspopup="dialog" aria-label="Escolher o golpe de foco do KQM" disabled={!!ref.kqmStat} onClick={() => setPickingFocus(true)}>
+      <button type="button" className="ot-movebtn" aria-haspopup="dialog" aria-label="Escolher o golpe de foco" disabled={!!ref.kqmStat} onClick={() => setPickingFocus(true)}>
         {focusMove && <KindBadge kind={kindOf(focusMove)} />}
         <span className="n" style={{ color: focusMove ? damageColor(character ? (kitMode ? kitElement(character, focusMove, infusion) : (character.element as ElementOrPhysical)) : undefined, specialOfMove(focusMove, 0, effect)) : undefined }}>{focusMove ? displayName(focusMove) : 'Rotação completa'}</span>
         {focusMove && <FamilyBadge special={specialOfMove(focusMove, 0, effect)} />}
         <span className="chev" aria-hidden="true">▾</span>
       </button>
-      {!focusInRotation && <p className="note small">Este golpe não está na rotação: o KQM usa a rotação completa.</p>}
+      {!focusInRotation && <p className="note small">Este golpe não está na rotação: a otimização usa a rotação completa.</p>}
       {focusReport && (
         <div className="ot-focusdmg" data-testid="focus-damage">
           {focusReport.hit && (
@@ -508,12 +508,16 @@ export function OtimizadorPanel({ index }: { index: number }) {
       )}
     </div>
   );
-  /** KQM sobre as peças dadas: roda o motor com um personagem sem peças, mas com os stats principais e o set delas. */
-  const redistribute = (pieces: GoodArtifact[]) => {
+  /**
+   * Distribui os procs sobre as peças dadas: roda o motor com um personagem sem peças, mas com os stats principais e o set
+   * delas. `comum` = todos os procs das peças (45 em 5★), sem o orçamento nem os limites do KQM.
+   */
+  const redistribute = (pieces: GoodArtifact[], comum = false) => {
     const lo = loadoutFromPieces(pieces, data.game);
-    const probe = { ...ref, pieces: undefined, piecesChoice: 'generic' as const, noArtifacts: undefined, manualRolls: undefined, artifacts: lo.artifacts, primarySet: lo.primarySet, secondarySet: lo.secondarySet, fourPiece: lo.fourPiece };
+    const probe = { ...ref, pieces: undefined, piecesChoice: 'generic' as const, noArtifacts: undefined, manualRolls: undefined, artifacts: lo.artifacts, primarySet: lo.primarySet, secondarySet: lo.secondarySet, fourPiece: lo.fourPiece, ...(comum ? { totalRolls: undefined } : {}) };
     const r = resolveProject({ ...project, members: project.members.map((m, i) => (i === index ? probe : m)) }, data.game, data.effects);
-    return analyzeProject({ team: r.team, actions: r.actions, flatEffects: r.flatEffects, ampCoefficient: r.ampCoefficient }).optimization.rolls[index];
+    const team = comum ? { ...r.team, members: r.team.members.map((m, i) => (i === index ? { ...m, liquidRolls: undefined } : m)) } : r.team;
+    return analyzeProject({ team, actions: r.actions, flatEffects: r.flatEffects, ampCoefficient: r.ampCoefficient }).optimization.rolls[index];
   };
   const manualBox = character ? (
     <ManualBuild member={ref} focus={focusNode} redistribute={redistribute} rolls={v.bundle.optimization.rolls[index]} element={character.element} sets={data.game.artifacts} onChange={(patch) => update(index, patch)} />

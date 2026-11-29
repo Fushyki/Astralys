@@ -21,7 +21,8 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.evaluate(() => localStorage.clear());
   await page.goto(`${BASE}/projeto/exemplo/personagem/Mavuika?aba=otimizar`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.ot');
-  check('sem inventário o build manual já aparece', (await page.locator('.ot-seg[aria-label="Como montar o build"]').count()) === 1);
+  await page.waitForSelector('.ot-pieces > li');
+  check('sem inventário o build manual já aparece', (await page.locator('.ot-pieces > li').count()) === 5);
   await page.goto(`${BASE}/inventario`, { waitUntil: 'networkidle' });
   await page.setInputFiles('input[type=file]', path.join(__dirname, 'fixtures', 'otimizador.good.json'));
   await page.click('.inv-preview .dz-btn.gold');
@@ -31,10 +32,19 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.waitForSelector('.ot-top');
   await page.click('.ot-seg[aria-label="Dano de"] button:has-text("Manual")');
   await page.waitForSelector('.ot-pieces > li');
-  check('o build já mostra as 5 peças e o botão Otimizado (KQM)', (await page.locator('.ot-pieces > li').count()) === 5 && (await page.locator('button:has-text("Otimizado (KQM)")').count()) === 1);
-  check('KQM mostra a tabela Status, Procs e Valor', (await page.locator('.ot-mtable thead th').allTextContents()).join('|') === 'Status|Procs|Valor' && (await page.locator('.ot-mtable tbody tr').count()) >= 3);
+  check('o build já mostra as 5 peças e os dois botões de otimizar', (await page.locator('.ot-pieces > li').count()) === 5 && (await page.locator('button:has-text("Otimizado KQM")').count()) === 1 && (await page.locator('button:has-text("Otimizado Comum")').count()) === 1);
+  check('KQM mostra a tabela Status, Procs e Valor', (await page.locator('.ot-mtable thead th').allTextContents()).join('|') === 'Status|Procs|Valor|Status|Procs|Valor' && (await page.locator('.ot-mtable tbody tr').count()) >= 3);
   await page.screenshot({ path: path.join(OUT, 'manual-kqm.png'), fullPage: true });
-  await page.click('button:has-text("Otimizado (KQM)")');
+  // Ida e volta: o total de procs da tabela muda conforme o botão.
+  const total = async () => (await page.locator('.ot-mtable tfoot td').first().textContent()).replace(/s+/g, ' ').trim();
+  const seen = [];
+  for (const name of ['Otimizado Comum', 'Otimizado KQM', 'Otimizado Comum']) {
+    await page.click(`button:has-text("${name}")`);
+    await page.waitForTimeout(1500);
+    seen.push(await total());
+  }
+  check('Comum, KQM e Comum de novo: 45, 40 e 45 procs', seen.join(';') === '45 / 45;40 / 45;45 / 45', seen.join(';'));
+  await page.screenshot({ path: path.join(OUT, 'manual-comum.png'), fullPage: true });
   await page.waitForSelector('.ot-pieces > li');
   check('geram-se 5 peças', (await page.locator('.ot-pieces > li .ot-art').count()) === 5 || (await page.locator('.ot-pieces > li').count()) === 5);
   await page.waitForTimeout(900); // salvamento automático (400 ms)
@@ -54,8 +64,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.goto(`${BASE}/projeto/exemplo/personagem/Mavuika?aba=otimizar`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.ot-pieces > li');
   await page.screenshot({ path: path.join(OUT, 'manual.png'), fullPage: true });
-  await page.click('button:has-text("Otimizado (KQM)")');
-  check('o KQM redistribui os procs e mantém as 5 peças', (await page.locator('.ot-pieces > li').count()) === 5);
+  await page.click('button:has-text("Otimizado KQM")');
   check('sem erros de página', problems.length === 0, problems.join(' | '));
   await browser.close();
   process.exit(results.every(Boolean) ? 0 : 1);

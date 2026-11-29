@@ -63,6 +63,12 @@ export interface StatBlock {
    * `forElements`). Golpes de outro elemento ou Físicos não a recebem.
    */
   eleDmg: number;
+  /** DMG%, Taxa e Dano Crítico que só valem em golpes DAQUELE elemento (buffs `forElements`; 2 peças de outro elemento). */
+  dmgByElement: Record<string, number>;
+  critRateByElement: Record<string, number>;
+  critDmgByElement: Record<string, number>;
+  /** DMG% dos ataques Normais que não são Físicos (Candace). */
+  normalEle: number;
   /** Bônus de dano de reação (ex.: +40% de Sobrecarga do Thundering Fury), em fração. */
   reactionBonus: Record<ReactionBonusKey, number>;
   /** ATK base fixo (soma ao ATK de personagem + arma, antes dos % de ATK). */
@@ -80,10 +86,13 @@ const ZERO_REACTIONS = Object.fromEntries(REACTION_BONUS_KEYS.map((k) => [k, 0])
 const zeroReactions = () => ({ ...ZERO_REACTIONS });
 
 type ByType = Partial<Record<HitType, number>>;
-const BY_TYPE_KEYS = ['dmgByType', 'critRateByType', 'critDmgByType', 'baseMultByType', 'reactionBonus', 'resShred'] as const;
+const BY_TYPE_KEYS = ['dmgByType', 'critRateByType', 'critDmgByType', 'baseMultByType', 'reactionBonus', 'resShred', 'dmgByElement', 'critRateByElement', 'critDmgByElement'] as const;
 
-export type StatDelta = Partial<Omit<StatBlock, 'dmgByType' | 'critRateByType' | 'critDmgByType' | 'baseMultByType' | 'reactionBonus' | 'resShred'>> & {
+export type StatDelta = Partial<Omit<StatBlock, (typeof BY_TYPE_KEYS)[number]>> & {
   resShred?: Record<string, number>;
+  dmgByElement?: Record<string, number>;
+  critRateByElement?: Record<string, number>;
+  critDmgByElement?: Record<string, number>;
   dmgByType?: ByType;
   critRateByType?: ByType;
   critDmgByType?: ByType;
@@ -96,7 +105,7 @@ export const zeroBlock = (): StatBlock => ({
   dmgBonus: 0, dmgByType: { normal: 0, charged: 0, plunge: 0, skill: 0, burst: 0 },
   critRateByType: { normal: 0, charged: 0, plunge: 0, skill: 0, burst: 0 }, critDmgByType: { normal: 0, charged: 0, plunge: 0, skill: 0, burst: 0 },
   baseMultByType: { normal: 0, charged: 0, plunge: 0, skill: 0, burst: 0 },
-  meltBonus: 0, vaporizeBonus: 0, defIgnore: 0, physDmg: 0, physCritDmg: 0, eleDmg: 0, reactionBonus: zeroReactions(), atkBaseFlat: 0, defShred: 0, resShred: {},
+  meltBonus: 0, vaporizeBonus: 0, defIgnore: 0, physDmg: 0, physCritDmg: 0, eleDmg: 0, dmgByElement: {}, critRateByElement: {}, critDmgByElement: {}, normalEle: 0, reactionBonus: zeroReactions(), atkBaseFlat: 0, defShred: 0, resShred: {},
 });
 
 const BY_TYPE_SET: ReadonlySet<string> = new Set(BY_TYPE_KEYS);
@@ -169,7 +178,8 @@ export function lunarisStatDelta(stat: string, value: number, element: string): 
   if (stat === 'Healing') return null;
   if (stat === 'Physical%') return { physDmg: value };
   if (stat.endsWith('%') && /^(Pyro|Hydro|Anemo|Electro|Dendro|Cryo|Geo)%$/.test(stat)) {
-    return stat === `${element}%` ? { dmgBonus: value, eleDmg: value } : null;
+    // De outro elemento: só vale nos golpes dele (infusão).
+    return stat === `${element}%` ? { dmgBonus: value, eleDmg: value } : { dmgByElement: { [stat.slice(0, -1)]: value } };
   }
   return namedStatDelta(stat, value);
 }
@@ -223,6 +233,8 @@ export interface MemberInput {
   minOwnAtk?: number;
   /** Padrão KQM (KQMS): procs LIVRES (20; menos 2 por peça 4★) além dos 2 fixos de cada substat; no máximo 2 livres por substat em cada peça, nenhum no stat principal da peça. Ausente = regra da planilha. */
   liquidRolls?: number;
+  /** Sem `liquidRolls`: a busca do KQM (que enxerga o crítico dos buffs) com o orçamento e os tetos comuns (botão "Otimizado Comum"). */
+  teamCrit?: boolean;
   /** Foco do KQM: id do golpe cujo dano o otimizador de substats maximiza. Ausente = a rotação inteira do membro. */
   kqmFocus?: string;
   /** Foco do KQM em um stat (personagem que escala em HP, ER…): os procs livres vão para ele em vez de seguir o dano. Tem prioridade sobre `kqmFocus`. */
@@ -293,9 +305,26 @@ function mainStatValue(slot: 'sands' | 'goblet' | 'circlet', stat: string, rarit
 }
 
 /** Delta de um buff de personagem (passiva/constelação). Os campos podem faltar: os JSON não passam pelo Zod. */
-export function characterBuffDelta(stats: BuffStats | undefined, elemental = false): StatDelta {
+const SCOPED_STATS = ['dmgPct', 'critRate', 'critDmg'];
+
+/**
+ * Elementos de GOLPE de um buff `forElements` que só mexe em dano e crítico ("DMG e Dano Crítico Cryo +X%"): vai para quem
+ * o buff alcança e vale conforme o elemento do golpe. Com outros stats (ATK, Maestria…), `forElements` escolhe quem recebe.
+ */
+export function elementScope(b: { forElements?: string[]; stats?: BuffStats; convert?: { to: readonly string[] } }): string[] | undefined {
+  if (!b.forElements) return undefined;
+  const stats = Object.entries(b.stats ?? {}).filter(([, v]) => (typeof v === 'number' ? v !== 0 : !!v && Object.keys(v).length > 0)).map(([k]) => k);
+  const used = [...stats, ...(b.convert?.to ?? [])];
+  return used.length > 0 && used.every((k) => SCOPED_STATS.includes(k)) ? b.forElements : undefined;
+}
+
+export const perElement = (elements: readonly string[], value: number): Record<string, number> => (value ? Object.fromEntries(elements.map((e) => [e, value])) : {});
+
+export function characterBuffDelta(stats: BuffStats | undefined, elemental = false, scope?: readonly string[]): StatDelta {
   if (!stats) return {};
+  if (scope) return { dmgByElement: perElement(scope, stats.dmgPct ?? 0), critRateByElement: perElement(scope, stats.critRate ?? 0), critDmgByElement: perElement(scope, stats.critDmg ?? 0) };
   return {
+    ...(stats.normalEleDmg ? { normalEle: stats.normalEleDmg } : {}),
     atkPct: stats.atkPct ?? 0, dmgBonus: stats.dmgPct ?? 0, critRate: stats.critRate ?? 0, critDmg: stats.critDmg ?? 0,
     em: stats.em ?? 0, er: stats.er ?? 0, hpPct: stats.hpPct ?? 0, defPct: stats.defPct ?? 0, dmgByType: stats.dmgPctByType ?? {},
     critRateByType: stats.critRateByType ?? {}, critDmgByType: stats.critDmgByType ?? {}, baseMultByType: stats.baseMultByType ?? {}, defIgnore: stats.defIgnore ?? 0,
@@ -321,7 +350,11 @@ function twoPieceDelta(set: SetSelection | undefined, element: string): StatDelt
   const out = zeroBlock() as StatBlock;
   let any = false;
   for (const tp of [effect.twoPiece, ...(effect.twoPieceMore ?? [])]) {
-    if (!tp || (tp.element && tp.element !== element)) continue;
+    if (!tp) continue;
+    if (tp.element && tp.element !== element) {
+      if (tp.stat === 'DMG%') { addDelta(out, { dmgByElement: { [tp.element]: tp.value } }); any = true; }
+      continue;
+    }
     // "DMG%" de 2 peças é sempre bônus elemental no jogo: não vale para golpes Físicos.
     const d = namedStatDelta(tp.stat === 'DMG%' ? 'DMG% Elemental' : tp.stat, tp.value);
     if (d) {
@@ -388,7 +421,7 @@ export function staticSources(m: MemberInput, member = 0): StatSource[] {
   }
 
   for (const b of activeCharacterBuffs(m)) {
-    if (!b.timed && b.scope === 'self' && !b.onlyLabels) add(`cbuff-${b.id}`, b.label, 'character', characterBuffDelta(b.stats, !!b.forElements || !!b.forReacted), !!b.stacks && !!b.stats);
+    if (!b.timed && b.scope === 'self' && !b.onlyLabels) add(`cbuff-${b.id}`, b.label, 'character', characterBuffDelta(b.stats, !!b.forElements || !!b.forReacted, elementScope(b)), !!b.stacks && !!b.stats);
   }
 
   const we = m.weaponEffect ? weaponStatsAt(m.weaponEffect, m.refinement) : undefined;
@@ -512,11 +545,22 @@ export interface FinalStats {
   physDmg: number;
   physCritDmg: number;
   eleDmg: number;
+  dmgByElement: Record<string, number>;
+  critRateByElement: Record<string, number>;
+  critDmgByElement: Record<string, number>;
+  normalEle: number;
   reactionBonus: Record<ReactionBonusKey, number>;
   defShred: number;
   resShred: Record<string, number>;
   /** Bônus de ATK% que a arma ganha com ER (ex.: Engulfing Lightning). */
   weaponErAtkPct: number;
+}
+
+/** Soma de dois registros por elemento (quase sempre vazios: não copia à toa no caminho quente). */
+function sumRecords(a: Record<string, number> | undefined, b: Record<string, number> | undefined): Record<string, number> {
+  const out = { ...a };
+  if (b) for (const k in b) out[k] = (out[k] ?? 0) + b[k];
+  return out;
 }
 
 /** Soma por chave dos bônus de reação (loop simples: é a parte mais chamada do cálculo de stats finais). */
@@ -567,13 +611,18 @@ export function finalStats(m: MemberInput, statics: StatBlock, rolls: Rolls, tea
     baseMultByType[t] += team.baseMultByType[t];
   }
 
+  // O do próprio elemento entra no DMG% da ficha (e sai dos golpes de outro elemento por `eleDmg`); no registro ficam os outros.
+  const dmgByElement = sumRecords(statics.dmgByElement, team.dmgByElement);
+  const ownElementDmg = dmgByElement[m.character.element] ?? 0;
+  delete dmgByElement[m.character.element];
+
   return {
     atk, hp, def,
     em: statics.em + team.em + rolls.EM * rv.EM,
     er,
     critRate: 0.05 + statics.critRate + team.critRate + rolls.CR * rv.CR,
     critDmg: 0.5 + statics.critDmg + team.critDmg + rolls.CD * rv.CD,
-    dmgBonus: statics.dmgBonus + team.dmgBonus,
+    dmgBonus: statics.dmgBonus + team.dmgBonus + ownElementDmg,
     dmgByType,
     critRateByType,
     critDmgByType,
@@ -583,7 +632,11 @@ export function finalStats(m: MemberInput, statics: StatBlock, rolls: Rolls, tea
     defIgnore: statics.defIgnore + team.defIgnore,
     physDmg: (statics.physDmg ?? 0) + (team.physDmg ?? 0),
     physCritDmg: (statics.physCritDmg ?? 0) + (team.physCritDmg ?? 0),
-    eleDmg: (statics.eleDmg ?? 0) + (team.eleDmg ?? 0),
+    eleDmg: (statics.eleDmg ?? 0) + (team.eleDmg ?? 0) + ownElementDmg,
+    dmgByElement,
+    critRateByElement: sumRecords(statics.critRateByElement, team.critRateByElement),
+    critDmgByElement: sumRecords(statics.critDmgByElement, team.critDmgByElement),
+    normalEle: (statics.normalEle ?? 0) + (team.normalEle ?? 0),
     reactionBonus: sumReactions(statics.reactionBonus, team.reactionBonus),
     defShred: (statics.defShred ?? 0) + (team.defShred ?? 0),
     resShred: { ...statics.resShred, ...Object.fromEntries(Object.entries(team.resShred ?? {}).map(([k, v]) => [k, (statics.resShred?.[k] ?? 0) + v])) },
@@ -596,7 +649,7 @@ export function finalStats(m: MemberInput, statics: StatBlock, rolls: Rolls, tea
  * bônus Físico se o golpe é Físico, mais o do tipo de golpe (golpe extra sem tipo não recebe bônus de tipo).
  */
 export function hitDmgBonus(
-  stats: Pick<FinalStats, 'dmgBonus' | 'dmgByType' | 'physDmg' | 'eleDmg'>,
+  stats: Pick<FinalStats, 'dmgBonus' | 'dmgByType' | 'physDmg' | 'eleDmg'> & Partial<Pick<FinalStats, 'dmgByElement' | 'normalEle'>>,
   element: string,
   ownElement: string,
   hitType: string,
@@ -604,7 +657,8 @@ export function hitDmgBonus(
   const typed = (stats.dmgByType as Record<string, number>)[hitType] ?? 0;
   const ele = element === ownElement ? 0 : stats.eleDmg ?? 0;
   const phys = element === 'Physical' ? stats.physDmg ?? 0 : 0;
-  return stats.dmgBonus - ele + phys + typed;
+  const normalEle = hitType === 'normal' && element !== 'Physical' ? stats.normalEle ?? 0 : 0;
+  return stats.dmgBonus - ele + phys + typed + (stats.dmgByElement?.[element] ?? 0) + normalEle;
 }
 
 /** Bônus por tipo do 4 peças que param depois de dano de outro tipo, com o valor de cada um. */

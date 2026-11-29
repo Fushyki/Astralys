@@ -132,14 +132,14 @@ export function damageFormula(args: { result: ActionResult; team: TeamInput; ass
 
   // ---- Bônus de dano ----
   const dmgTotal = b.dmgMultiplier - 1;
-  const dmgTerms = termsOf(ctx, (d) => (d.dmgBonus ?? 0) - (sameElement ? 0 : d.eleDmg ?? 0) + byType(d.dmgByType) + (r.element === 'Physical' ? d.physDmg ?? 0 : 0));
+  const dmgTerms = termsOf(ctx, (d) => (d.dmgBonus ?? 0) - (sameElement ? 0 : d.eleDmg ?? 0) + byType(d.dmgByType) + (d.dmgByElement?.[r.element] ?? 0) + (r.action.move.hitType === 'normal' && r.element !== 'Physical' ? d.normalEle ?? 0 : 0) + (r.element === 'Physical' ? d.physDmg ?? 0 : 0));
   const adjust = r.action.dmgAdjust ?? 0;
   blocks.push({ id: 'dmg', title: 'Bônus de dano', total: pct(dmgTotal), expr: `1 + ${pct(dmgTotal)}`, terms: withRest([...dmgTerms, ...(adjust ? [{ label: 'Ajuste manual do golpe', v: adjust }] : []), ...(r.setCut ? [{ label: 'Conjunto: bônus desligado neste golpe (6 s)', v: -r.setCut }] : [])], dmgTotal, (n) => sgn(n)) });
 
   // ---- Crítico ----
-  const crTerms = termsOf(ctx, (d) => (d.critRate ?? 0) + byType(d.critRateByType));
+  const crTerms = termsOf(ctx, (d) => (d.critRate ?? 0) + byType(d.critRateByType) + (d.critRateByElement?.[r.element] ?? 0));
   blocks.push({ id: 'cr', title: 'Taxa crítica', total: pct(r.critRate), expr: 'soma das fontes (no máximo 100%)', terms: [{ label: 'Base do jogo', value: '+5,0%' }, ...withRest(crTerms, r.critRate - 0.05, (n) => sgn(n))] });
-  const cdTerms = termsOf(ctx, (d) => (d.critDmg ?? 0) + byType(d.critDmgByType) + (r.element === 'Physical' ? d.physCritDmg ?? 0 : 0));
+  const cdTerms = termsOf(ctx, (d) => (d.critDmg ?? 0) + byType(d.critDmgByType) + (r.element === 'Physical' ? d.physCritDmg ?? 0 : 0) + (d.critDmgByElement?.[r.element] ?? 0));
   blocks.push({ id: 'cd', title: 'Dano crítico', total: pct(r.critDmg), expr: 'soma das fontes', terms: [{ label: 'Base do jogo', value: '+50,0%' }, ...withRest(cdTerms, r.critDmg - 0.5, (n) => sgn(n))] });
   const cf = mode === 'noCrit' ? 1 : critFactor(mode, r.critRate, r.critDmg);
   const critExpr = mode === 'avg' ? `1 + ${pct(Math.min(1, Math.max(0, r.critRate)))} × ${pct(r.critDmg)}` : mode === 'crit' ? `1 + ${pct(r.critDmg)}` : '1';

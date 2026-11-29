@@ -211,7 +211,9 @@ export function optimizeMember(ctx: OptimizerContext, memberIndex: number, flatB
   const maxCR = maxFree('CR');
   const maxCD = maxFree('CD');
   // Os tetos por substat limitam o que cabe: procs além deles não têm onde entrar.
-  if (kqm) damageRolls = Math.min(damageRolls, maxScale + maxEM + maxCR + maxCD);
+  // A busca conjunta precisa caber nos tetos; a da planilha não enxerga o crítico dos buffs (o gabarito depende dela).
+  const joint = kqm || !!m.teamCrit;
+  if (joint) damageRolls = Math.min(damageRolls, maxScale + maxEM + maxCR + maxCD);
 
   // ---- 4) Funções de avaliação ----
   const plume = pick(PLUME_ATK, m.artifacts.rarity.plume);
@@ -244,7 +246,9 @@ export function optimizeMember(ctx: OptimizerContext, memberIndex: number, flatB
         const bonus = (statics.reactionBonus?.[g.reaction] ?? 0) + (t.reactionBonus?.[g.reaction] ?? 0);
         if (g.element === info.element) part += g.sW * additiveTerm(g.reaction, g.element as never, m.level ?? config.characterLevel, em, bonus);
       }
-      const cf = crit ? 1 + Math.min(cr0 + t.critRate + crit.c * rv.CR, 1) * (cd0 + t.critDmg + crit.d * rv.CD) : 1;
+      const elCr = (statics.critRateByElement?.[g.element] ?? 0) + (t.critRateByElement?.[g.element] ?? 0);
+      const elCd = (statics.critDmgByElement?.[g.element] ?? 0) + (t.critDmgByElement?.[g.element] ?? 0);
+      const cf = crit ? 1 + Math.min(cr0 + t.critRate + elCr + crit.c * rv.CR, 1) * (cd0 + t.critDmg + elCd + crit.d * rv.CD) : 1;
       acc += amp * part * cf;
     }
     return acc;
@@ -294,8 +298,8 @@ export function optimizeMember(ctx: OptimizerContext, memberIndex: number, flatB
     // o mínimo de ATK% fica reservado: crítico só usa o que sobra
     const kMax = damageRolls - sMin;
     const range = kForced === undefined ? Array.from({ length: kMax + 1 }, (_, i) => i) : [Math.min(kForced, kMax)];
-    if (kqm) {
-      // Regra KQM: busca conjunta em CR, CD, escala e EM, com o crítico de cada grupo (inclui buffs de time de CR e CD).
+    if (joint) {
+      // Regra KQM e comum: busca conjunta em CR, CD, escala e EM, com o crítico de cada grupo (inclui buffs de time de CR e CD).
       let best = -1;
       for (const kk of range) {
         const rem = damageRolls - kk;

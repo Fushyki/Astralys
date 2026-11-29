@@ -27,6 +27,10 @@ export function deltaChips(d: StatDelta): string[] {
   if (d.critRate) out.push(`${pct(d.critRate)} Taxa crít.`);
   if (d.critDmg) out.push(`${pct(d.critDmg)} Dano crít.`);
   if (d.dmgBonus) out.push(`${pct(d.dmgBonus)} DMG`);
+  for (const [e, v] of Object.entries(d.dmgByElement ?? {})) if (v) out.push(`${pct(v)} DMG ${e}`);
+  for (const [e, v] of Object.entries(d.critRateByElement ?? {})) if (v) out.push(`${pct(v)} Taxa crít. ${e}`);
+  for (const [e, v] of Object.entries(d.critDmgByElement ?? {})) if (v) out.push(`${pct(v)} Dano crít. ${e}`);
+  if (d.normalEle) out.push(`${pct(d.normalEle)} DMG Normal elemental`);
   for (const [type, v] of Object.entries(d.dmgByType ?? {})) if (v) out.push(`${pct(v)} DMG ${TYPE_LABEL[type] ?? type}`);
   if (d.meltBonus) out.push(`${pct(d.meltBonus)} Derreter`);
   if (d.vaporizeBonus) out.push(`${pct(d.vaporizeBonus)} Vaporizar`);

@@ -94,22 +94,22 @@ describe('buffs de personagem no motor', () => {
     expect(lanes.some((l) => l.label === 'Hu Tao A1')).toBe(true);
   });
 
-  it('"others" não vale para o dono e "team" com elemento só vale para quem é do elemento', () => {
+  it('"others" não vale para o dono; bônus de DMG de um elemento vai a todos e vale no golpe daquele elemento', () => {
     const p = team(['Hu Tao', 'Xiangling', 'Kamisato Ayaka', 'Xingqiu'], 6);
     const a = assemble(p);
     const a1 = a.buffs.find((b) => b.id === 'cbuff-0-a1')!;
     expect(a1.targets).toEqual(['Xiangling', 'Kamisato Ayaka', 'Xingqiu']); // sem a Hu Tao
-    const c6 = a.buffs.find((b) => b.id === 'cbuff-1-c6')!; // Xiangling C6: DMG Pyro só para Pyro
-    expect(c6.targets).toEqual(['Hu Tao', 'Xiangling']);
+    const c6 = a.buffs.find((b) => b.id === 'cbuff-1-c6')!; // Xiangling C6: DMG Pyro (alcança também quem ganha infusão)
+    expect(c6.targets).toHaveLength(4);
+    expect(c6.delta).toMatchObject({ dmgByElement: { Pyro: 0.15 } });
   });
 
   it('passiva própria sempre ativa entra nos stats estáticos (Xingqiu: +20% de DMG Hydro)', () => {
     const p = team(['Xingqiu', 'Hu Tao', 'Yelan', 'Albedo'], 0);
     const a = assemble(p);
     expect(a.sources[0].some((s) => s.id === 'm0:cbuff-a4')).toBe(true);
-    const withBuff = a.statics[0].dmgBonus;
-    const noEffects = assembleTeam(resolveProject(p, game, { ...effects, characters: [] }).team).statics[0].dmgBonus;
-    expect(withBuff - noEffects).toBeCloseTo(0.2, 9);
+    // De um elemento só: fica no registro por elemento (o DMG% da ficha soma o do próprio personagem em `finalStats`).
+    expect(a.statics[0].dmgByElement.Hydro).toBeCloseTo(0.2, 9);
   });
 
   it('redução de RES de constelação: Ganyu C1 tira 15% da RES Cryo, e só a partir da C1', () => {

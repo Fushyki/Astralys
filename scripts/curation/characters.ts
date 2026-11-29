@@ -52,6 +52,7 @@ export interface BuffCuration {
     atkFlat?: Val; atkBaseFlat?: Val; hpFlat?: Val; defFlat?: Val; er?: Val;
     /** Bônus de DMG Físico. */
     physDmgPct?: Val;
+    normalEle?: Val;
     /** Dano Crítico só em golpes Físicos. */
     physCritDmg?: Val;
     /** Bônus de dano de reação (ex.: { bloom: { p: 0 } }). */

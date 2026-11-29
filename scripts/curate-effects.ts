@@ -669,6 +669,7 @@ function buildCharacters(): CharacterEffect[] {
                 defIgnore: v(s.defIgnore),
                 atkFlat: v(s.atkFlat), atkBaseFlat: v(s.atkBaseFlat), hpFlat: v(s.hpFlat), defFlat: v(s.defFlat),
                 physDmgPct: v(s.physDmgPct), physCritDmg: v(s.physCritDmg),
+                ...(s.normalEle !== undefined ? { normalEleDmg: v(s.normalEle) } : {}),
                 reactionBonus: Object.fromEntries(Object.entries(s.reactionBonus ?? {}).map(([k, x]) => [k, v(x)])),
                 ...(s.vaporizeBonus !== undefined ? { vaporizeBonus: v(s.vaporizeBonus) } : {}),
               },

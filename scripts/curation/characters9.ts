@@ -22,7 +22,7 @@ export const CHARACTERS_13: Record<string, BuffCuration[]> = {
     { id: 'c4', label: 'Nilou C4', src: 'const4', scope: 'self', timed: true, stats: { byType: { burst: { p: 1 } } }, expect: 'Listening Spring will be increased by 50% for 8s', note: '+50% de DMG do Supremo por 8 s: ligue na janela.' },
   ],
   Candace: [
-    { id: 'a4', label: 'Candace A4', src: 'p2', scope: 'team', timed: true, convert: { from: 'hp', perPoint: { p: 0, x: 0.001 }, to: ['normal'] }, expect: "increased DMG to opponents for every 1,000 points of Candace's Max HP", note: '+0,5% de DMG de Normal por 1.000 de HP máximo da Candace para quem está sob a Prayer of the Crimson Crown: ligue na janela do Supremo.' },
+    { id: 'a4', label: 'Candace A4', src: 'p2', scope: 'team', timed: true, convert: { from: 'hp', perPoint: { p: 0, x: 0.001 }, to: ['normalEle'] }, expect: "increased DMG to opponents for every 1,000 points of Candace's Max HP", note: '+0,5% de DMG de Normal por 1.000 de HP máximo da Candace para quem está sob a Prayer of the Crimson Crown: ligue na janela do Supremo.' },
     { id: 'c2', label: 'Candace C2', src: 'const2', scope: 'self', timed: true, stats: { hpPct: { p: 0 } }, expect: "Candace's Max HP will be increased by 20% for 15s", note: '+20% de HP máximo por 15 s depois da habilidade segurada: ligue na janela.' },
   ],
   Nahida: [

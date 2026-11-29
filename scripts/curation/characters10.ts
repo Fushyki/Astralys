@@ -25,7 +25,6 @@ export const CHARACTERS_14: Record<string, BuffCuration[]> = {
   Navia: [
     { id: 'a1', label: 'Navia A1', src: 'p1', scope: 'self', timed: true, stats: { byType: { normal: { p: 0 }, charged: { p: 0 }, plunge: { p: 0 } } }, expect: 'will be increased by 40%', note: '+40% de DMG de Normal, Carregado e Imersivo por 4 s depois da habilidade: ligue na janela. A conversão para Geo não entra.' },
     { id: 'a4', label: 'Navia A4', src: 'p2', scope: 'self', timed: false, stats: { atkPct: { p: 0 } }, team: { scale: { of: ['Pyro', 'Electro', 'Cryo', 'Hydro'], table: [1, 2, 2] } }, expect: 'Navia gains 20% increased ATK', note: '+20% de ATK por membro Pyro, Electro, Cryo ou Hydro do time (até 2).' },
-    { id: 'c2', label: 'Navia C2', src: 'const2', scope: 'self', timed: true, stats: { critRateByType: { skill: { p: 0, x: 3 } } }, expect: 'increase the CRIT Rate of this Ceremonial Crystalshot instance by 12%', note: 'Assume 3 stacks de Crystal Shrapnel gastos (+36% de Taxa Crítica na habilidade): ligue na janela. O tiro do canhão não entra.' },
   ],
   Xianyun: [
     { id: 'c6', label: 'Xianyun C6', src: 'const6', scope: 'self', timed: true, stats: { critDmgByType: { plunge: { p: 2 } } }, stacks: { max: 3, unit: 'Skyladders', levels: [{ p: 0 }, { p: 1 }, { p: 2 }] }, expect: 'the CRIT DMG of a Driftcloud Wave created in this instance of Cloud Transmogrification will be increased by 15%/35%/70%', note: 'Assume 3 Skyladders (+70% de Dano Crítico do Driftcloud Wave): ligue na janela.' },

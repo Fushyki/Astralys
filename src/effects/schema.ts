@@ -147,6 +147,10 @@ export const PointMoveSchema = z.object({
   unit: z.string().min(1),
   /** Duração (s) da janela em que o golpe usa os pontos do Supremo lançado antes (Cadinho da Vida e da Morte da Mavuika). Ausente = pontos do próprio golpe. Fora da janela, 0. */
   cadinho: z.number().positive().optional(),
+  /** Segunda escolha, "tiros que acertam o mesmo alvo" (Navia): `fired[pontos]` tiros saem e `mult[tiros - 1]` soma essa fração do golpe `label`; os pontos não somam escala. */
+  shots: z.object({ label: z.string().min(1), fired: z.array(z.number().int().positive()), mult: z.array(z.number()) }).optional(),
+  /** Bônus do golpe conforme os pontos: `per` por ponto acima de `above`, até `upTo`. `onlyShot` = só no golpe de `shots`. */
+  bonus: z.array(z.object({ stat: z.enum(['dmg', 'critRate', 'critDmg']), per: z.number(), above: z.number().int().min(0), upTo: z.number().int().positive(), minConstellation: z.number().int().optional(), onlyShot: z.boolean().optional() })).optional(),
 });
 export type PointMove = z.infer<typeof PointMoveSchema>;
 

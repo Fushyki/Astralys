@@ -31,6 +31,8 @@ export interface NewAction {
   element?: ActionRef['element'];
   /** Pontos do recurso do golpe (Espírito Lutador): ver `ActionRef.points`. */
   points?: number;
+  /** Tiros que acertam: ver `ActionRef.shots`. */
+  shots?: number;
 }
 
 export function addAction(project: RotationProject, input: NewAction): RotationProject {
@@ -48,6 +50,7 @@ export function addAction(project: RotationProject, input: NewAction): RotationP
     reaction: input.reaction ?? 'none',
     activeTags: input.activeTags ?? [],
     ...(input.points !== undefined ? { points: input.points } : {}),
+    ...(input.shots !== undefined ? { shots: input.shots } : {}),
     ...(input.element ? { element: input.element } : {}),
     // Ações novas seguem as janelas de buff: arrastar no tempo muda os buffs que valem.
     tagSource: 'windows',
@@ -63,11 +66,11 @@ export function newPoints(point: { max: number; cadinho?: number } | undefined, 
 }
 
 /** Escolhe os pontos do membro: vale para a aba Talentos, para os golpes novos e para os que já estão na rotação. */
-export function setMemberPoints(project: RotationProject, member: number, points: number, takes: (move: ActionRef['move']) => boolean): RotationProject {
+export function setMemberPoints(project: RotationProject, member: number, points: number, takes: (move: ActionRef['move']) => boolean, field: 'points' | 'shots' = 'points'): RotationProject {
   return {
     ...project,
-    members: project.members.map((m, i) => (i === member ? { ...m, points } : m)),
-    actions: project.actions.map((a) => (a.member === member && takes(a.move) ? { ...a, points } : a)),
+    members: project.members.map((m, i) => (i === member ? { ...m, [field]: points } : m)),
+    actions: project.actions.map((a) => (a.member === member && takes(a.move) ? { ...a, [field]: points } : a)),
   };
 }
 

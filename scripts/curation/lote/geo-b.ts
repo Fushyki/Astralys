@@ -57,6 +57,7 @@ const infos: Record<string, InfoCuration[]> = {
     { src: 'const1', kind: 'recarga', label: 'Recarga do Opening Flourish', text: 'a recarga cai {0%}', values: [{ lit: 0.18 }], expect: "CD is decreased by 18%" },
   ],
   Navia: [
+    { src: 'const6', kind: 'energia', label: 'Acúmulos acima de 3', text: 'cada um dá {0%} de Dano Crítico ao disparo (já no cálculo, pela escolha de acúmulos no golpe) e volta para a Navia', values: [{ p: 0 }], expect: 'are returned to Navia' },
     { src: 'const1', kind: 'energia', label: 'Energia por Crystal Shrapnel', text: 'cada acúmulo gasto devolve {0} de Energia (até {1}) e reduz a recarga do Singing Salute em {2} s (até {3} s)', values: [{ p: 0 }, { lit: 9 }, { p: 1 }, { lit: 3 }], expect: 'Up to 9 Energy can be gained this way' },
   ],
   Chiori: [

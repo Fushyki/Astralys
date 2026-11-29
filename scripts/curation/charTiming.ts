@@ -234,7 +234,6 @@ export const CHARACTER_NO_WINDOW: Record<string, Record<string, string>> = {
   Jean: { c1: INSTANT, c4: STATE },
   Wriothesley: { a1: INSTANT, c1r: STATE, c2b: INSTANT, c6: INSTANT },
   Clorinde: { c4: INSTANT },
-  Navia: { c2: INSTANT, c6: INSTANT },
   'Kamisato Ayato': { c1: HP },
   Wanderer: { a1pyro: STATE, a1cryo: STATE, c2: INSTANT },
   Razor: { c2: HP },

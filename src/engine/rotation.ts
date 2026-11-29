@@ -39,6 +39,12 @@ export type ReactionHit =
   | { kind: 'lunar'; reaction: Exclude<LunarReaction, 'lunarbloom'> }
   | { kind: 'stellarswirl'; vortex?: 'vortex1' | 'vortex2' };
 
+export interface HitBonus {
+  dmg: number;
+  critRate: number;
+  critDmg: number;
+}
+
 export interface ResolvedMove {
   id: string;
   /** Nome do personagem dono do golpe (igual a `character.name`). */
@@ -59,6 +65,8 @@ export interface ResolvedMove {
   hits: number;
   scale: Move['scale'];
   extra?: ExtraScale;
+  /** Bônus só deste golpe, pelas escolhas do kit (Crystal Shrapnel da Navia). */
+  bonus?: HitBonus;
   /** Elemento do dano. Padrão: o do personagem. */
   element?: ElementOrPhysical;
 }
@@ -577,8 +585,8 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
     const base = (stats.atk * scale.atk + stats.em * scale.em + stats.hp * scale.hp + stats.def * scale.def) * baseMult + scale.flat;
 
     const byType = <T,>(r: Record<HitType, T> | undefined) => (move.hitType === 'other' ? undefined : r?.[move.hitType]);
-    const critRate = stats.critRate + ((byType(stats.critRateByType) as number | undefined) ?? 0);
-    const critDmg = stats.critDmg + ((byType(stats.critDmgByType) as number | undefined) ?? 0) + (element === 'Physical' ? stats.physCritDmg ?? 0 : 0);
+    const critRate = stats.critRate + ((byType(stats.critRateByType) as number | undefined) ?? 0) + (move.bonus?.critRate ?? 0);
+    const critDmg = stats.critDmg + ((byType(stats.critDmgByType) as number | undefined) ?? 0) + (element === 'Physical' ? stats.physCritDmg ?? 0 : 0) + (move.bonus?.critDmg ?? 0);
 
     const reactionBonus =
       action.reaction === 'melt' ? stats.meltBonus
@@ -592,7 +600,7 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
       base,
       executions: action.executions,
       flatDamage,
-      dmgBonus: hitDmgBonus(stats, element, member.character.element, move.hitType) + action.dmgAdjust - setCut,
+      dmgBonus: hitDmgBonus(stats, element, member.character.element, move.hitType) + (move.bonus?.dmg ?? 0) + action.dmgAdjust - setCut,
       critRate,
       critDmg,
       critMode: 'hit',

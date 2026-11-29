@@ -97,7 +97,7 @@ export function Moves({ v }: { v: ProjectView }) {
                     className="rt-mv"
                     title={m.label}
                     style={{ ['--c' as string]: element ? damageColor(element) ?? 'var(--el-physical)' : colorOf(m) }}
-                    onClick={() => insert({ member, move: { character: m.character, talent: m.talent, label: m.label, variant: m.variant }, displayName: `${m.character} - ${name}`, element, points: newPoints(pointMoveOf(m, effect), v.resolved.team.members[member].points) })}
+                    onClick={() => insert({ member, move: { character: m.character, talent: m.talent, label: m.label, variant: m.variant }, displayName: `${m.character} - ${name}`, element, points: newPoints(pointMoveOf(m, effect), v.resolved.team.members[member].points), shots: pointMoveOf(m, effect)?.fired ? v.resolved.team.members[member].shots : undefined })}
                   >
                     <span className="dot" />
                     <span className="n">{label}</span>

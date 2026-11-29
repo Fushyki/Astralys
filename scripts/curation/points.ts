@@ -21,9 +21,23 @@ export interface PointMoveCur {
   times?: number;
   /** Duração (s) da janela em que o golpe usa os pontos do Supremo lançado antes (Cadinho da Vida e da Morte). */
   cadinho?: number;
+  /** Ver `PointMove.shots` e `PointMove.bonus` (src/effects/schema.ts). */
+  shots?: { label: string; fired: number[]; mult: number[] };
+  bonus?: { stat: 'dmg' | 'critRate' | 'critDmg'; per: number; above: number; upTo: number; minConstellation?: number; onlyShot?: boolean }[];
 }
 
 export const POINT_MOVES: Record<string, PointMoveCur[]> = {
+  // Como no Genshin Optimizer (Navia/index.tsx): tiros por acúmulo, dano somado por tiro que acerta, +15% por acúmulo acima de 3
+  // (vale para a habilidade toda), C2 e C6 só no disparo.
+  Navia: [{
+    talent: 'skill', labels: ['Rosula Shardshot Base DMG', 'Surging Blade DMG'], kitTalent: 'skill', key: 'Rosula Shardshot Base DMG', unit: 'Crystal Shrapnel gastos', max: 6,
+    shots: { label: 'Rosula Shardshot Base DMG', fired: [5, 7, 9, 11, 11, 11, 11], mult: [0, 0.05, 0.1, 0.15, 0.2, 0.36, 0.4, 0.6, 0.66, 0.9, 1] },
+    bonus: [
+      { stat: 'dmg', per: 0.15, above: 3, upTo: 6 },
+      { stat: 'critRate', per: 0.12, above: 0, upTo: 3, minConstellation: 2, onlyShot: true },
+      { stat: 'critDmg', per: 0.45, above: 3, upTo: 6, minConstellation: 6, onlyShot: true },
+    ],
+  }],
   Lyney: [{ talent: 'skill', labels: ['Skill DMG'], kitTalent: 'skill', key: 'Skill DMG Bonus', unit: 'Prop Surplus', max: 5 }],
   'Shikanoin Heizou': [{ talent: 'skill', labels: ['Skill DMG'], kitTalent: 'skill', key: 'Declension DMG Bonus', fullKey: 'Conviction DMG Bonus', unit: 'Declension', max: 4 }],
   'Raiden Shogun': [

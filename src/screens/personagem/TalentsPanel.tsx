@@ -268,6 +268,10 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   const takesPoints = (m: { talent: string; label: string }) => pointMoves.some((p) => !p.cadinho && p.talent === m.talent && p.labels.includes(m.label));
   const otherPoints = v.project.actions.filter((a) => a.member === index && takesPoints(a.move) && (a.points ?? 0) !== points).length;
   const pickPoints = (n: number) => setMemberPoints(index, n, takesPoints);
+  // Segunda escolha (Navia): quantos dos tiros que saem acertam o alvo.
+  const fired = point?.shots?.fired[points];
+  const shots = fired ? Math.min(fired, ref.shots ?? fired) : 0;
+  const pickShots = (n: number) => setMemberPoints(index, Math.max(1, n), (m) => m.talent === point!.talent && m.label === point!.shots!.label, 'shots');
 
   const talentCard = (t: CharacterTalents['skills'][number]) => {
     const k = t.talent;
@@ -307,6 +311,12 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
                 <span>{point.unit}</span>
                 <StackInput value={points} max={point.max} label={point.unit} onChange={pickPoints} />
               </div>
+              {fired && (
+                <div className="tl-stacks" role="group" aria-label="Tiros que acertam">
+                  <span>Tiros que acertam (saem {fired})</span>
+                  <StackInput value={shots} max={fired} label="Tiros que acertam" onChange={pickShots} />
+                </div>
+              )}
               {otherPoints > 0 && (
                 <div className="rows">
                   <div className="r"><span className="k">{otherPoints === 1 ? '1 golpe da rotação usa outro valor' : `${otherPoints} golpes da rotação usam outro valor`}</span><Button variant="secondary" size="sm" onClick={() => pickPoints(points)}>Aplicar {points}</Button></div>

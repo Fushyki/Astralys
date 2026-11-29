@@ -24,6 +24,7 @@ import {
   teamFlat,
   resolveMember,
   kitProcMoves,
+  pointBonus,
   pointExtra,
   withSpecial,
   zeroRolls,
@@ -224,7 +225,7 @@ export function createEvaluator(input: EvaluatorInput): Evaluator {
     return {
       id: move.id, member,
       // Golpe Lunar/Estelar do kit usa a fórmula dele (sem DMG% elemental), como na tabela de dano.
-      move: proc?.resolved ?? withSpecial({ id: move.id, character: move.character, talent: move.talent, hitType: move.hitType, label: move.label, displayName: move.label, hits: move.hits, scale: move.scale, extra: pointExtra(move, r.members[member].characterEffect, r.members[member].talents, o.points) }, move.variant, r.members[member].characterEffect),
+      move: proc?.resolved ?? withSpecial({ id: move.id, character: move.character, talent: move.talent, hitType: move.hitType, label: move.label, displayName: move.label, hits: move.hits, scale: move.scale, extra: pointExtra(move, r.members[member].characterEffect, r.members[member].talents, o.points, r.members[member].shots), bonus: pointBonus(move, r.members[member].characterEffect, r.members[member].constellation ?? 0, o.points) }, move.variant, r.members[member].characterEffect),
       executions: 1, reaction: o.reaction, activeTags: [...new Set(r.assembly.buffs.map((b) => b.tag))], dmgAdjust: 0,
     };
   };

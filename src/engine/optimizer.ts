@@ -244,7 +244,9 @@ export function optimizeMember(ctx: OptimizerContext, memberIndex: number, flatB
         const bonus = (statics.reactionBonus?.[g.reaction] ?? 0) + (t.reactionBonus?.[g.reaction] ?? 0);
         if (g.element === info.element) part += g.sW * additiveTerm(g.reaction, g.element as never, m.level ?? config.characterLevel, em, bonus);
       }
-      const cf = crit ? 1 + Math.min(cr0 + t.critRate + crit.c * rv.CR, 1) * (cd0 + t.critDmg + crit.d * rv.CD) : 1;
+      const elCr = (statics.critRateByElement?.[g.element] ?? 0) + (t.critRateByElement?.[g.element] ?? 0);
+      const elCd = (statics.critDmgByElement?.[g.element] ?? 0) + (t.critDmgByElement?.[g.element] ?? 0);
+      const cf = crit ? 1 + Math.min(cr0 + t.critRate + elCr + crit.c * rv.CR, 1) * (cd0 + t.critDmg + elCd + crit.d * rv.CD) : 1;
       acc += amp * part * cf;
     }
     return acc;

@@ -74,6 +74,8 @@ const BuffStatsSchema = z.object({
   physDmgPct: frac,
   /** Dano Crítico só em golpes Físicos (ex.: Mika C6). */
   physCritDmg: frac,
+  /** DMG% dos ataques Normais não Físicos (Candace). */
+  normalEleDmg: z.number().optional(),
   /** Bônus de dano de reação (ex.: "+40% de Florescer"), por reação. Derreter/Vaporizar ficam nos campos próprios dos sets. */
   reactionBonus: z.record(ReactionBonusKeySchema, z.number()).default({}),
   /** Bônus de dano de Vaporizar, em fração (ex.: Mona C1). */
@@ -155,7 +157,7 @@ export const PointMoveSchema = z.object({
 export type PointMove = z.infer<typeof PointMoveSchema>;
 
 /** Stats que uma conversão pode alimentar (fixos ou em fração). */
-export const ConvertTargetSchema = z.enum(['atkFlat', 'hpFlat', 'defFlat', 'atkPct', 'hpPct', 'defPct', 'em', 'dmgPct', 'critRate', 'critDmg', 'er', 'normal', 'charged', 'plunge', 'skill', 'burst', ...REACTION_BONUS_KEYS]);
+export const ConvertTargetSchema = z.enum(['atkFlat', 'hpFlat', 'defFlat', 'atkPct', 'hpPct', 'defPct', 'em', 'dmgPct', 'critRate', 'critDmg', 'er', 'normal', 'charged', 'plunge', 'skill', 'burst', 'normalEle', ...REACTION_BONUS_KEYS]);
 export type ConvertTarget = z.infer<typeof ConvertTargetSchema>;
 
 /**

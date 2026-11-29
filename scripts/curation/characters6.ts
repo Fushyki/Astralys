@@ -93,7 +93,7 @@ export const CHARACTERS_8: Record<string, BuffCuration[]> = {
     { id: 'burst', label: 'Ayato: Jardim de Pureza', src: 'kit', kit: { talent: 'burst', key: 'Normal Attack DMG Bonus' }, scope: 'team', timed: true, stats: { byType: { normal: { lit: 1 } } }, expect: 'increasing the Normal Attack DMG of characters within', note: 'DMG de Ataque Normal de quem está no jardim, pelo nível do Supremo: ligue nas janelas.' },
   ],
   Candace: [
-    { id: 'burst', label: 'Candace: Prece da Coroa', src: 'kit', kit: { talent: 'burst', key: 'DMG Bonus' }, scope: 'team', timed: true, stats: { byType: { normal: { lit: 1 } } }, expect: 'Characters deal increased Elemental DMG with their Normal Attacks', note: 'DMG de Ataque Normal elemental pelo nível do Supremo: ligue nas janelas (vale para quem tem a infusão Hydro).' },
+    { id: 'burst', label: 'Candace: Prece da Coroa', src: 'kit', kit: { talent: 'burst', key: 'DMG Bonus' }, scope: 'team', timed: true, stats: { normalEle: { lit: 1 } }, expect: 'Characters deal increased Elemental DMG with their Normal Attacks', note: 'DMG de Ataque Normal elemental pelo nível do Supremo: ligue nas janelas (vale para quem tem a infusão Hydro).' },
   ],
   Gorou: [
     { id: 'skill-def', label: 'Gorou: Estandarte (DEF)', src: 'kit', kit: { talent: 'skill', table: [206, 222, 237, 258, 273, 289, 309, 330, 350, 371, 392, 412, 438, 464, 490] }, scope: 'team', timed: true, stats: { defFlat: { lit: 1 } }, expect: 'DEF', note: 'DEF fixa do Estandarte pelo nível da habilidade, para quem está no campo dele: ligue nas janelas.' },

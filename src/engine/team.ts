@@ -8,7 +8,7 @@ import type { ResistanceMap } from './damage';
 import type { ElementOrPhysical } from './constants/reactions';
 import type { Rolls } from './artifacts';
 import { autoSource } from './timing';
-import {
+import { elementScope, perElement,
   type SetLockout,
   activeCharacterBuffs,
   addDelta,
@@ -230,7 +230,8 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
     for (const b of activeCharacterBuffs(m)) {
       // Sem `timed`, o buff do próprio membro já está no bloco estático; o de equipe vale em toda ação (`always`).
       if (!b.stats || (!b.timed && b.scope === 'self' && !isLabelGated(b))) continue;
-      const delta = characterBuffDelta(b.stats, isElemental(b));
+      const scope = elementScope(b);
+      const delta = characterBuffDelta(b.stats, isElemental(b), scope);
       // Buff com stacks escolhidos em 0 continua na lista: é no cartão dele que se volta a subir.
       if ((isEmptyDelta(delta) && !b.stacks) || off(`cbuff-${i}-${b.id}`)) continue;
       const chosen = b.pickReceiver ? pickedReceivers(names, i, m.receivers?.[b.id]) : undefined;
@@ -241,7 +242,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
         if (b.forFactions && !b.forFactions.some((f) => members[j].factions?.includes(f))) return false;
         // Bônus de set com o mesmo nome não somam: o segundo portador não repete em quem já recebe.
         if (b.forOwnerElement && buffs.some((x) => x.tag === labelTag(b.label) && receivesBuff(x, n))) return false;
-        return receivesByElement(b, m, members[j], members[0]);
+        return receivesByElement(scope ? { ...b, forElements: undefined } : b, m, members[j], members[0]);
       });
       if (targets.length === 0) continue;
       const decays = b.decay && !(b.decay.noDecayFrom !== undefined && (m.constellation ?? 0) >= b.decay.noDecayFrom);
@@ -330,16 +331,19 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       const caps = [c.cap, c.capBaseAtk !== undefined ? c.capBaseAtk * srcBase : undefined].filter((x): x is number => x !== undefined);
       const value = caps.length ? Math.min(raw, ...caps) : raw;
       if (value <= 0 && !b.stacks) continue;
+      const scope = elementScope(b);
       const targets = names.filter((_, j) => {
         if (b.scope === 'self' && j !== i) return false;
         if (b.scope === 'others' && j === i) return false;
         if (b.forFactions && !b.forFactions.some((f) => members[j].factions?.includes(f))) return false;
-        return receivesByElement(b, m, members[j], members[0]);
+        return receivesByElement(scope ? { ...b, forElements: undefined } : b, m, members[j], members[0]);
       });
       if (targets.length === 0) continue;
       const delta: StatDelta = { dmgByType: {} };
       for (const to of c.to) {
-        if (to === 'atkFlat' || to === 'hpFlat' || to === 'defFlat' || to === 'atkPct' || to === 'hpPct' || to === 'defPct' || to === 'em' || to === 'critRate' || to === 'critDmg' || to === 'er') delta[to] = value;
+        if (scope && (to === 'dmgPct' || to === 'critRate' || to === 'critDmg')) delta[to === 'dmgPct' ? 'dmgByElement' : to === 'critRate' ? 'critRateByElement' : 'critDmgByElement'] = perElement(scope, value);
+        else if (to === 'normalEle') delta.normalEle = value;
+        else if (to === 'atkFlat' || to === 'hpFlat' || to === 'defFlat' || to === 'atkPct' || to === 'hpPct' || to === 'defPct' || to === 'em' || to === 'critRate' || to === 'critDmg' || to === 'er') delta[to] = value;
         else if (to === 'dmgPct') {
           delta.dmgBonus = value;
           if (isElemental(b)) delta.eleDmg = value;

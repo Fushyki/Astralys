@@ -802,6 +802,7 @@ export function applyTeamRules(members: MemberInput[]): MemberInput[] {
         atkPct: b.stats.atkPct * k, dmgPct: b.stats.dmgPct * k, critRate: b.stats.critRate * k, critDmg: b.stats.critDmg * k,
         em: b.stats.em * k, er: b.stats.er * k, hpPct: b.stats.hpPct * k, defPct: b.stats.defPct * k,
         atkFlat: (b.stats.atkFlat ?? 0) * k, hpFlat: (b.stats.hpFlat ?? 0) * k, defFlat: (b.stats.defFlat ?? 0) * k,
+        ...(b.stats.normalEleDmg ? { normalEleDmg: b.stats.normalEleDmg * k } : {}),
         dmgPctByType: Object.fromEntries(Object.entries(b.stats.dmgPctByType ?? {}).map(([h, x]) => [h, x * k])),
         baseMultByType: Object.fromEntries(Object.entries(b.stats.baseMultByType ?? {}).map(([h, x]) => [h, x * k])),
         reactionBonus: Object.fromEntries(Object.entries(b.stats.reactionBonus ?? {}).map(([h, x]) => [h, x * k])),

@@ -358,6 +358,15 @@ function windowRes(base: ResistanceMap, shred: Record<string, number>): Resistan
 /** Os otimizadores olham sempre o recurso escolhido nos Talentos: tira o gasto por acerto (`decay`) do dano fixo. */
 export const withoutDecay = (flat: FlatDamageEffect[] | undefined): FlatDamageEffect[] | undefined => flat?.map((e) => (e.decay ? { ...e, decay: undefined } : e));
 
+/** Dano Lunar/Estelar também recebe o crítico do elemento dele (como no Genshin Optimizer); as transformativas, não. */
+function withElementCrit(run: typeof reactionAction, kind: DamageKind) {
+  return (i: Parameters<typeof reactionAction>[0]) => {
+    const r = run(i);
+    if (kind === 'transformative') return r;
+    return { ...r, critRate: r.critRate + (i.stats.critRateByElement?.[r.element] ?? 0), critDmg: r.critDmg + (i.stats.critDmgByElement?.[r.element] ?? 0) };
+  };
+}
+
 export function evaluateRotation(ctx: RotationContext, actions: readonly RotationAction[]): RotationResult {
   const { members, assembly, config } = ctx;
   const names = members.map((m) => m.character.name);
@@ -540,7 +549,7 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
       }
       // Golpe Lunar/Estelar do kit também recebe o multiplicador do golpe (Spirit Blades da Vesna); reação do time não.
       const kitScale = move.special && !move.reactionHit && labelMult !== 1 ? { atk: scale.atk * labelMult, em: scale.em * labelMult, hp: scale.hp * labelMult, def: scale.def * labelMult, flat: scale.flat * labelMult } : scale;
-      const r = reactionAction({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale: kitScale, characterLevel: member.level ?? config.characterLevel, enemy });
+      const r = withElementCrit(reactionAction, kind)({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale: kitScale, characterLevel: member.level ?? config.characterLevel, enemy });
       const hit = move.reactionHit;
       if (hit && (hit.kind === 'lunar' || hit.kind === 'stellarswirl')) {
         // Reação do time: cada contribuinte vale por si (EM e crítico próprios) e o total é a soma ponderada 1 + 1/2 + 1/12 + 1/12.
@@ -548,7 +557,7 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
         const each = who.map((i) => {
           const st = statsFor(i, tags, action.tagAges, tg, action.tagShare);
           const en: EnemyStats = { ...enemy, defIgnore: Math.min(1, (config.enemyDefIgnore ?? 0) + (st.defIgnore ?? 0)) };
-          const x = reactionAction({ move, executions: 1, ownElement: members[i].character.element, stats: st, scale, characterLevel: members[i].level ?? config.characterLevel, enemy: en });
+          const x = withElementCrit(reactionAction, kind)({ move, executions: 1, ownElement: members[i].character.element, stats: st, scale, characterLevel: members[i].level ?? config.characterLevel, enemy: en });
           const n = x.breakdown.total * REACTION_COEF_FACTOR;
           return { member: i, noCrit: n, crit: n * critFactor('crit', x.critRate, x.critDmg), avg: n * critFactor('avg', x.critRate, x.critDmg) };
         });
@@ -585,8 +594,8 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
     const base = (stats.atk * scale.atk + stats.em * scale.em + stats.hp * scale.hp + stats.def * scale.def) * baseMult + scale.flat;
 
     const byType = <T,>(r: Record<HitType, T> | undefined) => (move.hitType === 'other' ? undefined : r?.[move.hitType]);
-    const critRate = stats.critRate + ((byType(stats.critRateByType) as number | undefined) ?? 0) + (move.bonus?.critRate ?? 0);
-    const critDmg = stats.critDmg + ((byType(stats.critDmgByType) as number | undefined) ?? 0) + (element === 'Physical' ? stats.physCritDmg ?? 0 : 0) + (move.bonus?.critDmg ?? 0);
+    const critRate = stats.critRate + ((byType(stats.critRateByType) as number | undefined) ?? 0) + (stats.critRateByElement[element] ?? 0) + (move.bonus?.critRate ?? 0);
+    const critDmg = stats.critDmg + ((byType(stats.critDmgByType) as number | undefined) ?? 0) + (element === 'Physical' ? stats.physCritDmg ?? 0 : 0) + (stats.critDmgByElement[element] ?? 0) + (move.bonus?.critDmg ?? 0);
 
     const reactionBonus =
       action.reaction === 'melt' ? stats.meltBonus

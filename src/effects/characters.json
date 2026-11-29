@@ -24770,9 +24770,7 @@
           "er": 0,
           "hpPct": 0,
           "defPct": 0,
-          "dmgPctByType": {
-            "normal": 1
-          },
+          "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {},
           "baseMultByType": {},
@@ -24783,6 +24781,7 @@
           "defFlat": 0,
           "physDmgPct": 0,
           "physCritDmg": 0,
+          "normalEleDmg": 1,
           "reactionBonus": {}
         },
         "level": {
@@ -24827,7 +24826,7 @@
           "perPoint": 0.000005,
           "threshold": 0,
           "to": [
-            "normal"
+            "normalEle"
           ]
         },
         "flat": [],

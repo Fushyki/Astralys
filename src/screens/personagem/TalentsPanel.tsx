@@ -16,6 +16,7 @@ import { KIT_INFUSIONS, MAX_BASE_TALENT, assembleTeam, characterBuffDelta, scale
 import type { MemberRef, ReactionChoice } from '../../engine';
 import { REACTION_LABEL, characterReactions, memberBuffCards, reactionOptions, type MoveLine } from '../../features/character/characterModel';
 import { buffHome, conditionIds, paramRows, shredRows, skillIconUrl, splitChip, useTalents, type CharacterTalents, type TalentText } from '../../features/character/talents';
+import { supportOf, type SupportRow } from '../../features/character/support';
 import { useRotationStore } from '../../features/rotation/store';
 import { deltaChips } from '../../features/team/teamModel';
 import { formatDecimal, formatHits, formatInt } from '../../ui/format';
@@ -184,6 +185,22 @@ function InfoRows({ list }: { list: CharacterInfo[] }) {
   );
 }
 
+/** Cura e escudo do talento, passiva ou constelação, já com o Bônus de Cura e a Força do Escudo da build. */
+function SupportRows({ list }: { list: SupportRow[] }) {
+  if (!list.length) return null;
+  return (
+    <div className="grp tl-support" role="group" aria-label="Cura e escudo">
+      <div className="gh">Cura e escudo</div>
+      {list.map((r) => (
+        <div className="r" key={r.id} data-kind={r.kind} title={r.note}>
+          <span className="k">{r.name}{r.note ? ' *' : ''}</span>
+          <span className="v num">{formatInt(r.value)}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   const setSourceEnabled = useRotationStore((s) => s.setSourceEnabled);
   const setCondition = useRotationStore((s) => s.setCondition);
@@ -228,6 +245,14 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   useEffect(() => {
     if (masqueOff && masqueId) setSourceEnabled(masqueId, false);
   }, [masqueOff, masqueId, setSourceEnabled]);
+
+  const support = supportOf({ member, ref, team: v.resolved.team.members, stats: v.bundle.memberStats[index], disabled });
+  const supportFrom = (from: string) => support.rows.filter((r) => r.from === from);
+  const bonusLines = ([['heal', 'Bônus de Cura'], ['shield', 'Força do Escudo']] as const).flatMap(([kind, label]) => {
+    if (!support.rows.some((r) => r.kind === kind)) return [];
+    const list = support[kind];
+    return [{ label, total: list.reduce((s, b) => s + b.value, 0), detail: list.map((b) => `${b.name}: +${formatDecimal(b.value * 100, 1)}%`).join(' · ') || 'Nenhum bônus fixo nesta build' }];
+  });
 
   if (!tl) return <p className="note" role="status">Carregando os textos dos talentos…</p>;
 
@@ -305,6 +330,7 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
               {params.map((p) => <div className="r" key={p.label}><span className="k">{p.label}</span><span className="v num">{p.value}</span></div>)}
             </div>
           )}
+          <SupportRows list={supportFrom(k)} />
           {point?.talent === k && (
             <div className="tl-cond" data-active={points > 0}>
               <div className="tl-stacks" role="group" aria-label={point.unit}>
@@ -347,8 +373,9 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
             <OneLine title={p.name} text={p.description} />
             <div className="body">
               {mine}
+              <SupportRows list={supportFrom(p.id)} />
               <InfoRows list={infoOf(p.id)} />
-              {mine.length === 0 && <span className="empty">{note?.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : note ? `Pendente: ${note.note}` : 'Pendente: sem número cadastrado para este time.'}</span>}
+              {mine.length === 0 && supportFrom(p.id).length === 0 && <span className="empty">{note?.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : note ? `Pendente: ${note.note}` : 'Pendente: sem número cadastrado para este time.'}</span>}
             </div>
             {i < list.length - 1 && <hr />}
           </section>
@@ -401,6 +428,16 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
         </section>
       )}
 
+      {bonusLines.length > 0 && (
+        <section className="tl-reacts" aria-label={`Cura e escudo de ${ref.character}`}>
+          <span className="lb"><StarIcon /> Cura e escudo</span>
+          {bonusLines.map((b) => (
+            <span key={b.label} className="x" title={b.detail}><span>{b.label}</span><b className="num">+{formatDecimal(b.total * 100, 1)}%</b></span>
+          ))}
+          <span className="muted small">Só aparecem aqui; a rotação não soma cura nem escudo. Linhas com * têm uma observação.</span>
+        </section>
+      )}
+
       <section className="tl-grid">
         <aside className="tl-card cons" aria-label="Constelação">
           <header className="bar">
@@ -437,6 +474,7 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
                   </button>
                   <OneLine title={`C${c.n} · ${c.name}`} text={c.description} limit={230} />
                   {mine.length > 0 && <div className="body">{mine}</div>}
+                  <SupportRows list={supportFrom(`const${c.n}`)} />
                   <InfoRows list={infoOf(`const${c.n}`)} />
                   {mine.length === 0 && lit && note && <span className="empty">{note.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : `Pendente: ${note.note}`}</span>}
                 </div>

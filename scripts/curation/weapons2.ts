@@ -330,7 +330,7 @@ export const WEAPONS_2: Record<string, GearCur> = {
     note: 'Conta os 3 OUTROS membros: mesmo elemento dá Maestria e elemento diferente dá ATK.',
   },
   'Covenant of Frost and Snow': { em: { p: 0 }, expect: 'Elemental Mastery is increased by', note: 'Assume a habilidade usada nos últimos 12 s.' },
-  'Breezeborne Refrain': { er: { p: 0 }, buffs: [{ id: 'viper', label: 'Thus Lied the Viper', scope: 'team', timed: true, stats: { reactionBonus: { stellarconduct: { p: 0 }, stellarswirl: { p: 0 } } } }], expect: 'Hymn of the Pure', note: 'Recarga e +24% (R1) de DMG Estelar da equipe por 12 s (faixa).' },
+  'Breezeborne Refrain': { er: { re: 'Increases Energy Recharge by (\\d+)%' }, buffs: [{ id: 'viper', label: 'Thus Lied the Viper', scope: 'team', timed: true, stats: { reactionBonus: { stellarconduct: { p: 0 }, stellarswirl: { p: 0 } } } }], expect: 'Hymn of the Pure', note: 'Recarga e +24% (R1) de DMG Estelar da equipe por 12 s (faixa).' },
   'Silvershower Heartstrings': {
     buffs: [{ id: 'remedy', label: 'Remedy', stats: { hpPct: { p: 2 } }, stacks: { max: 3, unit: 'stacks de Remedy', levels: [{ p: 0 }, { p: 1 }, { p: 2 }] } }],
     critRateByType: { burst: { p: 6 } },

@@ -2187,13 +2187,47 @@
       "er": 0,
       "hpPct": 0,
       "defPct": 0,
-      "buffs": [],
+      "buffs": [
+        {
+          "id": "cristalizar",
+          "label": "Escudo de Cristalizar ou Moondrift (+150%)",
+          "minConstellation": 0,
+          "scope": "self",
+          "timed": true,
+          "forElements": [
+            "Geo"
+          ],
+          "stats": {
+            "atkPct": 0,
+            "dmgPct": 0.3,
+            "critRate": 0,
+            "critDmg": 0,
+            "em": 0,
+            "er": 0,
+            "hpPct": 0,
+            "defPct": 0,
+            "dmgPctByType": {},
+            "critRateByType": {},
+            "critDmgByType": {},
+            "baseMultByType": {},
+            "defIgnore": 0,
+            "atkFlat": 0,
+            "atkBaseFlat": 0,
+            "hpFlat": 0,
+            "defFlat": 0,
+            "physDmgPct": 0,
+            "physCritDmg": 0,
+            "reactionBonus": {}
+          },
+          "flat": []
+        }
+      ],
       "flat": [],
       "reactionBonus": {},
       "procs": []
     },
     "twoPieceBuffs": [],
-    "note": "Assume +20% de dano Geo depois da habilidade sempre ativo. O aumento com escudo de Cristalizar NÃO entra.",
+    "note": "+20% de dano Geo por 10 s depois da habilidade (entra como DMG% geral: use em personagens Geo). Com escudo de Cristalizar ou Moondrift por perto, mais +30% de DMG Geo: faixa própria, ligue a janela.",
     "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
@@ -2207,6 +2241,10 @@
           ],
           "cast": true
         }
+      },
+      {
+        "buff": "cristalizar",
+        "duration": 10
       }
     ]
   },
@@ -2976,19 +3014,60 @@
       "er": 0,
       "hpPct": 0,
       "defPct": 0,
-      "buffs": [],
+      "buffs": [
+        {
+          "id": "homework",
+          "label": "Resolve of Pastoral Winds (Hexerei)",
+          "minConstellation": 0,
+          "scope": "self",
+          "timed": true,
+          "stats": {
+            "atkPct": 0,
+            "dmgPct": 0,
+            "critRate": 0.2,
+            "critDmg": 0,
+            "em": 0,
+            "er": 0,
+            "hpPct": 0,
+            "defPct": 0,
+            "dmgPctByType": {},
+            "critRateByType": {},
+            "critDmgByType": {},
+            "baseMultByType": {},
+            "defIgnore": 0,
+            "atkFlat": 0,
+            "atkBaseFlat": 0,
+            "hpFlat": 0,
+            "defFlat": 0,
+            "physDmgPct": 0,
+            "physCritDmg": 0,
+            "reactionBonus": {}
+          },
+          "team": {
+            "ownerFaction": "hexerei"
+          },
+          "flat": []
+        }
+      ],
       "flat": [],
       "reactionBonus": {},
       "procs": []
     },
     "twoPieceBuffs": [],
-    "note": "Só o +25% de ATK. O efeito extra de \"Witch's Homework\" NÃO entra.",
+    "note": "+25% de ATK por 6 s depois de acertar. Em personagem Hexerei (\"Witch's Homework\" concluído), mais +20% de Taxa Crítica na mesma duração.",
     "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
           "atkPct"
         ],
+        "duration": 6,
+        "auto": {
+          "on": []
+        }
+      },
+      {
+        "buff": "homework",
         "duration": 6,
         "auto": {
           "on": []

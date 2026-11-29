@@ -367,7 +367,7 @@ export const CharacterBuffSchema = z.object({
   condition: z.string().optional(),
   /** Bônus de um golpe Lunar do próprio dono: dano somado (fração da DEF) e bônus de dano da reação; `first` = só a 1ª execução. */
   onMove: z.object({ labels: z.array(z.string()).min(1), defFlat: z.number().optional(), dmg: z.number().optional(), first: z.boolean().optional() }).optional(),
-  /** Buff próprio com janela que só vale nestes golpes (rótulos do kit). */
+  /** Buff próprio que só vale nestes golpes (rótulos do kit; golpe extra = `char:<id>`). Sem `timed`, vale sempre neles. */
   onlyLabels: z.array(z.string()).min(1).optional(),
   /** Infusão dos ataques normais enquanto o buff vale (aba Talentos; na Rotação o elemento é escolhido no golpe). */
   infusion: ElementSchema.optional(),

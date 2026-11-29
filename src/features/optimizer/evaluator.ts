@@ -265,7 +265,7 @@ export function createEvaluator(input: EvaluatorInput): Evaluator {
         dps: result.totals.dps,
         stats: r.stats,
         bareStats: finalStats(r.members[member], addDelta(foldSources(r.assembly.sources[member].filter((x) => BARE_KINDS.has(x.kind))), mineDependsOnPieces ? {} : vecToDelta(vec)), zeroRolls(), zeroBlock(), 0),
-        fieldStats: finalStats(r.members[member], r.assembly.statics[member], zeroRolls(), activeTeamDelta(r.assembly.buffs, name, new Set(r.assembly.buffs.map((b) => b.tag))), r.assembly.resonanceAtkPct),
+        fieldStats: finalStats(r.members[member], r.assembly.statics[member], zeroRolls(), activeTeamDelta(r.assembly.buffs, name, 'all'), r.assembly.resonanceAtkPct),
         feasible,
       };
     },

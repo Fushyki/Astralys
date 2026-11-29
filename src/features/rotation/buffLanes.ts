@@ -22,7 +22,7 @@ export function buffLanes(team: TeamInput): BuffLane[] {
 
   const byTag = new Map<string, { descriptions: string[]; duration?: number }>();
   for (const b of buffs) {
-    if (b.always) continue;
+    if (b.always || b.gated) continue;
     const entry = byTag.get(b.tag) ?? { descriptions: [] };
     if (b.duration) entry.duration = entry.duration === undefined ? b.duration : Math.min(entry.duration, b.duration);
     if (b.description) entry.descriptions.push(b.description);

@@ -256,7 +256,7 @@ export function receivedBuffs(project: RotationProject, resolved: ResolvedProjec
         name: flagged ? 'Buff sem origem conhecida' : label,
         giver,
         giverName: giver !== null ? names[giver] : 'Time',
-        window: b.always ? 'o tempo todo' : windowText(project, b.tag, auto.get(b.tag)),
+        window: b.always ? 'o tempo todo' : b.gated ? 'só em certos golpes' : windowText(project, b.tag, auto.get(b.tag)),
         value: deltaChips(b.delta).join(', ') || '—',
         active,
         share: active && mine ? mine.contribution / memberAvg : null,

@@ -386,7 +386,7 @@ export function staticSources(m: MemberInput, member = 0): StatSource[] {
   }
 
   for (const b of activeCharacterBuffs(m)) {
-    if (!b.timed && b.scope === 'self') add(`cbuff-${b.id}`, b.label, 'character', characterBuffDelta(b.stats, !!b.forElements || !!b.forReacted), !!b.stacks && !!b.stats);
+    if (!b.timed && b.scope === 'self' && !b.onlyLabels) add(`cbuff-${b.id}`, b.label, 'character', characterBuffDelta(b.stats, !!b.forElements || !!b.forReacted), !!b.stacks && !!b.stats);
   }
 
   const we = m.weaponEffect ? weaponStatsAt(m.weaponEffect, m.refinement) : undefined;
@@ -447,6 +447,8 @@ export interface TeamBuff {
   description?: string;
   /** Vale em toda ação, sem etiqueta nem faixa (conversões de stat que não dependem de janela). */
   always?: boolean;
+  /** Sem janela, só em certos golpes: não vira faixa na linha do tempo (ver `isLabelGated`). */
+  gated?: true;
   /** Conversão de stat: `delta` guarda o valor calculado com os rolls dados à montagem da equipe. */
   derived?: true;
   /** Cai em linha reta até 0 em `decay` segundos depois do início da janela (ver `CharacterBuff.decay`). */
@@ -477,7 +479,8 @@ export function activeTeamDelta(
   const sum = zeroBlock();
   for (const b of buffs) {
     if (!receivesBuff(b, characterName) || !include(b)) continue;
-    if (tags !== 'all' && !b.always && !tags.has(b.tag)) continue;
+    // 'all' é a ficha com tudo ligado: o buff de certos golpes fica de fora.
+    if (tags === 'all' ? b.gated : !b.always && !tags.has(b.tag)) continue;
     const k = (b.decay && ages ? Math.min(1, Math.max(0, 1 - (ages[b.tag] ?? 0) / b.decay)) : 1) * (share?.[b.tag] ?? 1);
     addDelta(sum, k === 1 ? b.delta : scaleDelta(b.delta, k));
   }

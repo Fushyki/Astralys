@@ -10,7 +10,7 @@ import { characterAtLevel, type LevelsData } from '../data/levels';
 import { planilhaEffect, planilhaWeapon } from './compat/planilha';
 import { activeCharacterBuffs } from './stats';
 import { applyHitLimits } from './hitLimits';
-import { assembleTeam } from './team';
+import { assembleTeam, isLabelGated, labelTag } from './team';
 import { applyAutoWindows, autoSource, timedSet, timedWeapon } from './timing';
 import { weaponStatsAt, type CharacterBuff, type CharacterEffect, type FlatDamageEffect, type Proc, type SetEffect, type WeaponEffect, type WeaponFlat } from '../effects/schema';
 import { SUBSTATS, zeroRolls, type Rolls } from './artifacts';
@@ -981,7 +981,10 @@ export function resolveProject(project: RotationProject, data: GameData, effects
       move,
       executions: a.executions,
       reaction: a.reaction as ReactionChoice,
-      activeTags: (a.tagSource === 'windows' ? tagsAt(project.buffWindows, a.time) : a.activeTags).filter((t) => !a.tagsOff?.includes(t)),
+      activeTags: [
+        ...(a.tagSource === 'windows' ? tagsAt(project.buffWindows, a.time) : a.activeTags),
+        ...(members[a.member] ? activeCharacterBuffs(members[a.member]).filter((b) => isLabelGated(b) && b.onlyLabels!.includes(move.label)).map((b) => labelTag(b.label)) : []),
+      ].filter((t, k, all) => all.indexOf(t) === k && !a.tagsOff?.includes(t)),
       ...(a.tagSource === 'windows' ? { tagAges: tagAgesAt(project.buffWindows, a.time) } : {}),
       dmgAdjust: a.dmgAdjust,
       ...(a.contributors?.length ? { contributors: a.contributors } : {}),

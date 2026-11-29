@@ -72,9 +72,9 @@ const buffs: Record<string, BuffCuration[]> = {
   ],
   Furina: [
     {
-      id: 'a4', label: 'Furina A4', src: 'p2', scope: 'self', timed: false, convert: { from: 'hp', perPoint: { p: 0, x: 0.001 }, cap: { p: 1 }, to: ['skill'] },
+      id: 'a4', label: 'Furina A4', src: 'p2', scope: 'self', timed: false, onlyLabels: ['Gentilhomme Usher DMG', 'Surintendante Chevalmarin DMG', 'Mademoiselle Crabaletta DMG'], convert: { from: 'hp', perPoint: { p: 0, x: 0.001 }, cap: { p: 1 }, to: ['skill'] },
       expect: "Will increase Salon Members' DMG dealt by 0.7%",
-      note: '+0,7% de DMG dos Salon Members por 1.000 de HP máximo, teto de 28%. Vale para todo dano de habilidade (inclui o Ousia Bubble, que não é Salon Member): desligue o buff nesse golpe. A redução do intervalo da Singer é só cura.',
+      note: '+0,7% de DMG dos Salon Members por 1.000 de HP máximo, teto de 28%. Vale só nos golpes dos Salon Members. A redução do intervalo da Singer é só cura.',
     },
     {
       id: 'c2', label: 'Furina C2', src: 'const2', scope: 'self', timed: true, stats: { hpPct: { p: 1, x: 400 } },

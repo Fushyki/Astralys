@@ -26,10 +26,16 @@ export const LOTE: Lote = {
     ],
     Nahida: [
       {
-        id: 'a4', label: 'Nahida A4', src: 'p2', scope: 'self', timed: false,
+        id: 'a4', label: 'Nahida A4', src: 'p2', scope: 'self', timed: false, onlyLabels: ['Tri-Karma Purification DMG', 'char:c6'],
         convert: { from: 'em', perPoint: { p: 2 }, threshold: { p: 0 }, cap: { p: 2, x: 800 }, to: ['skill'] },
         expect: "Each point of Nahida's Elemental Mastery beyond 200 will grant 0.1% Bonus DMG",
-        note: '+0,1% de DMG por ponto de Maestria acima de 200, até 80%, sempre. Pendente: vale só na Tri-Karma Purification, mas entra em todo golpe de habilidade dela (o Press e o Hold recebem por engano; o formato só separa por tipo). A Taxa Crítica (0,03% por ponto, até 24%) não entra.',
+        note: '+0,1% de DMG por ponto de Maestria acima de 200, até 80%, só na Tri-Karma Purification e na Karmic Oblivion da C6 (como no Genshin Optimizer).',
+      },
+      {
+        id: 'a4cr', label: 'Nahida A4 (Taxa Crítica)', src: 'p2', scope: 'self', timed: false, onlyLabels: ['Tri-Karma Purification DMG', 'char:c6'],
+        convert: { from: 'em', perPoint: { lit: 0.0003 }, threshold: { lit: 200 }, cap: { lit: 0.24 }, to: ['critRate'] },
+        expect: 'CRIT Rate',
+        note: '+0,03% de Taxa Crítica por ponto de Maestria acima de 200, até 24%, nos mesmos golpes.',
       },
       {
         id: 'c2', label: 'Nahida C2 (DEF)', src: 'const2', scope: 'self', timed: true, defShred: { p: 1 },
@@ -51,10 +57,10 @@ export const LOTE: Lote = {
     ],
     Alhaitham: [
       {
-        id: 'a4', label: 'Alhaitham A4', src: 'p2', scope: 'self', timed: false,
+        id: 'a4', label: 'Alhaitham A4', src: 'p2', scope: 'self', timed: false, onlyLabels: ['1-Mirror Projection Attack DMG', '2-Mirror Projection Attack DMG', '3-Mirror Projection Attack DMG', 'Single-Instance DMG'],
         convert: { from: 'em', perPoint: { p: 0 }, cap: { p: 1 }, to: ['skill', 'burst'] },
         expect: "Alhaitham's Elemental Mastery will increase the DMG dealt by Projection Attacks",
-        note: '+0,1% de DMG por ponto de Maestria, até 100%, na habilidade (Projection Attacks) e no Supremo (Particular Field), sempre. Pendente: o Rush Attack também é habilidade e recebe por engano (o formato só separa por tipo).',
+        note: '+0,1% de DMG por ponto de Maestria, até 100%, só nos Projection Attacks e no Supremo (Particular Field).',
       },
       {
         id: 'c4m', label: 'Alhaitham C4 (Maestria dos aliados)', src: 'const4', scope: 'others', timed: true, stats: { em: { p: 0, x: 3 } },
@@ -97,7 +103,7 @@ export const LOTE: Lote = {
       const1: null,
     },
     Nahida: {
-      p2: x('Entra o DMG da Tri-Karma Purification (e, por limite do formato, de todo golpe de habilidade). Pendente: a Taxa Crítica (0,03% por ponto, até 24%) não cabe no formato.'),
+      p2: null,
     },
     Yaoyao: {
       p1: x('Pendente: o dano dos rabanetes lançados correndo (um a cada 0,6 s) não entra, pois o texto não diz quanto tempo ela corre; adicione execuções do White Jade Radish DMG à mão.'),

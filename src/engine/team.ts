@@ -107,6 +107,9 @@ const shredReaches = (sr: { reacted?: boolean; ifInTeam?: boolean }, el: Element
   sr.reacted && m.reacted ? m.reacted.includes(el as Element) : !sr.ifInTeam || members.some((x) => x.character.element === el);
 
 export const labelTag = (label?: string) => `label:${label?.trim() ? label.trim() : '_geral'}`;
+
+/** Buff sem janela que só vale em certos golpes: a etiqueta dele entra sozinha nas ações desses golpes. */
+export const isLabelGated = (b: { timed?: boolean; onlyLabels?: readonly string[] }) => !b.timed && !!b.onlyLabels;
 export const gearTag = (memberIndex: number) => `gear:${memberIndex}`;
 export const characterTag = (memberIndex: number) => `char:${memberIndex}`;
 
@@ -222,7 +225,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
   members.forEach((m, i) => {
     for (const b of activeCharacterBuffs(m)) {
       // Sem `timed`, o buff do próprio membro já está no bloco estático; o de equipe vale em toda ação (`always`).
-      if (!b.stats || (!b.timed && b.scope === 'self')) continue;
+      if (!b.stats || (!b.timed && b.scope === 'self' && !isLabelGated(b))) continue;
       const delta = characterBuffDelta(b.stats, isElemental(b));
       // Buff com stacks escolhidos em 0 continua na lista: é no cartão dele que se volta a subir.
       if ((isEmptyDelta(delta) && !b.stacks) || off(`cbuff-${i}-${b.id}`)) continue;
@@ -238,7 +241,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       });
       if (targets.length === 0) continue;
       const decays = b.decay && !(b.decay.noDecayFrom !== undefined && (m.constellation ?? 0) >= b.decay.noDecayFrom);
-      addBuff({ id: `cbuff-${i}-${b.id}`, tag: b.onCharTag ? characterTag(i) : labelTag(b.label), targets, delta, description: `${names[i]}: ${b.label}`, ...(b.timed ? {} : { always: true as const }), ...(decays ? { decay: b.decay!.duration } : {}), ...windowOf(b, i, m) });
+      addBuff({ id: `cbuff-${i}-${b.id}`, tag: b.onCharTag ? characterTag(i) : labelTag(b.label), targets, delta, description: `${names[i]}: ${b.label}`, ...(b.timed ? {} : isLabelGated(b) ? { gated: true as const } : { always: true as const }), ...(decays ? { decay: b.decay!.duration } : {}), ...windowOf(b, i, m) });
     }
   });
 
@@ -342,7 +345,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       }
       addBuff({
         id, tag: b.onCharTag ? characterTag(i) : labelTag(b.label), targets, delta, description: `${names[i]}: ${b.label}`, derived: true,
-        ...(b.timed ? {} : { always: true }), ...windowOf(b, i, m),
+        ...(b.timed ? {} : isLabelGated(b) ? { gated: true as const } : { always: true as const }), ...windowOf(b, i, m),
       });
     }
   });

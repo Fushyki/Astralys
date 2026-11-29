@@ -186,7 +186,8 @@ export function hitBuffRows(project: RotationProject, resolved: ResolvedProject,
   };
   const current = result.action.activeTags;
   return base
-    .filter((tag) => assembly.buffs.some((b) => b.tag === tag && !b.always && (b.targets === 'all' || b.targets.includes(member))))
+    // Buff de certos golpes só aparece no golpe em que vale (ou em que o usuário o desligou).
+    .filter((tag) => assembly.buffs.some((b) => b.tag === tag && !b.always && (!b.gated || current.includes(tag) || off.has(tag)) && (b.targets === 'all' || b.targets.includes(member))))
     .map((tag) => {
       const limited = !off.has(tag) && !current.includes(tag);
       const on = !off.has(tag) && !limited;

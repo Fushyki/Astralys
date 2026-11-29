@@ -4661,6 +4661,12 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "1-Mirror Projection Attack DMG",
+          "2-Mirror Projection Attack DMG",
+          "3-Mirror Projection Attack DMG",
+          "Single-Instance DMG"
+        ],
         "convert": {
           "from": "em",
           "source": "self",
@@ -4673,7 +4679,7 @@
           ]
         },
         "flat": [],
-        "note": "+0,1% de DMG por ponto de Maestria, até 100%, na habilidade (Projection Attacks) e no Supremo (Particular Field), sempre. Pendente: o Rush Attack também é habilidade e recebe por engano (o formato só separa por tipo)."
+        "note": "+0,1% de DMG por ponto de Maestria, até 100%, só nos Projection Attacks e no Supremo (Particular Field)."
       },
       {
         "id": "c4m",
@@ -12593,6 +12599,10 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "Tri-Karma Purification DMG",
+          "char:c6"
+        ],
         "convert": {
           "from": "em",
           "source": "self",
@@ -12604,7 +12614,30 @@
           ]
         },
         "flat": [],
-        "note": "+0,1% de DMG por ponto de Maestria acima de 200, até 80%, sempre. Pendente: vale só na Tri-Karma Purification, mas entra em todo golpe de habilidade dela (o Press e o Hold recebem por engano; o formato só separa por tipo). A Taxa Crítica (0,03% por ponto, até 24%) não entra."
+        "note": "+0,1% de DMG por ponto de Maestria acima de 200, até 80%, só na Tri-Karma Purification e na Karmic Oblivion da C6 (como no Genshin Optimizer)."
+      },
+      {
+        "id": "a4cr",
+        "label": "Nahida A4 (Taxa Crítica)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "onlyLabels": [
+          "Tri-Karma Purification DMG",
+          "char:c6"
+        ],
+        "convert": {
+          "from": "em",
+          "source": "self",
+          "perPoint": 0.0003,
+          "threshold": 200,
+          "cap": 0.24,
+          "to": [
+            "critRate"
+          ]
+        },
+        "flat": [],
+        "note": "+0,03% de Taxa Crítica por ponto de Maestria acima de 200, até 24%, nos mesmos golpes."
       },
       {
         "id": "c2",
@@ -12674,11 +12707,6 @@
         "src": "const1",
         "kind": "utility",
         "note": "Só a contagem de elementos do A1."
-      },
-      {
-        "src": "p2",
-        "kind": "partial",
-        "note": "Entra o DMG da Tri-Karma Purification (e, por limite do formato, de todo golpe de habilidade). Pendente: a Taxa Crítica (0,03% por ponto, até 24%) não cabe no formato."
       }
     ],
     "infos": [],
@@ -25106,6 +25134,11 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "Gentilhomme Usher DMG",
+          "Surintendante Chevalmarin DMG",
+          "Mademoiselle Crabaletta DMG"
+        ],
         "convert": {
           "from": "hp",
           "source": "self",
@@ -25117,7 +25150,7 @@
           ]
         },
         "flat": [],
-        "note": "+0,7% de DMG dos Salon Members por 1.000 de HP máximo, teto de 28%. Vale para todo dano de habilidade (inclui o Ousia Bubble, que não é Salon Member): desligue o buff nesse golpe. A redução do intervalo da Singer é só cura."
+        "note": "+0,7% de DMG dos Salon Members por 1.000 de HP máximo, teto de 28%. Vale só nos golpes dos Salon Members. A redução do intervalo da Singer é só cura."
       },
       {
         "id": "c2",

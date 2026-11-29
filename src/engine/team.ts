@@ -136,9 +136,9 @@ export function resonanceEffects(members: MemberInput[]): ResonanceEffect[] {
   if (count('Cryo') >= 2) {
     out.push({ element: 'Cryo', label: 'Ressonância Cryo (+15% de Taxa Crítica)', delta: { critRate: 0.15 }, note: '+15% de Taxa Crítica contra inimigos sob Cryo ou congelados (assumido sempre ativo).' });
   }
-  if (count('Dendro') >= 2) out.push({ element: 'Dendro', label: 'Ressonância Dendro (+50 de Maestria)', delta: { em: 50 }, note: '+50 de Maestria. Os +30 e +20 depois de reações NÃO entram.' });
+  if (count('Dendro') >= 2) out.push({ element: 'Dendro', label: 'Ressonância Dendro (+50 de Maestria)', delta: { em: 50 }, note: '+50 de Maestria. Os +30 e +20 depois de reações são faixas na linha do tempo.' });
   if (count('Geo') >= 2) {
-    out.push({ element: 'Geo', label: 'Ressonância Geo (-20% de RES Geo)', delta: {}, resShred: { value: 0.2, element: 'Geo' }, note: '-20% de RES Geo do inimigo (assumido sempre ativo). O +15% de DMG com escudo NÃO entra.' });
+    out.push({ element: 'Geo', label: 'Ressonância Geo (-20% de RES Geo)', delta: {}, resShred: { value: 0.2, element: 'Geo' }, note: '-20% de RES Geo do inimigo (assumido sempre ativo). O +15% de DMG com escudo é uma faixa na linha do tempo.' });
   }
   return out;
 }
@@ -168,6 +168,19 @@ export function reactionBuffs(members: MemberInput[], polestarStacks: number): T
       delta: { dmgByElement: { Cryo: POLESTAR_DMG[n], Electro: POLESTAR_DMG[n] }, reactionBonus: { stellarconductMult: POLESTAR_CONDUCT_MULT[n] } },
       description: `Campo da Estrela Polar (${n} acúmulo${n === 1 ? '' : 's'}): DMG Cryo e Electro e multiplicador da Condução Estelar`, duration: 4, manual: true,
     },
+  ];
+}
+
+/** Partes das ressonâncias que dependem de condição (Genshin Optimizer, `Resonance.tsx`): faixas ligadas à mão, como as de reação. */
+export function resonanceBuffs(members: MemberInput[]): (TeamBuff & { resonance: Element })[] {
+  const active = new Set(resonanceEffects(members).map((r) => r.element));
+  const extra = (resonance: Element, id: string, label: string, delta: StatDelta, description: string) => ({ resonance, id, tag: labelTag(label), targets: 'all' as const, delta, description, manual: true as const });
+  return [
+    ...(active.has('Geo') ? [extra('Geo', 'resonance-geo-shield', 'Ressonância Geo: com escudo', { dmgBonus: 0.15 }, 'Ressonância Geo: +15% de DMG de quem está protegido por escudo')] : []),
+    ...(active.has('Dendro') ? [
+      extra('Dendro', 'resonance-dendro-30', 'Ressonância Dendro: +30', { em: 30 }, 'Ressonância Dendro: +30 de Maestria depois de Queimadura, Intensificar ou Florescer'),
+      extra('Dendro', 'resonance-dendro-20', 'Ressonância Dendro: +20', { em: 20 }, 'Ressonância Dendro: +20 de Maestria depois de Propagar, Espalhar, Hiperflorescer ou Brotar'),
+    ] : []),
   ];
 }
 
@@ -312,7 +325,10 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
   });
 
   // 3b) Reações de time
-  if (input.polestarStacks !== undefined) for (const b of reactionBuffs(members, input.polestarStacks)) if (!off(b.id)) addBuff(b);
+  if (input.polestarStacks !== undefined) {
+    for (const b of reactionBuffs(members, input.polestarStacks)) if (!off(b.id)) addBuff(b);
+    for (const { resonance, ...b } of resonanceBuffs(members)) if (!off(b.id) && !off(`resonance-${resonance.toLowerCase()}`)) addBuff(b);
+  }
 
   // 4) ATK de referência (rolls mínimos, todas as etiquetas ativas, sem ATK fixo de time)
   const minRolls = minimumRolls(config.minRollsPerSubstat);

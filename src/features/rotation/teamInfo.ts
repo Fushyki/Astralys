@@ -4,6 +4,7 @@
 import type { Element } from '../../data/schema';
 import type { CharacterEffect } from '../../effects/schema';
 import type { EffectsData, MemberRef } from '../../engine';
+import { RESONANCE_TEAM_SIZE } from '../../engine/team';
 
 export interface ResonanceInfo {
   element: Element;
@@ -24,6 +25,7 @@ const RESONANCE_TEXT: Record<Element, { applied: boolean; text: string }> = {
 
 /** Cada elemento com 2 ou mais personagens dá ressonância; o texto diz o que o motor calcula. */
 export function resonanceOf(elements: Element[]): ResonanceInfo[] {
+  if (elements.length < RESONANCE_TEAM_SIZE) return [];
   const count = new Map<Element, number>();
   for (const e of elements) count.set(e, (count.get(e) ?? 0) + 1);
   return [...count.entries()]

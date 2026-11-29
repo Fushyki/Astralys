@@ -149,4 +149,5 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 
 - **Sigewinne A1/C1:** o dano fixo vale só nas habilidades dos aliados FORA de campo (texto do jogo). O Genshin Optimizer soma na habilidade de qualquer um, ela incluída. Ficam 10 acúmulos; o acúmulo extra por quique da C1 não entra.
 - **Durin forma sombria** e **Rosaria A4** são janelas; a do Durin não abre sozinha (depende da forma escolhida).
+- **Venti Hexerei:** flechas Windsunder como golpes extras (aparecem para qualquer Venti; só valem com Hexerei, a nota diz) e o Stormeye a 135% junto do +50% de DMG, numa janela. **Freminet:** os níveis 1 a 3 do Shattering Pressure viraram dois golpes cada (Cryo e Físico).
 - **Ficaram de fora:** Vodyanitsa A4 no Redemoinho Estelar (o dano direto já vem de flatDamage.json), Valeriy A4, Xinyan C6 (ATK por tipo de golpe), passiva do Viajante que depende de progresso no jogo e as condições com "Revelation" que o texto 7.2.0 não traz (ex.: Wriothesley).

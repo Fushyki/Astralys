@@ -462,7 +462,7 @@ export function memberProcs(
         const of = p.of;
         const orig = moves?.find((x) => x.character === m.character.name && x.talent === of.talent && x.label === of.label && x.variant === of.variant);
         const i = Math.min(15, Math.max(1, Math.round(m.talents?.[of.talent] ?? 1))) - 1;
-        const at = (arr?: number[]) => fifteen(arr?.[i] ? arr[i] * of.fraction : undefined);
+        const at = (arr?: number[]) => fifteen(arr?.[i] ? arr[i] * of.fraction * (of.levels?.[i] ?? 1) : undefined);
         scale = orig ? { atk: at(orig.scale.atk), hp: at(orig.scale.hp), def: at(orig.scale.def), em: at(orig.scale.em), flat: at(orig.scale.flat) } : {};
         if (orig && !p.hitType) hitType = orig.hitType;
         if (orig) hits = orig.hits;

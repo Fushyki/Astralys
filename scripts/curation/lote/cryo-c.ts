@@ -19,7 +19,7 @@ export const LOTE: Lote = {
         expect: '200% of their original DMG', note: 'No modo Subnautical Hunter o gelo dos Normais causa 200% do dano original. Desligue para golpes fora do modo.',
       },
       {
-        id: 'a4', label: 'Freminet A4', src: 'p2', scope: 'self', timed: true, onlyLabels: ['Level 0 Shattering Pressure DMG', 'Level 4 Shattering Pressure DMG'], stats: { byType: { skill: { p: 0 } } },
+        id: 'a4', label: 'Freminet A4', src: 'p2', scope: 'self', timed: true, onlyLabels: ['Level 0 Shattering Pressure DMG', 'Level 1 Shattering Pressure DMG (Cryo)', 'Level 1 Shattering Pressure DMG (Physical)', 'Level 2 Shattering Pressure DMG (Cryo)', 'Level 2 Shattering Pressure DMG (Physical)', 'Level 3 Shattering Pressure DMG (Cryo)', 'Level 3 Shattering Pressure DMG (Physical)', 'Level 4 Shattering Pressure DMG'], stats: { byType: { skill: { p: 0 } } },
         expect: 'the DMG dealt by Pressurized Floe: Shattering Pressure will be increased by 40% for 5s',
         note: '+40% de DMG por 5 s depois de Estilhaçar (Shatter): janela. Só os golpes Shattering Pressure recebem.',
       },

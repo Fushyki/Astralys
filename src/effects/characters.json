@@ -8119,6 +8119,49 @@
         },
         "flat": [],
         "note": "RES Anemo do inimigo -20% (20% é literal do texto) para os alvos que levam dano do Supremo: janela de tempo (antes estava sempre ligado). A RES do elemento absorvido não entra. Os +100% de Dano Crítico estão em \"Venti C6 (Dano Crítico)\"."
+      },
+      {
+        "id": "p4hex",
+        "moveMult": {
+          "labels": [
+            "DoT",
+            "Additional Elemental DMG"
+          ],
+          "extra": 0.35
+        },
+        "label": "Venti Hexerei: Stormeye",
+        "minConstellation": 0,
+        "scope": "team",
+        "timed": true,
+        "duration": 4,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "hexerei": 2,
+          "ownerFaction": "hexerei"
+        },
+        "flat": [],
+        "note": "Hexerei: por 4 s depois de um Redemoinho com o Stormeye ativo, +50% de DMG de quem reagiu e o Stormeye causa 135% do dano (0,35 a mais, literal do texto). Ligue a janela."
       }
     ],
     "notes": [
@@ -8135,7 +8178,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entram as 2 flechas extras do Tiro Mirado Carregado (golpe extra). Pendente: as do Tiro Mirado sem carga (Físico, o texto não diz o elemento) e as do Windsunder Arrow (20%, golpe não cadastrado) não entram."
+        "note": "Entram as 2 flechas extras do Tiro Mirado Carregado (golpe extra). Pendente: as do Tiro Mirado sem carga (Físico, o texto não diz o elemento) e as do Windsunder Arrow (20%)."
       },
       {
         "src": "const2",
@@ -8145,7 +8188,7 @@
       {
         "src": "p4",
         "kind": "partial",
-        "note": "Pendente: Hexerei (+50% de DMG por 4 s depois de Espalhar e Stormeye a 135%). O texto não diz se quem ganha os 50% precisa ser Hexerei, e o \"135% do dano original\" do Stormeye não tem um parâmetro de bônus."
+        "note": "Entram as flechas Windsunder (golpes extras), o +50% de DMG e o Stormeye a 135% (janela, 2 ou mais Hexerei)."
       }
     ],
     "infos": [
@@ -8171,6 +8214,198 @@
           "fraction": 0.33
         },
         "note": "33% do Tiro Mirado Carregado por flecha extra (33% é literal do texto); são 2 por tiro (use 2 execuções). Conta como Carregado. As flechas extras do Tiro Mirado sem carga e as do Windsunder Arrow (20%) não entram."
+      },
+      {
+        "id": "windsunder-1",
+        "label": "Venti: Windsunder (1º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "1-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
+      },
+      {
+        "id": "windsunder-2",
+        "label": "Venti: Windsunder (2º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "2-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
+      },
+      {
+        "id": "windsunder-3",
+        "label": "Venti: Windsunder (3º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "3-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
+      },
+      {
+        "id": "windsunder-4",
+        "label": "Venti: Windsunder (4º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "4-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
+      },
+      {
+        "id": "windsunder-5",
+        "label": "Venti: Windsunder (5º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "5-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
+      },
+      {
+        "id": "windsunder-6",
+        "label": "Venti: Windsunder (6º golpe)",
+        "scale": {},
+        "element": "Anemo",
+        "minConstellation": 0,
+        "src": "p4",
+        "of": {
+          "talent": "normal",
+          "label": "6-Hit DMG",
+          "variant": 0,
+          "fraction": 1,
+          "levels": [
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.5,
+            2.6,
+            2.7,
+            2.8,
+            2.9,
+            3
+          ]
+        },
+        "note": "Hexerei: flecha Windsunder no lugar do Normal, Anemo, com a porcentagem do dano do Normal que o nível do talento diz."
       }
     ],
     "factions": [
@@ -14081,6 +14316,12 @@
         },
         "onlyLabels": [
           "Level 0 Shattering Pressure DMG",
+          "Level 1 Shattering Pressure DMG (Cryo)",
+          "Level 1 Shattering Pressure DMG (Physical)",
+          "Level 2 Shattering Pressure DMG (Cryo)",
+          "Level 2 Shattering Pressure DMG (Physical)",
+          "Level 3 Shattering Pressure DMG (Cryo)",
+          "Level 3 Shattering Pressure DMG (Physical)",
           "Level 4 Shattering Pressure DMG"
         ],
         "stats": {

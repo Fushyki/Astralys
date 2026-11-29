@@ -117,7 +117,7 @@ export const ProcSchema = z.object({
    * Golpe que é uma fração do dano de outro golpe do kit (ex.: Amber C1, segunda flecha = 20% da primeira): a escala é
    * `fraction` × a escala daquele golpe no nível de talento do dono. Sem `hitType`, herda o tipo do golpe original.
    */
-  of: z.object({ talent: z.enum(['normal', 'skill', 'burst']), label: z.string().min(1), variant: z.number().int().min(0).default(0), fraction: z.number().positive() }).optional(),
+  of: z.object({ talent: z.enum(['normal', 'skill', 'burst']), label: z.string().min(1), variant: z.number().int().min(0).default(0), fraction: z.number().positive(), /** Fração que muda com o nível do talento (Windsunder Arrow do Venti). */ levels: z.array(z.number().positive()).length(15).optional() }).optional(),
   note: z.string().optional(),
 });
 export type Proc = z.infer<typeof ProcSchema>;

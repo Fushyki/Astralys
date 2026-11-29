@@ -746,7 +746,13 @@ function buildCharacters(): CharacterEffect[] {
       if (p.of) {
         const orig = moves.find((m) => m.character === name && m.talent === p.of!.talent && m.label === p.of!.label && m.variant === (p.of!.variant ?? 0));
         if (!orig) errors.push(`${name} ${p.id}: o golpe "${p.of.label}" (${p.of.talent}) não existe no Lunaris`);
-        of = { talent: p.of.talent, label: p.of.label, variant: p.of.variant ?? 0, fraction: valueOf(p.of.fraction, node.params, `${name} ${p.id}`) };
+        let levels: number[] | undefined;
+        if (p.of.levelKey) {
+          const row = raw.skills?.[SKILL_KEY[p.of.talent]]?.multipliers?.[p.of.levelKey];
+          if (!row || row.length !== 15) errors.push(`${name} ${p.id}: a linha "${p.of.levelKey}" não existe ou não tem 15 níveis`);
+          else levels = row.map(percentOf);
+        }
+        of = { talent: p.of.talent, label: p.of.label, variant: p.of.variant ?? 0, fraction: valueOf(p.of.fraction, node.params, `${name} ${p.id}`), ...(levels ? { levels } : {}) };
       }
       return ProcSchema.parse({
         id: p.id, label: p.label, scale, src: p.src, minConstellation: isConst ? Number(p.src.slice(5)) : 0,

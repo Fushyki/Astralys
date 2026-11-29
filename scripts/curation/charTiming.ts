@@ -103,7 +103,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Amber: { a4: t(10, CHARGED), c6: t(10, USE_BURST) },
   Xinyan: { a4: r('skill', 'Shield Duration', USE_SKILL), c4: t(12, SKILL) },
   Mika: each(['a1', 'a4', 'c6'], r('skill', 'Soulwind Duration', USE_SKILL)),
-  Venti: { c4: t(10, USE_BOTH), c2: t(10, SKILL), ...each(['c6', 'c6cd'], r('burst', 'Duration', USE_BURST)) },
+  Venti: { p4hex: t(4, undefined, { from: 'p4' }), c4: t(10, USE_BOTH), c2: t(10, SKILL), ...each(['c6', 'c6cd'], r('burst', 'Duration', USE_BURST)) },
   Beidou: { a4: t(10, USE_SKILL), c6: r('burst', 'Duration', USE_BURST), c6rad: r('burst', 'Duration') },
   Xiao: { ...each(['burst', 'a1'], r('burst', 'Duration', USE_BURST)), a4: t(7, USE_SKILL) },
   Ningguang: { a4: t(10, USE_SKILL) },

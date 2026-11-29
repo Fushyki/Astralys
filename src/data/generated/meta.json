@@ -1,10 +1,10 @@
 {
   "source": "lunaris",
   "gameVersion": "7.2.0",
-  "fetchedAt": "2026-11-29T01:19:30.632Z",
+  "fetchedAt": "2026-11-29T06:03:01.201Z",
   "counts": {
     "characters": 136,
-    "moves": 1796,
+    "moves": 1802,
     "weapons": 257,
     "artifactSets": 66
   }

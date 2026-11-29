@@ -154,6 +154,17 @@ interface Unparsed {
   sample: string;
 }
 
+/**
+ * Golpe de dois elementos ("100% Cryo + 48% Physical", o Shattering Pressure do Freminet): um golpe por elemento, com o
+ * elemento no fim do rótulo (é por ele que o motor sabe qual é o Físico).
+ */
+function splitElements(label: string, levels: string[], labelPt: string | undefined): { label: string; levels: string[]; labelPt: string | undefined }[] {
+  const parts = levels.map((v) => /^([\d.]+%) (Pyro|Hydro|Cryo|Electro|Anemo|Geo|Dendro) \+ ([\d.]+%) (Physical)$/.exec(String(v).trim()));
+  const first = parts[0];
+  if (!first || parts.some((p) => !p)) return [{ label, levels, labelPt }];
+  return [1, 3].map((i) => ({ label: `${label} (${first[i + 1]})`, levels: parts.map((p) => p![i]), labelPt: labelPt && `${labelPt} (${first[i + 1] === 'Physical' ? 'Físico' : first[i + 1]})` }));
+}
+
 function buildMoves(char: Character, detail: RawCharDetail, detailPt: RawCharDetail | null, unparsed: Unparsed[], candidates: Unparsed[]): Move[] {
   const moves: Move[] = [];
   const seen = new Set<string>();
@@ -163,8 +174,8 @@ function buildMoves(char: Character, detail: RawCharDetail, detailPt: RawCharDet
     // Os rótulos em português vêm na MESMA ordem dos em inglês; só usados se as listas têm o mesmo tamanho.
     const ptKeys = Object.keys(detailPt?.skills[skillKey]?.multipliers ?? {});
     const ptAligned = ptKeys.length === Object.keys(mult).length;
-    for (const [label, levels] of Object.entries(mult)) {
-      const labelPt = ptAligned ? ptKeys[Object.keys(mult).indexOf(label)] : undefined;
+    const rows = Object.entries(mult).flatMap(([label, levels], at) => splitElements(label, levels, ptAligned ? ptKeys[at] : undefined));
+    for (const { label, levels, labelPt } of rows) {
       const record = { character: char.name, talent, label, sample: String(levels[0]) };
 
       if (!isDamageLabel(label)) {

@@ -534,7 +534,8 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
     };
     const kind = damageKind(move);
     // Multiplicador só de certos golpes (Membros do Salon da Furina, ×1,1 a ×1,4): vale sobre a escala × stat, como o de tipo.
-    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
+    // Em buff de janela, só com a faixa ligada neste golpe (Stormeye do Venti Hexerei).
+    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.timed || action.activeTags.includes(labelTag(b.label))) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
 
     // Golpe Lunar/Estelar ou reação: fórmula própria, sem DMG% nem dano fixo comuns (não consome stacks).
     if (kind !== 'direct') {

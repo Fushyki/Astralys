@@ -112,7 +112,7 @@ export interface ProcCuration {
   /** Dano Lunar/Estelar (Genshin Optimizer `lunarDmgNode`/`stellarDmgNode`, base = stat do dono). */
   special?: SpecialMove;
   /** Fração do dano de outro golpe do kit (Lunaris), no nível de talento do dono; `fraction` vem de `p`/`lit`. */
-  of?: { talent: 'normal' | 'skill' | 'burst'; label: string; variant?: number; fraction: Val };
+  of?: { talent: 'normal' | 'skill' | 'burst'; label: string; variant?: number; fraction: Val; /** Linha de multiplicadores do mesmo talento ("160% Normal Attack DMG") que multiplica a fração em cada nível. */ levelKey?: string };
   expect: string;
   note: string;
 }

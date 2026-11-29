@@ -104,7 +104,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Xinyan: { a4: r('skill', 'Shield Duration', USE_SKILL), c4: t(12, SKILL) },
   Mika: each(['a1', 'a4', 'c6'], r('skill', 'Soulwind Duration', USE_SKILL)),
   Venti: { c4: t(10, USE_BOTH), c2: t(10, SKILL), ...each(['c6', 'c6cd'], r('burst', 'Duration', USE_BURST)) },
-  Beidou: { a4: t(10, USE_SKILL), c6: r('burst', 'Duration', USE_BURST) },
+  Beidou: { a4: t(10, USE_SKILL), c6: r('burst', 'Duration', USE_BURST), c6rad: r('burst', 'Duration') },
   Xiao: { ...each(['burst', 'a1'], r('burst', 'Duration', USE_BURST)), a4: t(7, USE_SKILL) },
   Ningguang: { a4: t(10, USE_SKILL) },
   Noelle: each(['c6', 'burst'], r('burst', 'Duration', USE_BURST)),
@@ -136,7 +136,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Collei: { c4: t(12, USE_BURST) },
   Tighnari: { a1: t(4, CHARGED), c2: r('skill', 'Vijnana-Khanda Field Duration', USE_SKILL), ...each(['c4', 'c4r'], t(8, USE_BURST)) },
   // O Pathclearer dura 10 s e cada Habilidade nele soma 4 s, até o teto de 18 s do texto.
-  Cyno: { c2: t(4, NORMAL), burst: r('burst', 'Basic Duration', { ...USE_BURST, extend: { on: ['skill'], add: 4, max: 8 } }) },
+  Cyno: { c2: t(4, NORMAL), burst: r('burst', 'Basic Duration', { ...USE_BURST, extend: { on: ['skill'], add: 4, max: 8 } }), c1rad: r('burst', 'Basic Duration'), c2rad: r('burst', 'Basic Duration') },
   Nahida: { a1: r('burst', 'Base Duration', USE_BURST), ...each(['c2', 'c2c'], t(8, TEAM)), c4: r('skill', 'Seed of Skandha Duration', USE_SKILL) },
   Faruzan: each(['c6', 'burst', 'burst-res'], r('burst', 'Duration', USE_BURST)),
   Yaoyao: { c1: t(8, BOTH), c4: t(8, USE_BOTH) },
@@ -206,7 +206,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
     ...each(['c6', 'graca', 'a1', 'c2', 'c2res-pyro', 'c2res-hydro', 'c2res-electro', 'c2res-cryo', 'c2res-dendro', 'c2res-anemo', 'c2res-geo'], r('skill', 'Grace of Kenosis Duration', USE_SKILL)),
     c4: t(20, USE_SKILL),
   },
-  Alyosha: each(['c6', 'hp'], r('skill', "Hunter's Precision Duration", USE_SKILL)),
+  Alyosha: { ...each(['c6', 'hp'], r('skill', "Hunter's Precision Duration", USE_SKILL)), c6p: r('skill', "Hunter's Precision Duration") },
   Odette: {
     ...each(['a1', 'c6', 'c2', 'c2res'], r('skill', 'Solo Dance Double Duration', USE_BOTH)), ...each(['c2res-electro', 'c2res-anemo'], r('skill', 'Solo Dance Double Duration')),
     c4: t(6, USE_BURST), burst: r('burst', "Snow Swan's Dream Duration", USE_BURST),

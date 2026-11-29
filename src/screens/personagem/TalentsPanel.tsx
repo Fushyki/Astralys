@@ -16,6 +16,7 @@ import { KIT_INFUSIONS, MAX_BASE_TALENT, assembleTeam, characterBuffDelta, scale
 import type { MemberRef, ReactionChoice } from '../../engine';
 import { REACTION_LABEL, characterReactions, memberBuffCards, reactionOptions, type MoveLine } from '../../features/character/characterModel';
 import { buffHome, conditionIds, paramRows, shredRows, skillIconUrl, splitChip, useTalents, type CharacterTalents, type TalentText } from '../../features/character/talents';
+import { supportOf, type SupportRow } from '../../features/character/support';
 import { useRotationStore } from '../../features/rotation/store';
 import { deltaChips } from '../../features/team/teamModel';
 import { formatDecimal, formatHits, formatInt } from '../../ui/format';
@@ -184,6 +185,22 @@ function InfoRows({ list }: { list: CharacterInfo[] }) {
   );
 }
 
+/** Cura e escudo do talento, passiva ou constelação, já com o Bônus de Cura e a Força do Escudo da build. */
+function SupportRows({ list }: { list: SupportRow[] }) {
+  if (!list.length) return null;
+  return (
+    <div className="grp tl-support" role="group" aria-label="Cura e escudo">
+      <div className="gh">Cura e escudo</div>
+      {list.map((r) => (
+        <div className="r" key={r.id} data-kind={r.kind} title={r.note}>
+          <span className="k">{r.name}{r.note ? ' *' : ''}</span>
+          <span className="v num">{formatInt(r.value)}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   const setSourceEnabled = useRotationStore((s) => s.setSourceEnabled);
   const setCondition = useRotationStore((s) => s.setCondition);
@@ -224,15 +241,25 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
   // Masque of the Red Death da Arlecchino: ligar o bônus liga a infusão Pyro junto, e sem a infusão o bônus fica desligado (os dois valem juntos no jogo).
   const masque = ref.character === 'Arlecchino' ? buffs.find((b) => b.id === 'normal') : undefined;
   const masqueId = masque ? conditionIds(index, masque)[0] : undefined;
+  // O que depende do Masque (C1) liga e desliga junto com ele.
+  const masqueExtra = masque ? buffs.filter((b) => b.stacks?.of === masque.id).flatMap((b) => conditionIds(index, b)) : [];
   const masqueOff = !!masqueId && !disabled.includes(masqueId) && ref.normalInfusion !== 'Pyro';
   useEffect(() => {
     if (masqueOff && masqueId) setSourceEnabled(masqueId, false);
   }, [masqueOff, masqueId, setSourceEnabled]);
 
+  const support = supportOf({ member, ref, team: v.resolved.team.members, stats: v.bundle.memberStats[index], disabled });
+  const supportFrom = (from: string) => support.rows.filter((r) => r.from === from);
+  const bonusLines = ([['heal', 'Bônus de Cura'], ['shield', 'Força do Escudo']] as const).flatMap(([kind, label]) => {
+    if (!support.rows.some((r) => r.kind === kind)) return [];
+    const list = support[kind];
+    return [{ label, total: list.reduce((s, b) => s + b.value, 0), detail: list.map((b) => `${b.name}: +${formatDecimal(b.value * 100, 1)}%`).join(' · ') || 'Nenhum bônus fixo nesta build' }];
+  });
+
   if (!tl) return <p className="note" role="status">Carregando os textos dos talentos…</p>;
 
   const conds = (pred: (b: CharacterBuff) => boolean) =>
-    buffs.filter(pred).map((b) => { const cap = b.team?.stackPerMate && teamElements.filter((e, i) => i !== index && b.team!.stackPerMate!.includes(e)).length; const picked = ref.stacks?.[b.stacks?.of ?? b.id]; const toggle = (ids: string[], on: boolean) => setCondition(ids, on, []); return <Condition key={b.id} now={member.characterEffect?.buffs.find((x) => x.id === b.id)} cap={cap === undefined ? undefined : Math.min(cap, b.stacks?.max ?? cap)} buff={b} index={index} constellation={constellation} disabled={disabled} chips={chipsOf(b)} stats={v.bundle.memberStats[index]} scale={b.level ? b.level.table[eff[b.level.talent] - 1] ?? 1 : 1} onToggle={b === masque ? (ids, on) => { updateMember(index, { normalInfusion: on ? 'Pyro' : undefined }); toggle(ids, on); } : toggle} chosen={cap === undefined ? picked : Math.min(stacksOf(b, picked), cap)} onStacks={(n) => updateMember(index, { stacks: { ...ref.stacks, [b.stacks?.of ?? b.id]: n } })} />; });
+    buffs.filter(pred).map((b) => { const cap = b.team?.stackPerMate && teamElements.filter((e, i) => i !== index && b.team!.stackPerMate!.includes(e)).length; const picked = ref.stacks?.[b.stacks?.of ?? b.id]; const toggle = (ids: string[], on: boolean) => setCondition(ids, on, []); return <Condition key={b.id} now={member.characterEffect?.buffs.find((x) => x.id === b.id)} cap={cap === undefined ? undefined : Math.min(cap, b.stacks?.max ?? cap)} buff={b} index={index} constellation={constellation} disabled={disabled} chips={chipsOf(b)} stats={v.bundle.memberStats[index]} scale={b.level ? b.level.table[eff[b.level.talent] - 1] ?? 1 : 1} onToggle={b === masque ? (ids, on) => { updateMember(index, { normalInfusion: on ? 'Pyro' : undefined }); toggle([...ids, ...masqueExtra], on); } : toggle} chosen={cap === undefined ? picked : Math.min(stacksOf(b, picked), cap)} onStacks={(n) => updateMember(index, { stacks: { ...ref.stacks, [b.stacks?.of ?? b.id]: n } })} />; });
   const noteOf = (src: string) => notes.find((n) => n.src === src);
   const valueOf = (l: MoveLine) => formatHits(l[crit], l.result.hitShare);
   const rowsOf = (lines: MoveLine[]) => lines.map((l) => ({ key: l.id, name: l.name, value: valueOf(l), tone: damageColor(l.element, l.special), special: l.special }));
@@ -305,6 +332,7 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
               {params.map((p) => <div className="r" key={p.label}><span className="k">{p.label}</span><span className="v num">{p.value}</span></div>)}
             </div>
           )}
+          <SupportRows list={supportFrom(k)} />
           {point?.talent === k && (
             <div className="tl-cond" data-active={points > 0}>
               <div className="tl-stacks" role="group" aria-label={point.unit}>
@@ -347,8 +375,9 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
             <OneLine title={p.name} text={p.description} />
             <div className="body">
               {mine}
+              <SupportRows list={supportFrom(p.id)} />
               <InfoRows list={infoOf(p.id)} />
-              {mine.length === 0 && <span className="empty">{note?.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : note ? `Pendente: ${note.note}` : 'Pendente: sem número cadastrado para este time.'}</span>}
+              {mine.length === 0 && supportFrom(p.id).length === 0 && <span className="empty">{note?.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : note ? `Pendente: ${note.note}` : 'Pendente: sem número cadastrado para este time.'}</span>}
             </div>
             {i < list.length - 1 && <hr />}
           </section>
@@ -401,6 +430,16 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
         </section>
       )}
 
+      {bonusLines.length > 0 && (
+        <section className="tl-reacts" aria-label={`Cura e escudo de ${ref.character}`}>
+          <span className="lb"><StarIcon /> Cura e escudo</span>
+          {bonusLines.map((b) => (
+            <span key={b.label} className="x" title={b.detail}><span>{b.label}</span><b className="num">+{formatDecimal(b.total * 100, 1)}%</b></span>
+          ))}
+          <span className="muted small">Só aparecem aqui; a rotação não soma cura nem escudo. Linhas com * têm uma observação.</span>
+        </section>
+      )}
+
       <section className="tl-grid">
         <aside className="tl-card cons" aria-label="Constelação">
           <header className="bar">
@@ -437,6 +476,7 @@ export function TalentsPanel({ v, index }: { v: ProjectView; index: number }) {
                   </button>
                   <OneLine title={`C${c.n} · ${c.name}`} text={c.description} limit={230} />
                   {mine.length > 0 && <div className="body">{mine}</div>}
+                  <SupportRows list={supportFrom(`const${c.n}`)} />
                   <InfoRows list={infoOf(`const${c.n}`)} />
                   {mine.length === 0 && lit && note && <span className="empty">{note.kind === 'utility' ? `Sem efeito no dano: ${note.note}` : `Pendente: ${note.note}`}</span>}
                 </div>

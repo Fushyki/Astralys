@@ -8251,6 +8251,44 @@
         },
         "flat": [],
         "note": "RES Electro do inimigo -15% enquanto o Stormbreaker está ativo: janela de tempo, a janela nasce sozinha. A parte da Radiância (RES Cryo e +200 de Maestria) NÃO entra. Antes estava sempre ligado."
+      },
+      {
+        "id": "c6rad",
+        "label": "Beidou C6 (Radiância)",
+        "minConstellation": 6,
+        "scope": "team",
+        "timed": true,
+        "duration": 15,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 200,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "resShred": {
+          "value": 0.15,
+          "elements": [
+            "Cryo"
+          ]
+        },
+        "flat": [],
+        "note": "Radiância: Condução Estelar, durante o Stormbreaker: -15% de RES Cryo do inimigo e +200 de Maestria do personagem em campo. Ligue a janela só se o time estiver no Campo da Estrela Polar."
       }
     ],
     "notes": [
@@ -8282,7 +8320,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Entra a RES Electro. Pendente: a Radiância (RES Cryo -15% e +200 de Maestria do personagem ativo) só vale dentro de um Polestar Field, condição que o texto não define."
+        "note": "Entram a RES Electro e, numa janela à parte, a Radiância (RES Cryo -15% e +200 de Maestria no Campo da Estrela Polar)."
       }
     ],
     "infos": [
@@ -9873,7 +9911,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entram Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar +15% (janela). Pendente: Vaporizar, Redemoinho Hydro e o reforço para 160% fora de campo não entram."
+        "note": "Entram Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar +15% (janela). Pendente: o Redemoinho Hydro e o reforço para 160% fora de campo."
       },
       {
         "src": "const6",
@@ -9883,7 +9921,7 @@
       {
         "src": "p4",
         "kind": "partial",
-        "note": "Pendente: os stacks de Astral Glow of Mercury aumentam em 5% cada o Vaporizar de OUTRO aliado, e o formato não tem bônus de Vaporizar. Só a extensão do Presságio (+2 s) é utilidade."
+        "note": "Entra o +15% de Vaporizar dos outros (3 acúmulos de Astral Glow of Mercury, Hexerei). A extensão do Presságio (+2 s) é utilidade."
       }
     ],
     "infos": [],
@@ -11268,6 +11306,39 @@
           }
         ],
         "note": "Soma 35% da DEF ao dano base de cada Arataki Kesagiri (Combo Slash e Final Slash). O Saichimonji Slash (sem stacks) NÃO recebe: o texto fala só do Kesagiri."
+      },
+      {
+        "id": "c6",
+        "label": "Itto C6",
+        "minConstellation": 6,
+        "scope": "self",
+        "timed": false,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {
+            "charged": 0.7
+          },
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "+70% de Dano Crítico nos Carregados (Arataki Kesagiri e Saichimonji Slash), sempre."
       }
     ],
     "notes": [
@@ -11289,7 +11360,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Pendente: o +70% de Dano Crítico dos Carregados não entra. No cadastro (moves.json) os golpes de Carregado dele (Arataki Kesagiri e Saichimonji Slash) são \"normal\", e o formato só filtra o crítico por tipo: valer para \"normal\" subiria também os 4 golpes do Normal. A curadoria antiga usava \"charged\", que não casa com nenhum golpe dele. A chance de 50% de não gastar stacks também não entra."
+        "note": "Entra o +70% de Dano Crítico dos Carregados. A chance de 50% de não gastar stacks não entra."
       }
     ],
     "infos": [
@@ -12428,13 +12499,84 @@
         },
         "flat": [],
         "note": "+100 de Maestria dele durante o Pactsworn Pathclearer (linha \"Elemental Mastery Bonus\" do Supremo: 100 nos 15 níveis): a janela nasce sozinha."
+      },
+      {
+        "id": "c1rad",
+        "label": "Cyno C1: Together We Rise (Radiância)",
+        "minConstellation": 1,
+        "scope": "team",
+        "timed": true,
+        "duration": 10,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 200,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "Radiância: Condução Estelar: +200 de Maestria no Cyno e em quem entra em campo enquanto o efeito dura. Ligue a janela."
+      },
+      {
+        "id": "c2rad",
+        "label": "Cyno C2: Together We Rise (Radiância)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "duration": 10,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {
+            "stellarconduct": 0.8
+          }
+        },
+        "flat": [],
+        "stacks": {
+          "max": 5,
+          "unit": "acúmulos",
+          "default": 5
+        },
+        "note": "Com o Together We Rise, +16% de dano de Condução Estelar por acúmulo (até 5) dos Normais e Carregados. Ligue a janela e escolha os acúmulos."
       }
     ],
     "notes": [
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Pendente: a Maestria +200 (Together We Rise, Radiance) vale só para ele e para quem entra em campo, e depende da Polestar Field; não cabe numa janela do time. A velocidade de ataque é só utilidade."
+        "note": "Entra a Maestria +200 do Together We Rise (Radiância, janela). A velocidade de ataque é só utilidade."
       },
       {
         "src": "const4",
@@ -12469,7 +12611,7 @@
       {
         "src": "const2",
         "kind": "partial",
-        "note": "Entram +10% de DMG Electro por stack (até 5, 4 s, janela). O +16% de Estelar-Condução por stack (Together We Rise) não entra."
+        "note": "Entram +10% de DMG Electro por stack (até 5, janela) e +16% de Condução Estelar por stack do Together We Rise (Radiância, janela)."
       }
     ],
     "infos": [
@@ -15006,6 +15148,36 @@
         },
         "flat": [],
         "note": "+10% de Taxa e +70% de Dano Crítico de Normal e Supremo por 20 s depois do All Is Ash: a janela nasce sozinha."
+      },
+      {
+        "id": "c1",
+        "label": "Arlecchino C1",
+        "minConstellation": 1,
+        "scope": "self",
+        "timed": false,
+        "flat": [
+          {
+            "name": "Arlecchino C1 por Vínculo",
+            "sourceStat": "ATK",
+            "perPoint": 2,
+            "hitTypes": [
+              "normal"
+            ],
+            "decay": {
+              "rate": 0.075,
+              "floorPct": 30,
+              "maxPct": 200
+            }
+          }
+        ],
+        "stacks": {
+          "max": 40,
+          "unit": "% de Vínculo",
+          "of": "normal",
+          "default": 20,
+          "step": 5
+        },
+        "note": "O Masque of the Red Death ganha mais 100% do ATK × Vínculo em cada acerto de Normal (como no Genshin Optimizer). Usa o mesmo Vínculo escolhido no Masque."
       }
     ],
     "notes": [
@@ -15017,7 +15189,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "O aumento do Masque of the Red Death (+100% do ATK dos Normais) não entra: o dano extra dos Normais depende da % de Bond of Life no momento."
+        "note": "Entra o +100% do Masque of the Red Death. A resistência a interrupção não muda o dano."
       },
       {
         "src": "const4",
@@ -26146,6 +26318,176 @@
         },
         "flat": [],
         "note": "+10% de DMG do Supremo (Still Photo: Comprehensive Confirmation) contra inimigo marcado (Snappy Silhouette ou Focused Impression): janela. Antes estava em \"habilidade\", mas o texto fala do Supremo. A energia é informativa."
+      },
+      {
+        "id": "a4",
+        "label": "Charlotte A4",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": false,
+        "forElements": [
+          "Cryo"
+        ],
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 1,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "scale": {
+            "of": {
+              "names": [
+                "Kamisato Ayaka",
+                "Jean",
+                "Lisa",
+                "Barbara",
+                "Kaeya",
+                "Diluc",
+                "Razor",
+                "Amber",
+                "Venti",
+                "Xiangling",
+                "Beidou",
+                "Xingqiu",
+                "Xiao",
+                "Ningguang",
+                "Klee",
+                "Zhongli",
+                "Fischl",
+                "Bennett",
+                "Tartaglia",
+                "Noelle",
+                "Qiqi",
+                "Chongyun",
+                "Ganyu",
+                "Albedo",
+                "Diona",
+                "Mona",
+                "Keqing",
+                "Sucrose",
+                "Xinyan",
+                "Rosaria",
+                "Hu Tao",
+                "Kaedehara Kazuha",
+                "Yanfei",
+                "Yoimiya",
+                "Thoma",
+                "Eula",
+                "Raiden Shogun",
+                "Sayu",
+                "Sangonomiya Kokomi",
+                "Gorou",
+                "Kujou Sara",
+                "Arataki Itto",
+                "Yae Miko",
+                "Shikanoin Heizou",
+                "Yelan",
+                "Kirara",
+                "Aloy",
+                "Shenhe",
+                "Yun Jin",
+                "Kuki Shinobu",
+                "Kamisato Ayato",
+                "Collei",
+                "Dori",
+                "Tighnari",
+                "Nilou",
+                "Cyno",
+                "Candace",
+                "Nahida",
+                "Layla",
+                "Wanderer",
+                "Faruzan",
+                "Yaoyao",
+                "Alhaitham",
+                "Dehya",
+                "Mika",
+                "Kaveh",
+                "Baizhu",
+                "Gaming",
+                "Xianyun",
+                "Chiori",
+                "Arlecchino",
+                "Sethos",
+                "Kachina",
+                "Kinich",
+                "Mualani",
+                "Xilonen",
+                "Chasca",
+                "Ororon",
+                "Mavuika",
+                "Citlali",
+                "Lan Yan",
+                "Yumemizuki Mizuki",
+                "Iansan",
+                "Varesa",
+                "Ifa",
+                "Skirk",
+                "Dahlia",
+                "Ineffa",
+                "Lauma",
+                "Flins",
+                "Aino",
+                "Nefer",
+                "Durin",
+                "Jahoda",
+                "Columbina",
+                "Zibai",
+                "Illuga",
+                "Varka",
+                "Lohen",
+                "Linnea",
+                "Nicole",
+                "Prune",
+                "Sandrone",
+                "Mitya",
+                "Valeriy",
+                "Vodyanitsa",
+                "Vesna",
+                "Alyosha",
+                "Odette",
+                "Aether (Anemo)",
+                "Aether (Cryo)",
+                "Aether (Dendro)",
+                "Aether (Electro)",
+                "Aether (Geo)",
+                "Aether (Hydro)",
+                "Aether (Pyro)",
+                "Lumine (Anemo)",
+                "Lumine (Cryo)",
+                "Lumine (Dendro)",
+                "Lumine (Electro)",
+                "Lumine (Geo)",
+                "Lumine (Hydro)",
+                "Lumine (Pyro)"
+              ]
+            },
+            "table": [
+              0.05,
+              0.1,
+              0.15
+            ]
+          }
+        },
+        "flat": [],
+        "note": "+5%, +10% ou +15% de DMG Cryo com 1, 2 ou 3 aliados que não são de Fontaine. Sempre ativo."
       }
     ],
     "notes": [
@@ -26157,7 +26499,7 @@
       {
         "src": "p2",
         "kind": "partial",
-        "note": "Pendente: o bônus de DMG Cryo por aliado que não é de Fontaine (5%/10%/15%) não entra porque o Lunaris não traz a nação dos personagens. O bônus de cura é só informativo."
+        "note": "Entra o DMG Cryo por aliado que não é de Fontaine. O Bônus de Cura aparece na cura da aba Talentos."
       },
       {
         "src": "const1",
@@ -28005,6 +28347,40 @@
         },
         "flat": [],
         "note": "+20% de DMG Estelar-Conduct de quem está em campo com o Hunter's Precision, só com Alyosha em Radiance: Stellar-Conduct (dentro de um Polestar Field): ligue na janela."
+      },
+      {
+        "id": "c6p",
+        "label": "Alyosha C6 (2 acúmulos, Radiância)",
+        "minConstellation": 6,
+        "scope": "team",
+        "timed": true,
+        "duration": 15,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {
+            "stellarconduct": 0.2
+          }
+        },
+        "flat": [],
+        "note": "Com 2 acúmulos do Hunter's Precision, o +20% de Condução Estelar da passiva vale em dobro (Genshin Optimizer). Soma ao da passiva: ligue as duas janelas."
       }
     ],
     "notes": [
@@ -28031,7 +28407,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Entram +100 de Maestria com 2 stacks (janela). Pendente: o texto não diz se o ATK do Hunter's Precision dobra com 2 stacks."
+        "note": "Entram +100 de Maestria e o dobro do bônus de Condução Estelar com 2 acúmulos (janelas). Pendente: o texto não diz se o ATK do Hunter's Precision dobra com 2 acúmulos."
       }
     ],
     "infos": [

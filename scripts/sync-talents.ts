@@ -48,8 +48,8 @@ const item = (t: RawText | string | undefined) => {
 };
 
 async function main() {
-  const version = JSON.parse(await readFile(path.join(RAW, 'version.json'), 'utf8')).version as string | undefined;
-  const ver = version ?? (await import('node:fs/promises').then((f) => f.readdir(RAW))).find((d) => /^\d+\.\d+\.\d+$/.test(d))!;
+  // A mesma versão dos outros dados: o version.json do cache aponta a última do Lunaris, que pode ser beta.
+  const ver = JSON.parse(await readFile(path.resolve('src/data/generated/meta.json'), 'utf8')).gameVersion as string;
   const characters = (await readFile(path.resolve('src/data/generated/characters.json'), 'utf8'))
     .split('\n')
     .filter((l) => l.trim().startsWith('{'))

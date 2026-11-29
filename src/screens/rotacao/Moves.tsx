@@ -1,7 +1,6 @@
 /** Painel "Golpes": como inserir (em ordem ou no instante marcado), abas dos personagens, busca e golpes por talento. */
 import { useMemo, useState } from 'react';
 import type { ProjectView } from '../../app/ProjectContext';
-import { Button } from '../../design/Button';
 import { Panel } from '../../design/primitives';
 import { FamilyBadge, damageColor } from '../../design/damageFamily';
 import { specialOfMoveRef } from '../../features/rotation/screenModel';
@@ -18,6 +17,14 @@ const GROUPS = [
   { talent: 'normal', title: 'Ataque normal' },
 ] as const;
 
+/** A A1 da Navia infunde Geo nos ataques normais: cada versão é uma escolha na lista. */
+const NAVIA_GROUPS = [
+  GROUPS[0],
+  GROUPS[1],
+  { talent: 'normal', title: 'Ataque normal (Físico)', element: 'Physical', tag: 'Físico' },
+  { talent: 'normal', title: 'Ataque normal (Geo, pelo talento A1)', element: 'Geo', tag: 'Geo' },
+] as const;
+
 export function Moves({ v }: { v: ProjectView }) {
   const [member, setMember] = useState(0);
   const [query, setQuery] = useState('');
@@ -27,7 +34,6 @@ export function Moves({ v }: { v: ProjectView }) {
   const setMode = useRotationStore((s) => s.setInsertMode);
   const setGap = useRotationStore((s) => s.setGap);
   const insert = useRotationStore((s) => s.insertAction);
-  const updateMember = useRotationStore((s) => s.updateMember);
 
   const names = v.project.members.map((m) => m.character);
   const character = names[member] ?? names[0];
@@ -38,7 +44,6 @@ export function Moves({ v }: { v: ProjectView }) {
   const colorOf = (m: { talent: string; hitType: string; label: string; variant: number }) =>
     damageColor(kitMode && charInfo ? kitElement(charInfo, m, infusion) : charInfo?.element, specialOfMove(m, m.variant, effect)) ?? 'var(--el-physical)';
 
-  const geoOn = v.project.members[member]?.normalInfusion === 'Geo';
   const next = insertTime(v.project, { mode, gap, marker: playhead, member });
 
   const q = query.trim().toLowerCase();
@@ -71,25 +76,19 @@ export function Moves({ v }: { v: ProjectView }) {
           </button>
         ))}
       </div>
-      {character === 'Navia' && kitMode && (
-        <div className="rt-mv-box">
-          <Button variant={geoOn ? 'primary' : 'secondary'} size="sm" aria-pressed={geoOn} onClick={() => updateMember(member, { normalInfusion: geoOn ? undefined : 'Geo' })}>
-            {geoOn ? 'Infusão Geo ligada' : 'Ligar infusão Geo'}
-          </Button>
-          <span className="rt-note">Normal, carregado e de queda viram Geo na rotação inteira (no jogo, por 4 s depois da habilidade).</span>
-        </div>
-      )}
       <input className="rt-search" type="search" placeholder="Buscar golpe…" aria-label="Buscar golpe" value={query} onChange={(e) => setQuery(e.target.value)} />
 
       <div className="rt-mvs">
-        {GROUPS.map((g) => {
+        {(character === 'Navia' ? NAVIA_GROUPS : GROUPS).map((g) => {
           const items = moves.filter((m) => m.talent === g.talent);
           if (items.length === 0) return null;
           return (
-            <div className="rt-mvgroup" key={g.talent}>
+            <div className="rt-mvgroup" key={g.title}>
               <span className="rt-lbl">{g.title}</span>
               {items.map((m) => {
                 const label = `${cleanMoveName(m.labelPt ?? m.label)}${m.variants > 1 ? ` (${m.variant + 1}/${m.variants})` : ''}`;
+                const element = 'element' in g ? g.element : undefined;
+                const name = 'tag' in g ? `${label} (${g.tag})` : label;
                 const lunar = specialOfMove(m, m.variant, effect)?.startsWith('lunar');
                 return (
                   <button
@@ -97,8 +96,8 @@ export function Moves({ v }: { v: ProjectView }) {
                     type="button"
                     className="rt-mv"
                     title={m.label}
-                    style={{ ['--c' as string]: colorOf(m) }}
-                    onClick={() => insert({ member, move: { character: m.character, talent: m.talent, label: m.label, variant: m.variant }, displayName: `${m.character} - ${label}`, points: newPoints(pointMoveOf(m, effect), v.resolved.team.members[member].points) })}
+                    style={{ ['--c' as string]: element ? damageColor(element) ?? 'var(--el-physical)' : colorOf(m) }}
+                    onClick={() => insert({ member, move: { character: m.character, talent: m.talent, label: m.label, variant: m.variant }, displayName: `${m.character} - ${name}`, element, points: newPoints(pointMoveOf(m, effect), v.resolved.team.members[member].points) })}
                   >
                     <span className="dot" />
                     <span className="n">{label}</span>

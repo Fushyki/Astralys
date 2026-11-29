@@ -99,10 +99,17 @@ export const FOUR_PIECE: Record<string, FourCuration> = {
   'Fragment of Harmonic Whimsy': { dmgPct: { p: 0, x: 3 }, note: 'Assume 3 stacks de +18% de dano (Bond of Life).' },
   'Unfinished Reverie': { dmgPct: { lit: 0.5 }, note: 'Assume o bônus máximo de 50% de dano (fora de combate ou com inimigo em Queimadura).' },
   "Long Night's Oath": { byType: { plunge: { p: 3, x: 5 } }, note: 'Assume 5 stacks de +15% de dano do ataque imersivo.' },
-  'A Day Carved From Rising Winds': { atkPct: { p: 1 }, note: 'Só o +25% de ATK. O efeito extra de "Witch\'s Homework" NÃO entra.' },
+  'A Day Carved From Rising Winds': {
+    atkPct: { p: 1 },
+    buffs: [{ id: 'homework', label: 'Resolve of Pastoral Winds (Hexerei)', timed: true, team: { ownerFaction: 'hexerei' }, stats: { critRate: { p: 2 } } }],
+    expect: "completed Witch's Homework",
+    note: '+25% de ATK por 6 s depois de acertar. Em personagem Hexerei ("Witch\'s Homework" concluído), mais +20% de Taxa Crítica na mesma duração.',
+  },
   'Nighttime Whispers in the Echoing Woods': {
     dmgPct: { p: 1 },
-    note: 'Assume +20% de dano Geo depois da habilidade sempre ativo. O aumento com escudo de Cristalizar NÃO entra.',
+    buffs: [{ id: 'cristalizar', label: 'Escudo de Cristalizar ou Moondrift (+150%)', timed: true, forElements: ['Geo'], stats: { dmgPct: { p: 1, x: 1.5 } } }],
+    expect: 'the above effect is increased by 150%',
+    note: '+20% de dano Geo por 10 s depois da habilidade (entra como DMG% geral: use em personagens Geo). Com escudo de Cristalizar ou Moondrift por perto, mais +30% de DMG Geo: faixa própria, ligue a janela.',
   },
   "Vourukasha's Glow": {
     byType: { skill: { p: 0 }, burst: { p: 0 } },

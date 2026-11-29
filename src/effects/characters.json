@@ -1387,7 +1387,7 @@
         "unit": "Prop Surplus"
       }
     ],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Shikanoin Heizou",
@@ -1590,7 +1590,7 @@
         "unit": "Declension"
       }
     ],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Raiden Shogun",
@@ -1820,7 +1820,7 @@
         "unit": "Resolve"
       }
     ],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Skirk",
@@ -2197,7 +2197,7 @@
         "unit": "Serpent's Subtlety acima de 50"
       }
     ],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xiangling",
@@ -2346,7 +2346,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yelan",
@@ -2542,7 +2542,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Hu Tao",
@@ -2780,7 +2780,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Ganyu",
@@ -2960,7 +2960,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kamisato Ayaka",
@@ -3155,7 +3155,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xingqiu",
@@ -3301,7 +3301,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Albedo",
@@ -3633,7 +3633,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Diluc",
@@ -3848,7 +3848,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Klee",
@@ -4072,7 +4072,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yae Miko",
@@ -4368,7 +4368,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Eula",
@@ -4561,7 +4561,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Alhaitham",
@@ -4782,7 +4782,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Gorou",
@@ -5090,7 +5090,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Shenhe",
@@ -5400,7 +5400,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yun Jin",
@@ -5547,7 +5547,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Thoma",
@@ -5668,7 +5668,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Nilou",
@@ -5874,7 +5874,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Neuvillette",
@@ -6027,7 +6027,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Wriothesley",
@@ -6328,7 +6328,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Clorinde",
@@ -6584,7 +6584,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Navia",
@@ -6817,7 +6817,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kinich",
@@ -7002,7 +7002,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Chiori",
@@ -7140,7 +7140,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Jean",
@@ -7240,7 +7240,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Barbara",
@@ -7344,7 +7344,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Razor",
@@ -7549,7 +7549,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Amber",
@@ -7706,7 +7706,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xinyan",
@@ -7809,7 +7809,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Mika",
@@ -7968,7 +7968,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Venti",
@@ -8161,7 +8161,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Beidou",
@@ -8286,7 +8286,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xiao",
@@ -8475,7 +8475,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Ningguang",
@@ -8560,7 +8560,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Noelle",
@@ -8727,7 +8727,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Qiqi",
@@ -8951,7 +8951,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Chongyun",
@@ -9089,7 +9089,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Diona",
@@ -9321,7 +9321,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Mona",
@@ -9891,7 +9891,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Keqing",
@@ -10047,7 +10047,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sucrose",
@@ -10334,7 +10334,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Rosaria",
@@ -10486,7 +10486,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yoimiya",
@@ -10757,7 +10757,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sangonomiya Kokomi",
@@ -10970,7 +10970,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kujou Sara",
@@ -11135,7 +11135,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Arataki Itto",
@@ -11287,7 +11287,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kirara",
@@ -11421,7 +11421,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aloy",
@@ -11651,7 +11651,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kamisato Ayato",
@@ -11942,7 +11942,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Collei",
@@ -12043,7 +12043,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Tighnari",
@@ -12279,7 +12279,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Cyno",
@@ -12500,7 +12500,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Nahida",
@@ -12699,7 +12699,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Wanderer",
@@ -12949,7 +12949,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Faruzan",
@@ -13175,7 +13175,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yaoyao",
@@ -13307,7 +13307,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kaveh",
@@ -13438,7 +13438,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Baizhu",
@@ -13672,7 +13672,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lynette",
@@ -13841,7 +13841,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Freminet",
@@ -14057,7 +14057,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Chevreuse",
@@ -14222,7 +14222,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Gaming",
@@ -14391,7 +14391,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xianyun",
@@ -14662,7 +14662,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sigewinne",
@@ -14829,7 +14829,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Arlecchino",
@@ -15030,7 +15030,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sethos",
@@ -15222,7 +15222,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Emilie",
@@ -15380,7 +15380,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kachina",
@@ -15538,7 +15538,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Mualani",
@@ -15678,7 +15678,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Xilonen",
@@ -16028,7 +16028,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Ororon",
@@ -16224,7 +16224,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lan Yan",
@@ -16353,7 +16353,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yumemizuki Mizuki",
@@ -16775,7 +16775,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Varesa",
@@ -17070,7 +17070,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Ifa",
@@ -17275,7 +17275,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Flins",
@@ -17575,7 +17575,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aino",
@@ -17774,7 +17774,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Nefer",
@@ -18235,7 +18235,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Durin",
@@ -18581,7 +18581,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Jahoda",
@@ -18736,7 +18736,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Columbina",
@@ -19390,7 +19390,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Illuga",
@@ -19846,7 +19846,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Varka",
@@ -20253,7 +20253,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lohen",
@@ -20598,7 +20598,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Anemo)",
@@ -20689,7 +20689,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Geo)",
@@ -20786,7 +20786,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Electro)",
@@ -20906,7 +20906,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Dendro)",
@@ -21215,7 +21215,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Pyro)",
@@ -21429,7 +21429,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Anemo)",
@@ -21520,7 +21520,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Geo)",
@@ -21617,7 +21617,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Electro)",
@@ -21737,7 +21737,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Dendro)",
@@ -22046,7 +22046,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Pyro)",
@@ -22260,7 +22260,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Linnea",
@@ -22511,7 +22511,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Prune",
@@ -22771,7 +22771,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Mitya",
@@ -23165,7 +23165,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Valeriy",
@@ -23344,7 +23344,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Vodyanitsa",
@@ -23748,7 +23748,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Vesna",
@@ -24153,7 +24153,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kaedehara Kazuha",
@@ -24295,7 +24295,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Escoffier",
@@ -24473,7 +24473,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Yanfei",
@@ -24698,7 +24698,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Candace",
@@ -24866,7 +24866,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Zhongli",
@@ -24970,7 +24970,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Furina",
@@ -25265,7 +25265,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kaeya",
@@ -25362,7 +25362,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lisa",
@@ -25422,7 +25422,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sayu",
@@ -25534,7 +25534,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Kuki Shinobu",
@@ -25662,7 +25662,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Layla",
@@ -25796,7 +25796,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Dehya",
@@ -26012,7 +26012,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Charlotte",
@@ -26179,7 +26179,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Ineffa",
@@ -26332,7 +26332,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lauma",
@@ -26817,7 +26817,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Zibai",
@@ -27121,7 +27121,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Nicole",
@@ -27546,7 +27546,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Sandrone",
@@ -27776,7 +27776,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Alyosha",
@@ -28015,7 +28015,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Cryo)",
@@ -28250,7 +28250,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Cryo)",
@@ -28485,7 +28485,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Odette",
@@ -29013,7 +29013,7 @@
       }
     ],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Fischl",
@@ -29252,7 +29252,7 @@
     ],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Chasca",
@@ -29404,7 +29404,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Aether (Hydro)",
@@ -29527,7 +29527,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Lumine (Hydro)",
@@ -29650,7 +29650,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Tartaglia",
@@ -29711,7 +29711,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Dori",
@@ -29801,7 +29801,7 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   },
   {
     "character": "Dahlia",
@@ -29862,6 +29862,6 @@
     "factions": [],
     "specialMoves": [],
     "pointMoves": [],
-    "fonte_info": "Lunaris 7.1.53 (passivas e constelações); curadoria em scripts/curation/characters.ts."
+    "fonte_info": "Lunaris 7.2.0 (passivas e constelações); curadoria em scripts/curation/characters.ts."
   }
 ]

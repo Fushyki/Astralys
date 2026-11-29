@@ -150,7 +150,7 @@ export const LOTE: Lote = {
       },
       {
         id: 'c2emo', label: 'Mitya C2 (Maestria, Overloaded)', src: 'const2', scope: 'team', timed: true, replaces: 'c2em', stats: { em: { p: 2 } },
-        expect: 'Your active character gains 234 Elemental Mastery',
+        expect: 'active character gains 234 Elemental Mastery',
         note: 'Detection Core Overloaded: +234 de Maestria só para o personagem em campo (ligue a janela dele). Substitui o "Mitya C2 (Maestria)" do Steady State (123 para todos).',
       },
     ],

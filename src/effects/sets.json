@@ -58,7 +58,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+30% de Taxa Crítica só do Carregado.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Brave Heart",
@@ -86,7 +86,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume inimigo com mais de 50% de HP.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Defender's Will",
@@ -115,7 +115,7 @@
     "twoPieceBuffs": [],
     "note": "Só RES elemental própria: não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Tiny Miracle",
@@ -140,7 +140,7 @@
     "twoPieceBuffs": [],
     "note": "2 peças (\"All Elemental RES increased by 20%.\") não entra: sem efeito em dano. Só RES elemental ao levar dano: não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Berserker",
@@ -168,7 +168,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume HP abaixo de 70% (+24% de Taxa Crítica) sempre ativo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Martial Artist",
@@ -204,7 +204,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o bônus de 8 s depois da habilidade sempre ativo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -251,7 +251,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Os +120 de Maestria (parâmetro 1) vão para a equipe inteira, dono incluído, nas janelas de buff. O gatilho (qualquer Reação Elemental causada, 8 s, parâmetro 0) é do usuário: a janela é ligada onde a reação acontece. 2 peças: +80 de Maestria, sempre.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/piloto-sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/piloto-sets.ts.",
     "timing": [
       {
         "team": true,
@@ -289,7 +289,7 @@
     "twoPieceBuffs": [],
     "note": "Só reinicia a recarga da habilidade ao derrotar um inimigo: não muda os stats.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "The Exile",
@@ -318,21 +318,21 @@
     "twoPieceBuffs": [],
     "note": "Só energia: use a calculadora de Recarga.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Adventurer",
     "twoPieceMore": [],
     "twoPieceBuffs": [],
     "note": "2 peças (\"Max HP increased by 1,000.\") não entra: sem efeito em dano. 4 peças ainda não cadastrado: só o bônus de 2 peças conta.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Lucky Dog",
     "twoPieceMore": [],
     "twoPieceBuffs": [],
     "note": "2 peças (\"DEF increased by 100.\") não entra: sem efeito em dano. 4 peças ainda não cadastrado: só o bônus de 2 peças conta.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Scholar",
@@ -361,14 +361,14 @@
     "twoPieceBuffs": [],
     "note": "Só energia: use a calculadora de Recarga.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Traveling Doctor",
     "twoPieceMore": [],
     "twoPieceBuffs": [],
     "note": "2 peças (\"Increases incoming healing by 20%.\") não entra: sem efeito em dano. 4 peças ainda não cadastrado: só o bônus de 2 peças conta.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Blizzard Strayer",
@@ -397,7 +397,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume inimigo sob Cryo. Os +20% extras contra inimigo congelado NÃO entram.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Thundersoother",
@@ -421,7 +421,7 @@
     },
     "twoPieceBuffs": [],
     "note": "2 peças (\"Electro RES increased by 40%.\") não entra: sem efeito em dano. Assume inimigo sob Electro.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Lavawalker",
@@ -445,7 +445,7 @@
     },
     "twoPieceBuffs": [],
     "note": "2 peças (\"Pyro RES increased by 40%.\") não entra: sem efeito em dano. Assume inimigo sob Pyro.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Maiden Beloved",
@@ -470,7 +470,7 @@
     "twoPieceBuffs": [],
     "note": "2 peças (\"Character Healing Effectiveness +15%\") não entra: sem efeito em dano. Só cura recebida: não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "???",
@@ -478,7 +478,7 @@
     "twoPieceBuffs": [],
     "note": "Set sem bônus no jogo.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Gladiator's Finale",
@@ -542,7 +542,7 @@
     "twoPieceBuffs": [],
     "note": "+60% de Redemoinho e +20% de Redemoinho Estelar (também como ação na rotação). Entra a redução de 40% da RES de cada elemento (Pyro, Hydro, Electro, Cryo) que existe no time, assumida sempre ativa; a RES Cryo do Redemoinho Estelar não é separada.",
     "partial": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "res": true,
@@ -618,7 +618,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Só vale para quem usa Catalisador ou Arco (o 4 peças é ignorado para os outros tipos de arma).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Glacier and Snowfield",
@@ -649,7 +649,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o +30% de dano Cryo do Supremo (10 s) sempre ativo. Os +100% de Supercondutor entram na tabela de reações.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -699,7 +699,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+40% de Sobrecarga, Eletrocarregado, Supercondutor e Hiperflorescer, +20% no bônus de Intensificar e +20% de Lunar-Carregado e Estelar-Conduct. A redução de recarga da habilidade só muda a rotação.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Crimson Witch of Flames",
@@ -828,7 +828,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+50% de DMG do Carregado por 10 s depois de derrotar um inimigo: faixa no plano de combate, ligue na janela.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "carregado",
@@ -842,7 +842,7 @@
     "twoPieceBuffs": [],
     "note": "Só duração de status elemental recebido (1 peça): não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Prayers for Destiny",
@@ -850,7 +850,7 @@
     "twoPieceBuffs": [],
     "note": "Só duração de status elemental recebido (1 peça): não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Prayers for Wisdom",
@@ -858,7 +858,7 @@
     "twoPieceBuffs": [],
     "note": "Só duração de status elemental recebido (1 peça): não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Prayers to the Firmament",
@@ -866,7 +866,7 @@
     "twoPieceBuffs": [],
     "note": "Só duração de status elemental recebido (1 peça): não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Prayers to Springtime",
@@ -874,7 +874,7 @@
     "twoPieceBuffs": [],
     "note": "Só duração de status elemental recebido (1 peça): não muda o dano.",
     "noDamage": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); scripts/curation/sets.ts (sem efeito em dano)."
   },
   {
     "set": "Archaic Petra",
@@ -935,7 +935,7 @@
     "twoPieceBuffs": [],
     "note": "+35% de DMG elemental da equipe por 10 s depois de pegar um fragmento de Cristalizar: faixa no plano de combate. Só um elemento por vez; ligue em quem tem o elemento do fragmento.",
     "partial": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "geo",
@@ -968,7 +968,7 @@
     },
     "twoPieceBuffs": [],
     "note": "2 peças (\"Increases Shield Strength by 35%.\") não entra: sem efeito em dano. Assume personagem protegido por escudo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Heart of Depth",
@@ -1000,7 +1000,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o bônus de 15 s depois da habilidade sempre ativo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -1047,7 +1047,7 @@
     },
     "twoPieceBuffs": [],
     "note": "ATK da equipe por 3 s depois da habilidade: só vale nas janelas de buff. A força do escudo NÃO entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "team": true,
@@ -1150,7 +1150,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume 2 stacks (9% de ATK cada) e, com eles, o bônus Físico de 2 peças dobrado (+25%).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -1252,7 +1252,7 @@
     },
     "twoPieceBuffs": [],
     "note": "DMG do Supremo = 25% da Recarga total, até 75%.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Husk of Opulent Dreams",
@@ -1314,7 +1314,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume os 4 stacks de Curiosity (+24% de DEF e +24% de DMG Geo). O DMG Geo vale como DMG% geral: use em personagens Geo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -1348,7 +1348,7 @@
     "twoPieceBuffs": [],
     "note": "2 peças (\"Healing Bonus +15%.\") não entra: sem efeito em dano. O dano extra por cura (Sea-Dyed Foam) NÃO entra: o motor não acompanha cura.",
     "partial": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Vermillion Hereafter",
@@ -1376,7 +1376,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Só os 8% de ATK do Supremo. Os +10% por perda de HP (até 4 vezes) NÃO entram.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -1419,7 +1419,7 @@
     "twoPieceBuffs": [],
     "note": "O bônus do Normal por chance (36%, +70% do ATK) NÃO entra: depende de chance.",
     "partial": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Deepwood Memories",
@@ -1454,7 +1454,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Reduz a RES Dendro do inimigo em 30% (assume sempre ativo).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "res": true,
@@ -1575,7 +1575,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Faixas de 8 s depois de uma reação: ATK por aliado do mesmo elemento e Maestria por aliado de elemento diferente (até 3 cada). Ligue nas janelas.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "mesmo",
@@ -1626,7 +1626,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o bônus de 15 s depois do ataque carregado sempre ativo. A velocidade de ataque NÃO entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -1712,7 +1712,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Florescer, Hiperflorescer e Brotar +40% e Lunar-Florescer +10%; cada stack soma +25% desses valores (até 4): a quantidade é escolha sua (padrão: 4).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -1831,7 +1831,7 @@
     },
     "twoPieceBuffs": [],
     "note": "ATK (7/16/25%) e dano Hydro (4/9/15%) de Mirrored Nymph: a quantidade de stacks é escolha sua (padrão: 3).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "nymph-atk",
@@ -1878,7 +1878,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Só os +10% de dano de habilidade e Supremo. O aumento por levar dano (até 5 stacks) NÃO entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Marechaussee Hunter",
@@ -1945,7 +1945,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume 3 stacks de +12% de Taxa Crítica (variação de HP).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -2017,7 +2017,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+25% de dano da habilidade sempre (somado aos +20% do 2 peças) e mais +25% fora de campo: faixa no plano de combate, ligue na janela (o bônus some 2 s depois de entrar em campo).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Song of Days Past",
@@ -2042,7 +2042,7 @@
     "twoPieceBuffs": [],
     "note": "2 peças (\"Healing Bonus +15%.\") não entra: sem efeito em dano. O bônus de dano por cura acumulada (Yearning) NÃO entra: o motor não acompanha cura.",
     "partial": true,
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Nighttime Whispers in the Echoing Woods",
@@ -2070,7 +2070,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume +20% de dano Geo depois da habilidade sempre ativo. O aumento com escudo de Cristalizar NÃO entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -2146,7 +2146,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume 3 stacks de +18% de dano (Bond of Life).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -2183,7 +2183,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o bônus máximo de 50% de dano (fora de combate ou com inimigo em Queimadura).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Scroll of the Hero of Cinder City",
@@ -2286,7 +2286,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume o dono sempre em Bênção do Espírito da Noite e em campo: 2 peças = +15% de DMG (parâmetro 0 do 2 peças, vale para qualquer elemento) e 4 peças = +40% de Taxa CRIT (6 s, gatilho 1 vez por segundo ao gastar 1 ponto de Espírito da Noite; com o gasto contínuo a cobertura é total). Fora da Bênção ou fora de campo os dois bônus não valem: o motor não tem essa condição, o usuário deve tirar o set.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/piloto-sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/piloto-sets.ts.",
     "timing": [
       {
         "root": [
@@ -2375,7 +2375,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume 5 stacks de +15% de dano do ataque imersivo.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "stacks",
@@ -2427,7 +2427,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Assume 0 de energia: +60% de DMG do Normal e do Supremo. Na rotação, o bônus de um para por 6 s depois de dano do outro; na aba Talentos (golpe isolado) os dois valem.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Night of the Sky's Unveiling",
@@ -2556,7 +2556,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Por 4 s depois de uma reação Lunar com o dono em campo: +15%/30% de Taxa Crítica (Nascent/Ascendant Gleam) e +10% de DMG das reações Lunares da equipe: faixas. Cada efeito Gleaming Moon diferente soma 10%; o mesmo efeito em dois membros não se soma.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "cr-n",
@@ -2708,7 +2708,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Por 8 s depois de causar dano elemental: +60/120 de Maestria da equipe (Nascent/Ascendant Gleam) e +10% de DMG das reações Lunares da equipe: faixas. Cada efeito Gleaming Moon diferente soma 10%; o mesmo efeito não se soma.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "em-n",
@@ -2831,7 +2831,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+20% de DMG das reações Lunares do dono enquanto ele está fora de campo (e até 3 s depois de entrar), +40% com Moonsign: Ascendant Gleam: faixas.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "A Day Carved From Rising Winds",
@@ -2859,7 +2859,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Só o +25% de ATK. O efeito extra de \"Witch's Homework\" NÃO entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "root": [
@@ -2969,7 +2969,7 @@
     },
     "twoPieceBuffs": [],
     "note": "Precisa do portador marcado como Hexerei. Por 20 s depois da habilidade dele: +20% de DMG do elemento dele para quem é desse elemento; com 2+ Hexerei no time, +40% para quem é do elemento dele ou do 1º do time (o personagem em campo). Não soma entre portadores. Golpe infundido por outro elemento não entra.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "luz",
@@ -3053,7 +3053,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+80% de Supercondutor, +40% de Estelar-Conduct e +16% de Taxa Crítica contra inimigo sob Supercondutor ou Estelar-Conduct (faixa).",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts."
   },
   {
     "set": "Scarlet Proof",
@@ -3114,7 +3114,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+16% de Taxa Crítica e +40% de Redemoinho Estelar por 10 s depois de um Redemoinho Estelar: faixa no plano de combate.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "taxa",
@@ -3212,7 +3212,7 @@
     },
     "twoPieceBuffs": [],
     "note": "+12% de ATK do dono por 12 s depois de uma reação Estelar e +50% de DMG Estelar da equipe (não se soma com outro Heart of the Furnace): faixas.",
-    "fonte_info": "Lunaris 7.1.53 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
+    "fonte_info": "Lunaris 7.2.0 (descrição e parâmetros); curadoria em scripts/curation/sets.ts.",
     "timing": [
       {
         "buff": "atk",

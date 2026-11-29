@@ -63,6 +63,8 @@ export interface TeamInput {
   config: GlobalConfig;
   /** Ids de fontes/buffs que o usuário desligou (ver `AssembleOptions.disabled`). */
   disabled?: string[];
+  /** Acúmulos de Estrela Polar (0 a 12). Presente = o time tem as faixas de reação (Supercondutor e Estrela Polar); ausente no modo planilha. */
+  polestarStacks?: number;
 }
 
 export interface AssembleOptions {
@@ -143,6 +145,30 @@ export function resonanceEffects(members: MemberInput[]): ResonanceEffect[] {
 
 export function pyroResonanceAtkPct(members: MemberInput[]): number {
   return members.length >= RESONANCE_TEAM_SIZE && members.filter((m) => m.character.element === 'Pyro').length >= 2 ? 0.25 : 0;
+}
+
+/** Estrela Polar por acúmulo (0 a 12): multiplicador da Condução Estelar e DMG Cryo/Electro (Genshin Optimizer, `libs/gi/sheets/src/Reaction.tsx`, MIT). */
+export const POLESTAR_CONDUCT_MULT = [0, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1];
+export const POLESTAR_DMG = [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4];
+
+/** Faixa do Campo da Estrela Polar na linha do tempo (a que tem os acúmulos para escolher). */
+export const POLESTAR_TAG = 'label:Campo da Estrela Polar';
+
+/**
+ * Efeitos de reação que valem para o time, só com Cryo ou Electro (como no Genshin Optimizer). São faixas na linha do tempo
+ * sem janela automática: nada muda até o usuário colocar a janela.
+ */
+export function reactionBuffs(members: MemberInput[], polestarStacks: number): TeamBuff[] {
+  if (!members.some((m) => m.character.element === 'Cryo' || m.character.element === 'Electro')) return [];
+  const n = Math.min(12, Math.max(0, Math.round(polestarStacks)));
+  return [
+    { id: 'reaction-superconduct', tag: labelTag('Supercondutor'), targets: 'all', delta: { resShred: { Physical: 0.4 } }, description: 'Supercondutor: -40% de RES Física do inimigo', duration: 12, manual: true },
+    {
+      id: 'reaction-polestar', tag: POLESTAR_TAG, targets: 'all',
+      delta: { dmgByElement: { Cryo: POLESTAR_DMG[n], Electro: POLESTAR_DMG[n] }, reactionBonus: { stellarconductMult: POLESTAR_CONDUCT_MULT[n] } },
+      description: `Campo da Estrela Polar (${n} acúmulo${n === 1 ? '' : 's'}): DMG Cryo e Electro e multiplicador da Condução Estelar`, duration: 4, manual: true,
+    },
+  ];
 }
 
 /** Quem recebe um buff `pickReceiver`: os escolhidos que estão no time; sem escolha (ou se saíram todos), o 1º que não é o dono. */
@@ -284,6 +310,9 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       description: e.description,
     });
   });
+
+  // 3b) Reações de time
+  if (input.polestarStacks !== undefined) for (const b of reactionBuffs(members, input.polestarStacks)) if (!off(b.id)) addBuff(b);
 
   // 4) ATK de referência (rolls mínimos, todas as etiquetas ativas, sem ATK fixo de time)
   const minRolls = minimumRolls(config.minRollsPerSubstat);

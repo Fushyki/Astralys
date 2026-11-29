@@ -3,6 +3,7 @@ import type { ProjectView } from '../../app/ProjectContext';
 import { Button } from '../../design/Button';
 import { Panel } from '../../design/primitives';
 import { effectiveDuration } from '../../engine';
+import { POLESTAR_TAG } from '../../engine/team';
 import { windowMode, type WindowMode } from '../../features/rotation/projectOps';
 import type { LaneInfo } from '../../features/rotation/rotationModel';
 import { hitTag } from '../../features/rotation/screenModel';
@@ -43,6 +44,9 @@ export function BuffPanel({ v, lanes }: { v: ProjectView; lanes: LaneInfo[] }) {
           <b>{lane.label}</b>
           <span>{full} → {lane.target}</span>
         </div>
+        {w.tag === POLESTAR_TAG && (
+          <Num label="Acúmulos de Estrela Polar (0 a 12)" value={v.project.polestarStacks ?? 0} digits={0} min={0} onCommit={(n) => st().setPolestarStacks(n)} />
+        )}
         <Seg full label="Tipo de janela" value={mode} onChange={(m: WindowMode) => st().setWindowMode(w.id, m)} options={[{ value: 'whole', label: 'Rotação inteira' }, { value: 'window', label: 'Janela' }, { value: 'anchor', label: 'Por golpe' }]} />
         <div className="rt-three">
           <Num label="Início" value={start} unit="s" min={0} onCommit={(s) => free(() => st().shiftWindow(w.id, s))} />

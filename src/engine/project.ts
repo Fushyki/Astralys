@@ -236,6 +236,8 @@ export const RotationProjectSchema = z
     autoOff: z.array(z.string()).default([]),
     /** Golpes contínuos: intervalo e fim com que cada grupo (`ActionRef.chainId`) foi criado. */
     chains: z.record(z.object({ every: z.number().positive(), until: z.number().min(0) })).default({}),
+    /** Acúmulos de Estrela Polar (0 a 12) da faixa de mesmo nome. */
+    polestarStacks: z.number().int().min(0).max(12).optional(),
     /** Ids de buffs/fontes desligados pelo usuário (checkbox em "Buffs recebidos"). */
     disabled: z.array(z.string()).default([]),
     /** Buffs de arma/set que o usuário ligou em membros com `gearManual` (os demais começam desligados). */
@@ -1052,7 +1054,7 @@ export function resolveProject(project: RotationProject, data: GameData, effects
     const off = (m.characterEffect?.buffs ?? []).filter((b) => b.onMove && disabled.includes(`cbuff-${i}-${b.id}`));
     return off.length ? { ...m, characterEffect: { ...m.characterEffect!, buffs: m.characterEffect!.buffs.filter((b) => !off.includes(b)) } } : m;
   });
-  const team: TeamInput = { members: playing, extras: project.extras, config, disabled };
+  const team: TeamInput = { members: playing, extras: project.extras, config, disabled, ...(project.compat === 'planilha' ? {} : { polestarStacks: project.polestarStacks ?? 0 }) };
   const flatEffects = teamFlat(effects.flatDamage, members, new Set(team.disabled), project.compat === 'planilha', project.flatStacks);
   const assembly = assembleTeam(team, {});
   // Faixa que o usuário já controla (janelas dele, tirada, ou etiqueta marcada à mão num golpe) não ganha janela automática.

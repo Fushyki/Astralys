@@ -578,6 +578,9 @@ export function reactionEveryN(project: RotationProject, chainId: string, n: num
 
 export type WindowMode = 'whole' | 'window' | 'anchor';
 
+/** Acúmulos do Campo da Estrela Polar (0 a 12). */
+export const setPolestarStacks = (project: RotationProject, n: number): RotationProject => touch({ ...project, polestarStacks: Math.min(12, Math.max(0, Math.round(n))) });
+
 export const windowMode = (w: BuffWindow): WindowMode => (w.whole ? 'whole' : w.anchor ? 'anchor' : 'window');
 
 export function setWindowMode(project: RotationProject, id: string, mode: WindowMode, duration: number): RotationProject {

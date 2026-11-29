@@ -137,3 +137,10 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 - **Otimizador (um golpe):** campo de pontos com padrão 200 (`Objective.points`).
 - **Divergência proposital do GO:** o A4 da Mavuika decai (+40% de DMG caindo até 0 em 20 s, 4% a cada 2 s); o Genshin Optimizer não tem o decaimento. Por isso o teste `go-mavuika-supremo-projeto` põe o A4 com 20 s restantes e a janela em 8,9 s para chegar ao valor do GO (1.517.579 contra 1.516.981, +0,04%). A C4 tira o decaimento.
 - Projetos antigos: Ignimoto salva com `points` passa a ignorá-lo e usar o do Supremo anterior (0 se não houver).
+
+## 86. Reações como no Genshin Optimizer (#91, noite de 29/11, branch `reacoes-go`)
+
+- **Redemoinho com reação:** a ação de reação Redemoinho aceita Vaporizar/Derreter (Pyro, Hydro, Cryo) ou Propagar (Electro). Padrão: sem reação.
+- **Supercondutor** (-40% de RES Física, 12 s) e **Campo da Estrela Polar** (0 a 12 acúmulos, 4 s) são faixas na linha do tempo quando o time tem Cryo ou Electro. Sem janela posta à mão nada muda, nem abrem sozinhas (no GO também são ligadas à mão). Se quiser que a ação "Supercondutor" na rotação abra a janela sozinha, é pouca coisa.
+- No GO esses efeitos valem para quem está em campo; aqui, para todos os golpes dentro da janela (a rotação não guarda quem está em campo).
+- Todo time com Cryo ou Electro ganha as duas faixas vazias no fim do plano de combate. Se poluir, dá para mostrar só quando o usuário pedir.

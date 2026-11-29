@@ -39,6 +39,7 @@ export interface RotationState {
   setWindowMode: (id: string, mode: ops.WindowMode) => void;
   setWindowAnchor: (id: string, anchor: { actionId: string; delay: number }) => void;
   setWindowLength: (id: string, length: number) => void;
+  setPolestarStacks: (n: number) => void;
   duplicateWindow: (id: string) => void;
 
   open: (project: RotationProject) => void;
@@ -169,6 +170,7 @@ export const useRotationStore = create<RotationState>((set, get) => {
       if (project) commit(ops.setWindowMode(project, id, mode, effectiveDuration(project)));
     },
     setWindowAnchor: (id, anchor) => commit(get().project && ops.setWindowAnchor(get().project!, id, anchor)),
+    setPolestarStacks: (n) => commit(get().project && ops.setPolestarStacks(get().project!, n)),
     setWindowLength: (id, length) => commit(get().project && ops.setWindowLength(get().project!, id, length)),
     duplicateWindow: (id) => {
       const project = get().project;

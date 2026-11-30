@@ -1,8 +1,8 @@
 /**
  * Lote Anemo B: Shikanoin Heizou, Wanderer, Faruzan, Lynette, Xianyun, Chasca. Conferido contra o Lunaris 7.1.53.
  * Correções: Heizou C6 (o +32% de Dano Crítico valia sempre; agora é janela própria, só com Convicção), Wanderer C2 (stacks
- * começavam no máximo), Faruzan Supremo (RES Anemo estava sempre ligado, agora é janela), Xianyun C6 (o Driftcloud Wave é golpe
- * de HABILIDADE no cadastro, o crítico estava em Imersivo). Novos: Wanderer Descent (A1 de ascensão p2 e C1) como golpes extras,
+ * começavam no máximo), Faruzan Supremo (RES Anemo estava sempre ligado, agora é janela), Xianyun C6 (o Driftcloud Wave conta como
+ * Imersivo; o crítico vale só nele). Novos: Wanderer Descent (A1 de ascensão p2 e C1) como golpes extras,
  * Xianyun C2 (Starwicker 400% / teto 18.000), Chasca A1 (stacks de dano do Shining Shadowhunt Shell) e C6 (+120% de Dano Crítico).
  */
 import type { Lote } from './index';
@@ -43,14 +43,14 @@ export const LOTE: Lote = {
     ],
     Xianyun: [
       {
-        id: 'c6', label: 'Xianyun C6', src: 'const6', scope: 'self', timed: true,
-        stats: { critDmgByType: { skill: { p: 2 } } }, stacks: { max: 3, unit: 'Skyladders', levels: [{ p: 0 }, { p: 1 }, { p: 2 }] },
+        id: 'c6', label: 'Xianyun C6', src: 'const6', scope: 'self', timed: true, onlyLabels: ['Driftcloud Wave DMG'],
+        stats: { critDmgByType: { plunge: { p: 2 } } }, stacks: { max: 3, unit: 'Skyladders', levels: [{ p: 0 }, { p: 1 }, { p: 2 }] },
         expect: 'the CRIT DMG of a Driftcloud Wave created in this instance of Cloud Transmogrification will be increased by 15%/35%/70%',
-        note: 'Dano Crítico do Driftcloud Wave: 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). No cadastro o Driftcloud Wave é golpe de habilidade, então o bônus vale em TODO golpe de habilidade dela dentro da janela: ligue só nos Driftcloud Wave (o Skill DMG da cast inicial também receberia). Antes estava em Imersivo, onde o Wave não cai.',
+        note: 'Dano Crítico do Driftcloud Wave (conta como Imersivo): 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). Vale só no Driftcloud Wave dentro da janela.',
       },
       {
         id: 'c2f', label: 'Xianyun C2 (Starwicker reforçado)', src: 'const2', scope: 'self', timed: false, replaces: 'a4',
-        flat: [{ name: 'Starwicker (C2)', sourceStat: 'ATK', perPoint: { lit: 4 }, cap: { lit: 18000 }, hitTypes: ['plunge', 'skill'], labels: ['Low/High Plunge DMG', 'Fiery Passion Low/High Plunge DMG', 'Flamestrider Plunge DMG', 'Plunging Attack: Charmed Cloudstrider DMG'], targets: 'team' }, { name: 'Starwicker (C2) (Driftcloud Wave)', sourceStat: 'ATK', perPoint: { lit: 4 }, cap: { lit: 18000 }, hitTypes: ['skill'], labels: ['Driftcloud Wave DMG'], targets: 'self' }],
+        flat: [{ name: 'Starwicker (C2)', sourceStat: 'ATK', perPoint: { lit: 4 }, cap: { lit: 18000 }, hitTypes: ['plunge', 'skill'], labels: ['Low/High Plunge DMG', 'Fiery Passion Low/High Plunge DMG', 'Flamestrider Plunge DMG', 'Plunging Attack: Charmed Cloudstrider DMG'], targets: 'team' }, { name: 'Starwicker (C2) (Driftcloud Wave)', sourceStat: 'ATK', perPoint: { lit: 4 }, cap: { lit: 18000 }, hitTypes: ['plunge'], labels: ['Driftcloud Wave DMG'], targets: 'self' }],
         expect: "Plunging Attack shockwave DMG will be increased by 400% of Xianyun's ATK",
         note: 'REFORÇA o A4: 400% do ATK dela (teto 18.000, literais do texto) somados ao dano de cada Imersivo da equipe, no lugar dos 200% / 9.000. Assume Adeptal Assistance ativo; o intervalo de 0,4 s por personagem não é limitado (use os usos do dano fixo na rotação).',
       },
@@ -58,14 +58,14 @@ export const LOTE: Lote = {
     Chasca: [
       {
         id: 'a1', label: 'Chasca A1 (Spirit of the Radiant Shadow)', src: 'p1', scope: 'self', onlyLabels: ['Shining Shadowhunt Shell DMG'], timed: true,
-        stats: { byType: { skill: { p: 5 } } }, stacks: { max: 3, unit: 'Spirit of the Radiant Shadow', levels: [{ p: 3 }, { p: 4 }, { p: 5 }] },
+        stats: { byType: { charged: { p: 5 } } }, stacks: { max: 3, unit: 'Spirit of the Radiant Shadow', levels: [{ p: 3 }, { p: 4 }, { p: 5 }] },
         expect: 'increasing the DMG of Shining Shadowhunt Shell by 15%/35%/65%',
-        note: 'DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). No cadastro o Shining é golpe de habilidade, então o bônus vale em todo golpe de habilidade dela na janela: ligue só nos Shining Shadowhunt Shell. A conversão por chance do 3º projétil não entra.',
+        note: 'DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). Vale só no Shining Shadowhunt Shell (conta como Ataque Carregado). A conversão por chance do 3º projétil não entra.',
       },
       {
-        id: 'c6', label: 'Chasca C6 (Fatal Rounds)', src: 'const6', scope: 'self', timed: true, stacks: false, stats: { critDmgByType: { skill: { p: 1 } } },
+        id: 'c6', label: 'Chasca C6 (Fatal Rounds)', src: 'const6', scope: 'self', timed: true, stacks: false, onlyLabels: ['Shadowhunt Shell DMG', 'Shining Shadowhunt Shell DMG'], stats: { critDmgByType: { charged: { p: 1 } } },
         expect: 'the CRIT DMG of that instance of Multitarget Fire',
-        note: '+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). No cadastro esses golpes são de habilidade: o bônus vale em todo golpe de habilidade dela na janela, ligue só no Multitarget Fire. O carregamento instantâneo não muda o dano.',
+        note: '+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). Vale só nesses dois golpes (contam como Ataque Carregado) dentro da janela. O carregamento instantâneo não muda o dano.',
       },
     ],
   },
@@ -104,7 +104,7 @@ export const LOTE: Lote = {
       const6: x('Entram +20% de DMG Anemo por 6 s (janela). A infusão Anemo do Enigma Thrust NÃO muda o elemento sozinha: marque o elemento Anemo nos golpes dela que seriam Físicos.'),
     },
     Xianyun: {
-      p1: x('Entra o +4/6/8/10% de Taxa Crítica de Imersivo da equipe (escolha os stacks). Pendente: o Driftcloud Wave conta como Imersivo no jogo, mas no cadastro é golpe de habilidade, então o bônus não chega nele.'),
+      p1: null,
       p2: x('Entra o dano fixo de 200% do ATK dela (teto 9.000) em todo Imersivo da equipe, assumindo Adeptal Assistance ativo.'),
       const2: x('Entram +20% de ATK por 15 s (janela) e o Starwicker reforçado (400% / 18.000, no lugar do A4).'),
     },

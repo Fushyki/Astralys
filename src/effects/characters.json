@@ -4421,7 +4421,44 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+50% de DMG Electro da equipe por 10 s depois de Supercondutor ou Estelar-Condução: a janela nasce sozinha. Só personagens Electro recebem; o bônus do dano Estelar não entra."
+        "note": "+50% de DMG Electro da equipe por 10 s depois de Supercondutor ou Estelar-Condução: a janela nasce sozinha. Só personagens Electro recebem; o dano Estelar-Condução está em \"Yae C1 (Condução Estelar)\"."
+      },
+      {
+        "id": "c1sc",
+        "label": "Yae C1 (Condução Estelar)",
+        "minConstellation": 1,
+        "scope": "team",
+        "timed": true,
+        "duration": 10,
+        "auto": {
+          "on": []
+        },
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {
+            "stellarconduct": 0.5
+          }
+        },
+        "flat": [],
+        "note": "+50% de dano de Condução Estelar da equipe, nos mesmos 10 s do bônus Electro."
       },
       {
         "id": "c6",
@@ -4452,7 +4489,40 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "Os Sesshou Sakura ignoram 60% da DEF: ligue só nas janelas da habilidade (vale para todos os golpes dela dentro da janela). O Dano Crítico Estelar não entra."
+        "note": "Os Sesshou Sakura ignoram 60% da DEF: ligue só nas janelas da habilidade (vale para todos os golpes dela dentro da janela)."
+      },
+      {
+        "id": "c6cd",
+        "label": "Yae C6 (crítico Estelar)",
+        "minConstellation": 6,
+        "scope": "self",
+        "timed": false,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {
+            "stellarconductCritDmg": 2
+          }
+        },
+        "flat": [],
+        "note": "+200% de Dano Crítico do dano de Condução Estelar da Yae, sempre."
       },
       {
         "id": "c2",
@@ -4552,7 +4622,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entra +50% de DMG Electro da equipe por 10 s (janela). O bônus de dano Estelar-Condução e a energia (informativa) não entram."
+        "note": "Entram +50% de DMG Electro e de Condução Estelar da equipe por 10 s (janelas). A energia é só informativa."
       },
       {
         "src": "const2",
@@ -4567,7 +4637,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Entra ignorar 60% da DEF (janela, vale para todos os golpes dela na janela). O +200% de Dano Crítico do dano Estelar-Condução não entra: o formato não tem bônus de crítico por reação."
+        "note": "Entram ignorar 60% da DEF (janela, vale para todos os golpes dela na janela) e o +200% de Dano Crítico de Condução Estelar."
       }
     ],
     "infos": [
@@ -7099,7 +7169,7 @@
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Entra o ataque coordenado do Tamoto (100% do golpe para cima, conta como habilidade). A infusão Geo do efeito Tailoring (5 s) não entra: escolha o elemento do golpe à mão."
+        "note": "Entra o ataque coordenado do Tamoto (100% do golpe para cima, conta como habilidade). A infusão Geo do efeito Tailoring (5 s): escolha a infusão na página do personagem."
       }
     ],
     "infos": [
@@ -14452,6 +14522,9 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Plunging Attack: Charmed Cloudstrider DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14462,7 +14535,7 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "skill": 0.2
+            "plunge": 0.2
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -14477,7 +14550,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+20% de DMG do Charmed Cloudstrider com HP de 50% ou mais: ligue nas janelas. No Lunaris esse golpe é de habilidade (o único golpe de habilidade dele), então o bônus vai em \"habilidade\" e não em Imersivo; o Imersivo comum não recebe."
+        "note": "+20% de DMG do Charmed Cloudstrider (conta como Imersivo) com HP de 50% ou mais: ligue nas janelas. O Imersivo comum não recebe."
       },
       {
         "id": "c6",
@@ -14485,6 +14558,9 @@
         "minConstellation": 6,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "Plunging Attack: Charmed Cloudstrider DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14496,10 +14572,10 @@
           "defPct": 0,
           "dmgPctByType": {},
           "critRateByType": {
-            "skill": 0.2
+            "plunge": 0.2
           },
           "critDmgByType": {
-            "skill": 0.4
+            "plunge": 0.4
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -14512,7 +14588,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre (é o único golpe de habilidade dele no Lunaris). O Imersivo comum não recebe. O raio maior não muda o dano."
+        "note": "+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre. O Imersivo comum não recebe. O raio maior não muda o dano."
       }
     ],
     "notes": [
@@ -14702,7 +14778,7 @@
             "perPoint": 2,
             "capPerHit": 9000,
             "hitTypes": [
-              "skill"
+              "plunge"
             ],
             "labels": [
               "Driftcloud Wave DMG"
@@ -14725,6 +14801,9 @@
           ],
           "cast": true
         },
+        "onlyLabels": [
+          "Driftcloud Wave DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14737,7 +14816,7 @@
           "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {
-            "skill": 0.7
+            "plunge": 0.7
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -14760,7 +14839,7 @@
             1
           ]
         },
-        "note": "Dano Crítico do Driftcloud Wave: 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). No cadastro o Driftcloud Wave é golpe de habilidade, então o bônus vale em TODO golpe de habilidade dela dentro da janela: ligue só nos Driftcloud Wave (o Skill DMG da cast inicial também receberia). Antes estava em Imersivo, onde o Wave não cai."
+        "note": "Dano Crítico do Driftcloud Wave (conta como Imersivo): 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). Vale só no Driftcloud Wave dentro da janela."
       },
       {
         "id": "c2f",
@@ -14793,7 +14872,7 @@
             "perPoint": 4,
             "capPerHit": 18000,
             "hitTypes": [
-              "skill"
+              "plunge"
             ],
             "labels": [
               "Driftcloud Wave DMG"
@@ -14814,11 +14893,6 @@
         "src": "const4",
         "kind": "utility",
         "note": "Só cura."
-      },
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Entra o +4/6/8/10% de Taxa Crítica de Imersivo da equipe (escolha os stacks). Pendente: o Driftcloud Wave conta como Imersivo no jogo, mas no cadastro é golpe de habilidade, então o bônus não chega nele."
       },
       {
         "src": "p2",
@@ -17147,7 +17221,8 @@
               "plunge"
             ],
             "labels": [
-              "Low/High Plunge DMG"
+              "Low/High Plunge DMG",
+              "Volcano Kablam DMG"
             ],
             "stacks": 1,
             "duration": 5,
@@ -17160,7 +17235,7 @@
             }
           }
         ],
-        "note": "REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no \"Low/High Plunge DMG\". O Thunderous Tornado Eruption (também recebe) não tem rótulo próprio no cadastro: pendente."
+        "note": "REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no \"Low/High Plunge DMG\" e no Volcano Kablam (como no Genshin Optimizer)."
       },
       {
         "id": "c4dr",
@@ -17198,6 +17273,11 @@
         "minConstellation": 4,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Flying Kick DMG",
+          "Fiery Passion Flying Kick DMG",
+          "Volcano Kablam DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -17208,7 +17288,8 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "burst": 1
+            "burst": 1,
+            "plunge": 1
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -17223,14 +17304,14 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale para todos os golpes de Supremo dela (Flying Kick e Volcano Kablam)."
+        "note": "+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale no Flying Kick e no Volcano Kablam (que conta como Imersivo)."
       }
     ],
     "notes": [
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion. Pendente: o Thunderous Tornado Eruption (Imersivo especial do Volcano Kablam) também recebe, mas não há golpe com esse rótulo no cadastro. A redução de 30% do gasto de Nightsoul é só utilidade."
+        "note": "Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion e no Volcano Kablam. A redução de 30% do gasto de Nightsoul é só utilidade."
       },
       {
         "src": "const2",
@@ -17395,7 +17476,8 @@
           "reactionBonus": {
             "swirl": 2.25,
             "electrocharged": 2.25,
-            "stellarswirl": 0.36
+            "stellarswirl": 0.36,
+            "lunarcharged": 0.3
           }
         },
         "flat": [],
@@ -17403,7 +17485,7 @@
           "max": 150,
           "unit": "pontos de Rescue Essentials"
         },
-        "note": "Assume 150 pontos de Rescue Essentials (o máximo): +1,5% por ponto no Redemoinho e Eletrocarregado e +0,24% no Redemoinho Estelar (parâmetros do Lunaris): ligue nas janelas. O de Lunar-Carregado NÃO entra (o Genshin Optimizer usa 0,2% por ponto, número que não aparece no Lunaris)."
+        "note": "Assume 150 pontos de Rescue Essentials (o máximo): +1,5% por ponto no Redemoinho e Eletrocarregado e +0,24% no Redemoinho Estelar (parâmetros do Lunaris) e +0,2% no Lunar-Carregado (número do Genshin Optimizer): ligue nas janelas."
       },
       {
         "id": "c2",
@@ -17433,7 +17515,9 @@
           "physCritDmg": 0,
           "reactionBonus": {
             "swirl": 0.75,
-            "electrocharged": 0.75
+            "electrocharged": 0.75,
+            "stellarswirl": 0.12,
+            "lunarcharged": 0.1
           }
         },
         "flat": [],
@@ -17441,15 +17525,10 @@
           "max": 50,
           "unit": "pontos extras (C2)"
         },
-        "note": "Os 50 pontos a mais de Rescue Essentials (1,5% cada, do A1) no Redemoinho e Eletrocarregado, na mesma janela do A1. O Redemoinho Estelar e o Lunar-Carregado destes pontos NÃO entram."
+        "note": "Os 50 pontos a mais de Rescue Essentials (1,5% cada, do A1) no Redemoinho e Eletrocarregado (0,24% no Redemoinho Estelar e 0,2% no Lunar-Carregado), na mesma janela do A1."
       }
     ],
     "notes": [
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Redemoinho, Eletrocarregado e Redemoinho Estelar entram (faixa); o de Lunar-Carregado não: o Genshin Optimizer usa 0,2% por ponto, número que não está no Lunaris."
-      },
       {
         "src": "const1",
         "kind": "utility",
@@ -18680,7 +18759,7 @@
           ]
         },
         "flat": [],
-        "note": "RES Pyro do inimigo -20% por 6 s depois de uma reação Pyro ou de dano Pyro/Dendro em inimigo com Burning (forma Dragão da Chama Branca, 20 s): janela de tempo, o usuário liga e decide a duração. A RES do elemento da reação (Dendro, Electro...) não entra. Com 2 Hexerei, veja \"Durin A1 (Hexerei)\"."
+        "note": "RES Pyro do inimigo -20% por 6 s depois de uma reação Pyro ou de dano Pyro/Dendro em inimigo com Burning (forma Dragão da Chama Branca, 20 s): janela de tempo, o usuário liga e decide a duração. A RES do elemento da reação tem faixas próprias. Com 2 Hexerei, veja \"Durin A1 (Hexerei)\"."
       },
       {
         "id": "a1hex",
@@ -18741,13 +18820,429 @@
         "defShred": 0.3,
         "flat": [],
         "note": "DEF do inimigo -30% por 6 s depois que o Principle of Purity e o Dragon of White Flame acertam: janela de tempo, o usuário liga e decide a duração."
+      },
+      {
+        "id": "a1-Dendro",
+        "label": "Durin A1 (RES Dendro)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "team": {
+          "eachOf": [
+            "Dendro"
+          ]
+        },
+        "resShred": {
+          "value": 0.2,
+          "elements": [
+            "Dendro"
+          ]
+        },
+        "flat": [],
+        "note": "RES Dendro do inimigo -20% por 6 s quando a reação do Dragão da Chama Branca envolve Dendro: ligue a janela."
+      },
+      {
+        "id": "a1hex-Dendro",
+        "label": "Durin A1 (RES Dendro, Hexerei)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "replaces": "a1-Dendro",
+        "team": {
+          "eachOf": [
+            "Dendro"
+          ],
+          "hexerei": 2
+        },
+        "resShred": {
+          "value": 0.35,
+          "elements": [
+            "Dendro"
+          ]
+        },
+        "flat": [],
+        "note": "Com 2 Hexerei, a RES Dendro cai 35% no lugar de 20%: ligue a janela."
+      },
+      {
+        "id": "a1-Electro",
+        "label": "Durin A1 (RES Electro)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "team": {
+          "eachOf": [
+            "Electro"
+          ]
+        },
+        "resShred": {
+          "value": 0.2,
+          "elements": [
+            "Electro"
+          ]
+        },
+        "flat": [],
+        "note": "RES Electro do inimigo -20% por 6 s quando a reação do Dragão da Chama Branca envolve Electro: ligue a janela."
+      },
+      {
+        "id": "a1hex-Electro",
+        "label": "Durin A1 (RES Electro, Hexerei)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "replaces": "a1-Electro",
+        "team": {
+          "eachOf": [
+            "Electro"
+          ],
+          "hexerei": 2
+        },
+        "resShred": {
+          "value": 0.35,
+          "elements": [
+            "Electro"
+          ]
+        },
+        "flat": [],
+        "note": "Com 2 Hexerei, a RES Electro cai 35% no lugar de 20%: ligue a janela."
+      },
+      {
+        "id": "a1-Anemo",
+        "label": "Durin A1 (RES Anemo)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "team": {
+          "eachOf": [
+            "Anemo"
+          ]
+        },
+        "resShred": {
+          "value": 0.2,
+          "elements": [
+            "Anemo"
+          ]
+        },
+        "flat": [],
+        "note": "RES Anemo do inimigo -20% por 6 s quando a reação do Dragão da Chama Branca envolve Anemo: ligue a janela."
+      },
+      {
+        "id": "a1hex-Anemo",
+        "label": "Durin A1 (RES Anemo, Hexerei)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "replaces": "a1-Anemo",
+        "team": {
+          "eachOf": [
+            "Anemo"
+          ],
+          "hexerei": 2
+        },
+        "resShred": {
+          "value": 0.35,
+          "elements": [
+            "Anemo"
+          ]
+        },
+        "flat": [],
+        "note": "Com 2 Hexerei, a RES Anemo cai 35% no lugar de 20%: ligue a janela."
+      },
+      {
+        "id": "a1-Geo",
+        "label": "Durin A1 (RES Geo)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "team": {
+          "eachOf": [
+            "Geo"
+          ]
+        },
+        "resShred": {
+          "value": 0.2,
+          "elements": [
+            "Geo"
+          ]
+        },
+        "flat": [],
+        "note": "RES Geo do inimigo -20% por 6 s quando a reação do Dragão da Chama Branca envolve Geo: ligue a janela."
+      },
+      {
+        "id": "a1hex-Geo",
+        "label": "Durin A1 (RES Geo, Hexerei)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 6,
+        "replaces": "a1-Geo",
+        "team": {
+          "eachOf": [
+            "Geo"
+          ],
+          "hexerei": 2
+        },
+        "resShred": {
+          "value": 0.35,
+          "elements": [
+            "Geo"
+          ]
+        },
+        "flat": [],
+        "note": "Com 2 Hexerei, a RES Geo cai 35% no lugar de 20%: ligue a janela."
+      },
+      {
+        "id": "c2-Hydro",
+        "label": "Durin C2 (DMG Hydro)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Hydro"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Hydro"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Hydro da equipe por 6 s quando a reação envolve Hydro: ligue a janela."
+      },
+      {
+        "id": "c2-Cryo",
+        "label": "Durin C2 (DMG Cryo)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Cryo"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Cryo"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Cryo da equipe por 6 s quando a reação envolve Cryo: ligue a janela."
+      },
+      {
+        "id": "c2-Dendro",
+        "label": "Durin C2 (DMG Dendro)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Dendro"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Dendro"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Dendro da equipe por 6 s quando a reação envolve Dendro: ligue a janela."
+      },
+      {
+        "id": "c2-Electro",
+        "label": "Durin C2 (DMG Electro)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Electro"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Electro"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Electro da equipe por 6 s quando a reação envolve Electro: ligue a janela."
+      },
+      {
+        "id": "c2-Anemo",
+        "label": "Durin C2 (DMG Anemo)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Anemo"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Anemo"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Anemo da equipe por 6 s quando a reação envolve Anemo: ligue a janela."
+      },
+      {
+        "id": "c2-Geo",
+        "label": "Durin C2 (DMG Geo)",
+        "minConstellation": 2,
+        "scope": "team",
+        "timed": true,
+        "forElements": [
+          "Geo"
+        ],
+        "duration": 6,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0.5,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "team": {
+          "eachOf": [
+            "Geo"
+          ]
+        },
+        "flat": [],
+        "note": "+50% de DMG Geo da equipe por 6 s quando a reação envolve Geo: ligue a janela."
       }
     ],
     "notes": [
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Entra a RES Pyro -20% (janela, 35% com Hexerei). Não entram a RES do elemento da reação nem o +40% (70% com Hexerei) de Vaporizar/Derreter da forma Dark Decay: o formato dos buffs não tem bônus de Vaporizar/Derreter."
+        "note": "Entra a RES Pyro e a do elemento da reação -20% (janelas, 35% com Hexerei). Não entra o +40% (70% com Hexerei) de Vaporizar/Derreter da forma Dark Decay."
       },
       {
         "src": "p2",
@@ -18772,7 +19267,7 @@
       {
         "src": "const2",
         "kind": "partial",
-        "note": "Entra +50% de DMG Pyro da equipe Pyro por 6 s (janela). O bônus do elemento da reação (Hydro, Dendro...) não entra."
+        "note": "Entram +50% de DMG Pyro e do elemento da reação por 6 s (uma janela por elemento do time)."
       },
       {
         "src": "const4",
@@ -27690,6 +28185,38 @@
         "note": "+300 de ATK dos aliados observados, depois de 3 s em campo (Guidance of Theosis), por 20 s depois da habilidade: a janela nasce sozinha. Aliado Hexerei recebe na hora."
       },
       {
+        "id": "a4",
+        "label": "Nicole A4 (Guidance própria)",
+        "minConstellation": 0,
+        "scope": "self",
+        "timed": true,
+        "duration": 8,
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 300,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "Passiva A4: o Grace dela vira Guidance of Theosis por 8 s quando um aliado em campo acerta dano elemental, e ela ganha os mesmos +300 de ATK (como no Genshin Optimizer, só com ela fora de campo): ligue na janela."
+      },
+      {
         "id": "c2",
         "label": "Nicole C2",
         "minConstellation": 2,
@@ -27883,11 +28410,6 @@
       }
     ],
     "notes": [
-      {
-        "src": "p2",
-        "kind": "partial",
-        "note": "Pendente: o A4 faz o Grace dela virar Guidance of Theosis por 8 s, mas o texto não diz o ATK que ela mesma ganha; não entra."
-      },
       {
         "src": "const1",
         "kind": "partial",
@@ -28313,7 +28835,65 @@
           ]
         },
         "flat": [],
-        "note": "ATK% pelo nível da habilidade (11,66% a 27,56%) para quem está em campo, por 15 s depois de ativar o Hunter's Mark: a janela nasce sozinha. Com 1 stack. Pendente: no C6 o efeito acumula até 2 stacks, mas o texto não diz se o ATK dobra."
+        "note": "ATK% pelo nível da habilidade (11,66% a 27,56%) para quem está em campo, por 15 s depois de ativar o Hunter's Mark: a janela nasce sozinha. Com 1 stack. No C6 o 2º acúmulo está em \"Alyosha C6 (2 acúmulos, ATK)\"."
+      },
+      {
+        "id": "c6atk",
+        "label": "Alyosha C6 (2 acúmulos, ATK)",
+        "minConstellation": 6,
+        "scope": "team",
+        "timed": true,
+        "duration": 15,
+        "auto": {
+          "on": [
+            "skill"
+          ],
+          "cast": true
+        },
+        "stats": {
+          "atkPct": 1,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {},
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "level": {
+          "talent": "skill",
+          "table": [
+            0.1166,
+            0.1272,
+            0.1378,
+            0.1484,
+            0.159,
+            0.1696,
+            0.1802,
+            0.1908,
+            0.2014,
+            0.212,
+            0.2247,
+            0.2374,
+            0.2502,
+            0.2629,
+            0.2756
+          ]
+        },
+        "flat": [],
+        "note": "Com 2 acúmulos do Hunter's Precision (C6) o ATK vale em dobro (Genshin Optimizer). Soma ao de 1 acúmulo: ligue as duas janelas."
       },
       {
         "id": "a3",
@@ -28407,7 +28987,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Entram +100 de Maestria e o dobro do bônus de Condução Estelar com 2 acúmulos (janelas). Pendente: o texto não diz se o ATK do Hunter's Precision dobra com 2 acúmulos."
+        "note": "Entram +100 de Maestria, o dobro do ATK e do bônus de Condução Estelar com 2 acúmulos (janelas)."
       }
     ],
     "infos": [
@@ -29701,7 +30281,7 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "skill": 0.65
+            "charged": 0.65
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -29726,7 +30306,7 @@
             1
           ]
         },
-        "note": "DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). No cadastro o Shining é golpe de habilidade, então o bônus vale em todo golpe de habilidade dela na janela: ligue só nos Shining Shadowhunt Shell. A conversão por chance do 3º projétil não entra."
+        "note": "DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). Vale só no Shining Shadowhunt Shell (conta como Ataque Carregado). A conversão por chance do 3º projétil não entra."
       },
       {
         "id": "c6",
@@ -29740,6 +30320,10 @@
             "skill"
           ]
         },
+        "onlyLabels": [
+          "Shadowhunt Shell DMG",
+          "Shining Shadowhunt Shell DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -29752,7 +30336,7 @@
           "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {
-            "skill": 1.2
+            "charged": 1.2
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -29765,7 +30349,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). No cadastro esses golpes são de habilidade: o bônus vale em todo golpe de habilidade dela na janela, ligue só no Multitarget Fire. O carregamento instantâneo não muda o dano."
+        "note": "+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). Vale só nesses dois golpes (contam como Ataque Carregado) dentro da janela. O carregamento instantâneo não muda o dano."
       }
     ],
     "notes": [

@@ -74,7 +74,7 @@ export const CHARACTERS_2: Record<string, BuffCuration[]> = {
     { id: 'c6', label: 'Keqing C6', src: 'const6', scope: 'self', timed: true, stats: { dmgPct: { p: 0, x: 4 } }, expect: 'gains a 6% Electro DMG Bonus', note: 'Assume 4 efeitos independentes ativos (+24% de DMG Electro): ligue nas janelas.' },
   ],
   Sucrose: [
-    { id: 'a1', label: 'Sucrose A1', src: 'p1', scope: 'others', timed: true, stats: { em: { p: 0 } }, expect: 'Elemental Mastery increased by 50', note: '+50 de Maestria dos demais com o elemento absorvido pelo Espalhar: ligue nas janelas em que o elemento bate. A parte de 20% da Maestria da Sucrose (A4) ainda não entra.' },
+    { id: 'a1', label: 'Sucrose A1', src: 'p1', scope: 'others', timed: true, forElements: ['Pyro', 'Hydro', 'Cryo', 'Electro'], stats: { em: { p: 0 } }, expect: 'Elemental Mastery increased by 50', note: '+50 de Maestria dos demais com o elemento absorvido pelo Espalhar (só Pyro, Hydro, Cryo e Electro): ligue nas janelas em que o elemento bate. Os 20% da Maestria da Sucrose estão em "Sucrose A4".' },
     { id: 'c6', label: 'Sucrose C6', src: 'const6', scope: 'team', timed: true, stats: { dmgPct: { p: 0 } }, expect: 'all party members gain a 20% Elemental DMG Bonus', note: '+20% de DMG do elemento absorvido durante o Supremo: ligue nas janelas em que o elemento bate com o de quem ataca.' },
   ],
   Rosaria: [

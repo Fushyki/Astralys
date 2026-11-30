@@ -31,7 +31,7 @@ export default function Rotacao() {
   const redo = useRotationStore((s) => s.redo);
   const realign = useRotationStore((s) => s.realign);
 
-  const lanes = useMemo(() => laneInfos(v.project, v.resolved), [v.project, v.resolved]);
+  const lanes = useMemo(() => laneInfos(v.project, v.resolved, v.bundle.optimization.rolls), [v.project, v.resolved, v.bundle.optimization.rolls]);
   const counts = countActions(v.project);
   const buffs = windowedBuffs(v.project, lanes);
   // "Apertar a linha" só faz sentido se algum golpe sairia do lugar (há espaços vazios entre eles).

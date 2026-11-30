@@ -10189,6 +10189,12 @@
         "minConstellation": 0,
         "scope": "others",
         "timed": true,
+        "forElements": [
+          "Pyro",
+          "Hydro",
+          "Cryo",
+          "Electro"
+        ],
         "duration": 8,
         "auto": {
           "on": []
@@ -10216,7 +10222,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+50 de Maestria dos demais com o elemento absorvido pelo Espalhar: a janela nasce sozinha em que o elemento bate. A parte de 20% da Maestria da Sucrose (A4) ainda não entra."
+        "note": "+50 de Maestria dos demais com o elemento absorvido pelo Espalhar (só Pyro, Hydro, Cryo e Electro): a janela nasce sozinha em que o elemento bate. Os 20% da Maestria da Sucrose estão em \"Sucrose A4\"."
       },
       {
         "id": "c6",

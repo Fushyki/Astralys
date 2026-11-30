@@ -53,11 +53,13 @@ function giverOf(b: TeamBuff, names: string[]): number | null {
   return hit >= 0 ? hit : null;
 }
 
-export function laneInfos(project: RotationProject, resolved: ResolvedProject): LaneInfo[] {
+/** `rolls`: os da análise. Sem eles, o buff que depende de um stat da fonte (Sucrose A4) mostraria o valor dos rolls mínimos. */
+export function laneInfos(project: RotationProject, resolved: ResolvedProject, rolls?: AnalysisBundle['optimization']['rolls']): LaneInfo[] {
   const team = resolved.team;
   const names = team.members.map((m) => m.character.name);
   const lanes = buffLanes(team);
   const buffs = assembleTeam(team).buffs;
+  const shown = rolls ? assembleTeam(team, { rolls }).buffs : buffs;
   const auto = autoTagIntervals(buffs, resolved.flatEffects, resolved.actions);
   const autoOf = (tag: string) => (auto.get(tag)?.length ? { auto: auto.get(tag)! } : {});
   // Buff de dano fixo: faixa própria, a janela diz onde o automático procura os golpes.
@@ -78,10 +80,11 @@ export function laneInfos(project: RotationProject, resolved: ResolvedProject): 
       else b.targets.forEach((t) => targets.add(t));
     }
     const target = everyone || targets.size >= names.length - 1 ? 'time' : [...targets].join(', ');
-    const chips = [...new Set(group.flatMap((b) => deltaChips(b.delta)))];
+    const now = shown.filter((b) => b.tag === lane.tag);
+    const chips = [...new Set(now.flatMap((b) => deltaChips(b.delta)))];
     const source = giver !== null ? `${names[giver]} · ${lane.label}` : lane.label;
     void project;
-    return { tag: lane.tag, label: lane.label, source, target, value: chips.join(' · ') || lane.label, giver, detail: lane.detail, ...(lane.duration ? { duration: lane.duration } : {}), ...autoOf(lane.tag) };
+    return { tag: lane.tag, label: lane.label, source, target, value: chips.join(' · ') || (now.length < group.length ? '+0 (a fonte não tem o atributo)' : lane.label), giver, detail: lane.detail, ...(lane.duration ? { duration: lane.duration } : {}), ...autoOf(lane.tag) };
   }), ...flatLanes];
 }
 
@@ -176,7 +179,7 @@ export function hitBuffRows(project: RotationProject, resolved: ResolvedProject,
   const member = team.members[action.member]?.character.name;
   const rolls = bundle.optimization.rolls;
   const assembly = assembleTeam(team, { rolls });
-  const lanes = new Map(laneInfos(project, resolved).map((l) => [l.tag, l]));
+  const lanes = new Map(laneInfos(project, resolved, rolls).map((l) => [l.tag, l]));
   const windows = action.tagSource === 'windows' ? tagsAt(project.buffWindows, action.time) : action.activeTags;
   const base = [...new Set([...windows, ...(resolved.actions.find((a) => a.id === actionId)?.autoTags ?? [])])].sort();
   const off = new Set(action.tagsOff ?? []);

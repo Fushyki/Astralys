@@ -55,7 +55,7 @@ export const LOTE: Lote = {
       const1: x('Entra o dano fixo reforçado da Convalescence. Os quiques extras e o acúmulo extra por quique não entram.'),
     },
     Durin: {
-      p1: x('Entram a RES Pyro -20% (janela, 35% com Hexerei) e, na forma sombria, +40% de Vaporizar e Derreter (janela). Não entra a RES do elemento da reação.'),
+      p1: x('Entram a RES Pyro -20% (janela, 35% com Hexerei) e a do elemento da reação -20% (janelas, 35% com Hexerei) e, na forma sombria, +40% de Vaporizar e Derreter (janela).'),
       p4: x('Entram o +75% do A1: na RES Pyro (35%) e no Vaporizar/Derreter (70%), com 2 Hexerei.'),
     },
     Rosaria: { p2: null },

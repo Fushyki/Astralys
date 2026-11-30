@@ -84,7 +84,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Albedo: { a4: t(10, USE_BURST), c1: t(20, USE_SKILL), c4: t(3, { on: ['plunge'] }), ...each(['c6', 'a4hs', 'a4hx'], t(20, USE_SKILL)) },
   Diluc: { a4: r('burst', 'Infusion Duration', USE_BURST, { plus: [0, 4, '4s', 'p2'] }), c2: t(10), c4: t(2, USE_SKILL, { delay: 2 }), c6: t(6) },
   Klee: { c1: t(12), ...each(['c6s', 'c6o'], t(25, USE_BURST)), c2: t(10, SKILL) },
-  'Yae Miko': { c4: t(5, SKILL), c1: t(10, OWN), c2: r('skill', 'Duration', USE_SKILL) },
+  'Yae Miko': { c4: t(5, SKILL), c1: t(10, OWN), c1sc: t(10, OWN), c2: r('skill', 'Duration', USE_SKILL) },
   Eula: { c1: t(6, BOTH), ...each(['skill', 'skill-fis'], r('skill', 'RES Decrease Duration', USE_SKILL)) },
   Alhaitham: { c2: t(8, { on: ['skill', 'charged', 'plunge', 'burst'] }), c6: t(6, { on: ['skill', 'charged', 'plunge', 'burst'] }), ...each(['c4m', 'c4d'], t(15, USE_BURST)) },
   Gorou: { a1: t(12, USE_BURST), ...each(['skill-def', 'skill'], r('skill', 'Duration', USE_BOTH)), c6: t(12, USE_BOTH) },
@@ -165,7 +165,7 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Flins: { c2res: t(7, OWN) },
   Aino: { c1: t(15, USE_BOTH), ...each(['c6', 'c6g'], t(15, USE_BURST)) },
   Nefer: { ...each(['c2', 'a1'], t(8, OWN)), c4: r('skill', 'Shadow Dance Duration', USE_SKILL) },
-  Durin: { c2: t(20, USE_BURST), ...each(['c6', 'c6dark', 'c6def'], t(6, BURST)), a1: t(6, TEAM), a1hex: t(6, TEAM, { from: 'p1' }), a4: t(20), ...each(['c1p', 'c1d'], t(20, USE_BURST)), ...each(['a1dd', 'a1ddhex'], r('burst', 'Dragon of Dark Decay Duration')) },
+  Durin: { c2: t(20, USE_BURST), ...each(['c6', 'c6dark', 'c6def'], t(6, BURST)), a1: t(6, TEAM), a1hex: t(6, TEAM, { from: 'p1' }), a4: t(20), ...each(['c1p', 'c1d'], t(20, USE_BURST)), ...each(['a1-Dendro', 'a1-Electro', 'a1-Anemo', 'a1-Geo', 'c2-Hydro', 'c2-Cryo', 'c2-Dendro', 'c2-Electro', 'c2-Anemo', 'c2-Geo'], t(6)), ...each(['a1hex-Dendro', 'a1hex-Electro', 'a1hex-Anemo', 'a1hex-Geo'], t(6, undefined, { from: 'p1' })), ...each(['a1dd', 'a1ddhex'], r('burst', 'Dragon of Dark Decay Duration')) },
   Jahoda: { a4: t(6, USE_BURST), c6: t(20, USE_SKILL) },
   // Só um tipo de reação Lunar vale por vez (e no C6 não somam no mesmo elemento): as variantes são do usuário.
   Columbina: { a1: t(10, TEAM), c2: t(8, TEAM), ...each(['c2lc', 'c2lb', 'c2lcr', 'c6lc', 'c6lb', 'c6lcr'], t(8)), domain: r('burst', 'Lunar Domain Duration', USE_BURST) },
@@ -204,9 +204,9 @@ export const CHARACTER_TIMING: Record<string, Record<string, CharTime>> = {
   Zibai: { c2: r('skill', 'Lunar Phase Shift Duration', USE_SKILL), c6: t(3, SKILL) },
   Nicole: {
     ...each(['c6', 'graca', 'a1', 'c2', 'c2res-pyro', 'c2res-hydro', 'c2res-electro', 'c2res-cryo', 'c2res-dendro', 'c2res-anemo', 'c2res-geo'], r('skill', 'Grace of Kenosis Duration', USE_SKILL)),
-    c4: t(20, USE_SKILL),
+    c4: t(20, USE_SKILL), a4: t(8, undefined, { from: 'p2' }),
   },
-  Alyosha: { ...each(['c6', 'hp'], r('skill', "Hunter's Precision Duration", USE_SKILL)), c6p: r('skill', "Hunter's Precision Duration") },
+  Alyosha: { ...each(['c6', 'hp', 'c6atk'], r('skill', "Hunter's Precision Duration", USE_SKILL)), c6p: r('skill', "Hunter's Precision Duration") },
   Odette: {
     ...each(['a1', 'c6', 'c2', 'c2res'], r('skill', 'Solo Dance Double Duration', USE_BOTH)), ...each(['c2res-electro', 'c2res-anemo'], r('skill', 'Solo Dance Double Duration')),
     c4: t(6, USE_BURST), burst: r('burst', "Snow Swan's Dream Duration", USE_BURST),

@@ -114,9 +114,9 @@ export const LOTE: Lote = {
       },
       {
         id: 'c1', label: 'Varesa C1 (Rainbow Crash reforçado)', src: 'const1', scope: 'self', timed: false, replaces: 'a1',
-        flat: [{ name: 'Rainbow Crash reforçado por ATK', sourceStat: 'ATK', perPoint: { p: 0 }, hitTypes: ['plunge'], labels: ['Low/High Plunge DMG'], stacks: 1 }],
+        flat: [{ name: 'Rainbow Crash reforçado por ATK', sourceStat: 'ATK', perPoint: { p: 0 }, hitTypes: ['plunge'], labels: ['Low/High Plunge DMG', 'Volcano Kablam DMG'], stacks: 1 }],
         expect: "Varesa's Plunging Attack ground impact DMG is increased by 180% of her ATK",
-        note: 'REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no "Low/High Plunge DMG". O Thunderous Tornado Eruption (também recebe) não tem rótulo próprio no cadastro: pendente.',
+        note: 'REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no "Low/High Plunge DMG" e no Volcano Kablam (como no Genshin Optimizer).',
       },
       {
         id: 'c4dr', label: 'Varesa C4 (Diligent Refinement)', src: 'const4', scope: 'self', timed: false,
@@ -125,9 +125,9 @@ export const LOTE: Lote = {
         note: 'Supremo lançado sem Fiery Passion nem Apex Drive: +500% do ATK (teto 20.000) na próxima onda de choque ("Low/High Plunge DMG"), 15 s, 1 uso. Soma com o Rainbow Crash. Ligue só nessa situação.',
       },
       {
-        id: 'c4', label: 'Varesa C4 (Supremo +100%)', src: 'const4', scope: 'self', timed: true, stats: { byType: { burst: { p: 2 } } },
+        id: 'c4', label: 'Varesa C4 (Supremo +100%)', src: 'const4', scope: 'self', timed: true, onlyLabels: ['Flying Kick DMG', 'Fiery Passion Flying Kick DMG', 'Volcano Kablam DMG'], stats: { byType: { burst: { p: 2 }, plunge: { p: 2 } } },
         expect: 'this instance of her Elemental Burst Guardian Vent! deals 100% increased DMG',
-        note: '+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale para todos os golpes de Supremo dela (Flying Kick e Volcano Kablam).',
+        note: '+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale no Flying Kick e no Volcano Kablam (que conta como Imersivo).',
       },
     ],
     Mitya: [
@@ -182,7 +182,7 @@ export const LOTE: Lote = {
       p1: x('Entram os +50% (e os +180% em Fiery Passion) do ATK na onda de choque do Imersivo, pelo rótulo do golpe. O Plunge DMG do caminho não recebe.'),
       p3: u('Só exploração e Nightsoul.'),
       p4: u('Só velocidade de corrida e Phlogiston.'),
-      const1: x('Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion. Pendente: o Thunderous Tornado Eruption (Imersivo especial do Volcano Kablam) também recebe, mas não há golpe com esse rótulo no cadastro. A redução de 30% do gasto de Nightsoul é só utilidade.'),
+      const1: x('Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion e no Volcano Kablam. A redução de 30% do gasto de Nightsoul é só utilidade.'),
       const2: u('Só energia (informativo), estado Apex Drive e resistência a interrupção.'),
       const4: x('Entram os +500% do ATK (teto 20.000) do Diligent Refinement e os +100% do Supremo (janelas/estado). Escolha o estado.'),
       const6: x('Entram +10% de Taxa e +100% de Dano Crítico no Imersivo e no Supremo. A energia (30) é informativa e a recarga de Nightsoul é utilidade.'),

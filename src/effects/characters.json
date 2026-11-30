@@ -14452,6 +14452,9 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Plunging Attack: Charmed Cloudstrider DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14462,7 +14465,7 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "skill": 0.2
+            "plunge": 0.2
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -14477,7 +14480,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+20% de DMG do Charmed Cloudstrider com HP de 50% ou mais: ligue nas janelas. No Lunaris esse golpe é de habilidade (o único golpe de habilidade dele), então o bônus vai em \"habilidade\" e não em Imersivo; o Imersivo comum não recebe."
+        "note": "+20% de DMG do Charmed Cloudstrider (conta como Imersivo) com HP de 50% ou mais: ligue nas janelas. O Imersivo comum não recebe."
       },
       {
         "id": "c6",
@@ -14485,6 +14488,9 @@
         "minConstellation": 6,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "Plunging Attack: Charmed Cloudstrider DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14496,10 +14502,10 @@
           "defPct": 0,
           "dmgPctByType": {},
           "critRateByType": {
-            "skill": 0.2
+            "plunge": 0.2
           },
           "critDmgByType": {
-            "skill": 0.4
+            "plunge": 0.4
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -14512,7 +14518,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre (é o único golpe de habilidade dele no Lunaris). O Imersivo comum não recebe. O raio maior não muda o dano."
+        "note": "+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre. O Imersivo comum não recebe. O raio maior não muda o dano."
       }
     ],
     "notes": [
@@ -14702,7 +14708,7 @@
             "perPoint": 2,
             "capPerHit": 9000,
             "hitTypes": [
-              "skill"
+              "plunge"
             ],
             "labels": [
               "Driftcloud Wave DMG"
@@ -14725,6 +14731,9 @@
           ],
           "cast": true
         },
+        "onlyLabels": [
+          "Driftcloud Wave DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14737,7 +14746,7 @@
           "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {
-            "skill": 0.7
+            "plunge": 0.7
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -14760,7 +14769,7 @@
             1
           ]
         },
-        "note": "Dano Crítico do Driftcloud Wave: 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). No cadastro o Driftcloud Wave é golpe de habilidade, então o bônus vale em TODO golpe de habilidade dela dentro da janela: ligue só nos Driftcloud Wave (o Skill DMG da cast inicial também receberia). Antes estava em Imersivo, onde o Wave não cai."
+        "note": "Dano Crítico do Driftcloud Wave (conta como Imersivo): 15%/35%/70% com 1/2/3 Skyladders (escolha de 0 a 3). Vale só no Driftcloud Wave dentro da janela."
       },
       {
         "id": "c2f",
@@ -14793,7 +14802,7 @@
             "perPoint": 4,
             "capPerHit": 18000,
             "hitTypes": [
-              "skill"
+              "plunge"
             ],
             "labels": [
               "Driftcloud Wave DMG"
@@ -14814,11 +14823,6 @@
         "src": "const4",
         "kind": "utility",
         "note": "Só cura."
-      },
-      {
-        "src": "p1",
-        "kind": "partial",
-        "note": "Entra o +4/6/8/10% de Taxa Crítica de Imersivo da equipe (escolha os stacks). Pendente: o Driftcloud Wave conta como Imersivo no jogo, mas no cadastro é golpe de habilidade, então o bônus não chega nele."
       },
       {
         "src": "p2",
@@ -17147,7 +17151,8 @@
               "plunge"
             ],
             "labels": [
-              "Low/High Plunge DMG"
+              "Low/High Plunge DMG",
+              "Volcano Kablam DMG"
             ],
             "stacks": 1,
             "duration": 5,
@@ -17160,7 +17165,7 @@
             }
           }
         ],
-        "note": "REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no \"Low/High Plunge DMG\". O Thunderous Tornado Eruption (também recebe) não tem rótulo próprio no cadastro: pendente."
+        "note": "REFORÇA o A1 (não soma): 180% do ATK também fora de Fiery Passion, no \"Low/High Plunge DMG\" e no Volcano Kablam (como no Genshin Optimizer)."
       },
       {
         "id": "c4dr",
@@ -17198,6 +17203,11 @@
         "minConstellation": 4,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Flying Kick DMG",
+          "Fiery Passion Flying Kick DMG",
+          "Volcano Kablam DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -17208,7 +17218,8 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "burst": 1
+            "burst": 1,
+            "plunge": 1
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -17223,14 +17234,14 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale para todos os golpes de Supremo dela (Flying Kick e Volcano Kablam)."
+        "note": "+100% de DMG do Supremo lançado com Fiery Passion ou Apex Drive: janela. Vale no Flying Kick e no Volcano Kablam (que conta como Imersivo)."
       }
     ],
     "notes": [
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion. Pendente: o Thunderous Tornado Eruption (Imersivo especial do Volcano Kablam) também recebe, mas não há golpe com esse rótulo no cadastro. A redução de 30% do gasto de Nightsoul é só utilidade."
+        "note": "Entra o Rainbow Crash de 180% do ATK fora de Fiery Passion e no Volcano Kablam. A redução de 30% do gasto de Nightsoul é só utilidade."
       },
       {
         "src": "const2",
@@ -29701,7 +29712,7 @@
           "hpPct": 0,
           "defPct": 0,
           "dmgPctByType": {
-            "skill": 0.65
+            "charged": 0.65
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -29726,7 +29737,7 @@
             1
           ]
         },
-        "note": "DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). No cadastro o Shining é golpe de habilidade, então o bônus vale em todo golpe de habilidade dela na janela: ligue só nos Shining Shadowhunt Shell. A conversão por chance do 3º projétil não entra."
+        "note": "DMG do Shining Shadowhunt Shell: 15%/35%/65% com 1/2/3 stacks (um por elemento diferente elegível no time; na C2 ela já começa com 1). Vale só no Shining Shadowhunt Shell (conta como Ataque Carregado). A conversão por chance do 3º projétil não entra."
       },
       {
         "id": "c6",
@@ -29740,6 +29751,10 @@
             "skill"
           ]
         },
+        "onlyLabels": [
+          "Shadowhunt Shell DMG",
+          "Shining Shadowhunt Shell DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -29752,7 +29767,7 @@
           "dmgPctByType": {},
           "critRateByType": {},
           "critDmgByType": {
-            "skill": 1.2
+            "charged": 1.2
           },
           "baseMultByType": {},
           "defIgnore": 0,
@@ -29765,7 +29780,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). No cadastro esses golpes são de habilidade: o bônus vale em todo golpe de habilidade dela na janela, ligue só no Multitarget Fire. O carregamento instantâneo não muda o dano."
+        "note": "+120% de Dano Crítico dos Shadowhunt Shells e Shining Shadowhunt Shells de um Multitarget Fire depois de uma Spiritbinding Conversion (estado de 3 s). Vale só nesses dois golpes (contam como Ataque Carregado) dentro da janela. O carregamento instantâneo não muda o dano."
       }
     ],
     "notes": [

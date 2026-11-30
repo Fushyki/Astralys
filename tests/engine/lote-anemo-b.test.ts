@@ -82,7 +82,7 @@ describe('Faruzan: RES Anemo do Supremo é janela', () => {
 });
 
 describe('Xianyun', () => {
-  it('C6: Dano Crítico do Driftcloud Wave (habilidade) 15/35/70% por Skyladders', () => {
+  it('C6: Dano Crítico do Driftcloud Wave (Imersivo) 15/35/70% por Skyladders', () => {
     const wave: Act = { talent: 'skill', label: 'Driftcloud Wave DMG', tags: ['label:Xianyun C6'] };
     const off = solo('Xianyun', 6, { ...wave, tags: [] });
     expect(solo('Xianyun', 6, wave).critDmg - off.critDmg).toBeCloseTo(0.7, 9);
@@ -105,9 +105,9 @@ describe('Chasca', () => {
   it('A1: +15/35/65% de DMG (3 stacks = 65%) só na janela', () => {
     const off = solo('Chasca', 0, shell);
     const on = solo('Chasca', 0, { ...shell, tags: ['label:Chasca A1 (Spirit of the Radiant Shadow)'] });
-    expect(on.stats.dmgByType.skill - off.stats.dmgByType.skill).toBeCloseTo(0.65, 5);
+    expect(on.stats.dmgByType.charged - off.stats.dmgByType.charged).toBeCloseTo(0.65, 5);
     const one = solo('Chasca', 0, { ...shell, tags: ['label:Chasca A1 (Spirit of the Radiant Shadow)'] }, { a1: 1 });
-    expect(one.stats.dmgByType.skill - off.stats.dmgByType.skill).toBeCloseTo(0.15, 5);
+    expect(one.stats.dmgByType.charged - off.stats.dmgByType.charged).toBeCloseTo(0.15, 5);
   });
   it('C6: +120% de Dano Crítico só com a janela e a partir da C6', () => {
     const off = solo('Chasca', 6, shell);

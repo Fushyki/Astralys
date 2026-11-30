@@ -31,15 +31,15 @@ function run(members: Mem[], actions: Act[]) {
 }
 const tagsOf = (members: Mem[]) => run(members, [{ member: 0, talent: 'normal', label: '1-Hit DMG' }]).tags;
 
-describe('Gaming A4 e C6: o Charmed Cloudstrider é golpe de habilidade no Lunaris', () => {
+describe('Gaming A4 e C6: o Charmed Cloudstrider conta como Imersivo (#99)', () => {
   const cloud: Act = { member: 0, talent: 'skill', label: 'Plunging Attack: Charmed Cloudstrider DMG' };
-  it('o golpe é de habilidade (e o Imersivo comum não é)', () => {
-    expect(game.moves.find((m) => m.character === 'Gaming' && m.label === cloud.label)!.hitType).toBe('skill');
+  it('o golpe conta como Imersivo', () => {
+    expect(game.moves.find((m) => m.character === 'Gaming' && m.label === cloud.label)!.hitType).toBe('plunge');
   });
   it('A4: +20% de DMG só com a janela ligada', () => {
     const [off] = run([{ character: 'Gaming' }], [cloud]);
     const [on] = run([{ character: 'Gaming' }], [{ ...cloud, tags: ['label:Gaming A4'] }]);
-    expect(on.stats.dmgByType.skill - off.stats.dmgByType.skill).toBeCloseTo(0.2, 9);
+    expect(on.stats.dmgByType.plunge - off.stats.dmgByType.plunge).toBeCloseTo(0.2, 9);
     expect(on.avg).toBeGreaterThan(off.avg);
   });
   it('C6: +20% de Taxa e +40% de Dano Crítico no golpe (C5 não tem)', () => {

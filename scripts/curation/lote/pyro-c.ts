@@ -52,14 +52,14 @@ export const LOTE: Lote = {
   buffs: {
     Gaming: [
       {
-        id: 'a4', label: 'Gaming A4', src: 'p2', scope: 'self', timed: true, stats: { byType: { skill: { p: 2 } } },
+        id: 'a4', label: 'Gaming A4', src: 'p2', scope: 'self', timed: true, onlyLabels: ['Plunging Attack: Charmed Cloudstrider DMG'], stats: { byType: { plunge: { p: 2 } } },
         expect: 'Plunging Attack: Charmed Cloudstrider will deal 20% more DMG',
-        note: '+20% de DMG do Charmed Cloudstrider com HP de 50% ou mais: ligue nas janelas. No Lunaris esse golpe é de habilidade (o único golpe de habilidade dele), então o bônus vai em "habilidade" e não em Imersivo; o Imersivo comum não recebe.',
+        note: '+20% de DMG do Charmed Cloudstrider (conta como Imersivo) com HP de 50% ou mais: ligue nas janelas. O Imersivo comum não recebe.',
       },
       {
-        id: 'c6', label: 'Gaming C6', src: 'const6', scope: 'self', timed: false, stats: { critRateByType: { skill: { p: 0 } }, critDmgByType: { skill: { p: 1 } } },
+        id: 'c6', label: 'Gaming C6', src: 'const6', scope: 'self', timed: false, onlyLabels: ['Plunging Attack: Charmed Cloudstrider DMG'], stats: { critRateByType: { plunge: { p: 0 } }, critDmgByType: { plunge: { p: 1 } } },
         expect: 'CRIT Rate increased by 20% and CRIT DMG increased by 40%',
-        note: '+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre (é o único golpe de habilidade dele no Lunaris). O Imersivo comum não recebe. O raio maior não muda o dano.',
+        note: '+20% de Taxa e +40% de Dano Crítico do Charmed Cloudstrider, sempre. O Imersivo comum não recebe. O raio maior não muda o dano.',
       },
     ],
     Durin: [

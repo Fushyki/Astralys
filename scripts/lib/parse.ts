@@ -152,15 +152,16 @@ export function isNonDamageLabel(label: string): boolean {
 /**
  * Golpes em que o jogo usa uma categoria diferente da que o rótulo sugere. Fonte: o tipo de golpe (`move`) das fichas do Genshin
  * Optimizer (MIT), conferido pela varredura de docs/VARREDURA_GO.md.
- * shortcut: Gaming, Xianyun, Chasca e Varesa ficam de fora (bônus próprios deles precisam valer só em um golpe, o que o motor ainda não
- * faz).
+ * Os bônus próprios de Gaming, Xianyun, Chasca e Varesa nestes golpes usam `onlyLabels` na curadoria.
  */
 const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
   'Arataki Itto': [['normal', /Kesagiri|Saichimonji/, 'charged']],
   Candace: [['skill', /Charged Up/, 'skill']],
+  Chasca: [['skill', /Multitarget Fire Tap/, 'normal'], ['skill', /Shadowhunt Shell/, 'charged']],
   Chevreuse: [['skill', /Overcharged Ball/, 'skill']],
   Clorinde: [['skill', /Swift Hunt|Impale the Night/, 'normal']],
   Diluc: [['skill', /-Hit/, 'skill']],
+  Gaming: [['skill', /Charmed Cloudstrider/, 'plunge']],
   Ganyu: [['normal', /Frostflake/, 'charged']],
   // Confirmado pelo Davi no jogo (o combo é E, carregado, Q); a planilha de referência dizia Normal.
   Iansan: [['normal', /Swift Stormflight/, 'charged']],
@@ -178,8 +179,10 @@ const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
   Sigewinne: [['normal', /Bubble/, 'charged']],
   Tighnari: [['normal', /Wreath|Clusterbloom/, 'charged']],
   Valeriy: [['normal', /Direct-Fire Mortar/, 'charged']],
+  Varesa: [['burst', /Volcano Kablam/, 'plunge']],
   Varka: [['burst', /-Hit/, 'burst']],
   Xiangling: [['burst', /Swing/, 'burst']],
+  Xianyun: [['skill', /Driftcloud Wave/, 'plunge']],
   Yelan: [['normal', /Breakthrough Barb/, 'charged']],
   Yoimiya: [['normal', /Kindling/, 'charged']],
   Zibai: [['skill', /Stride 1-Hit/, 'skill'], ['burst', /Skill 1-Hit/, 'burst']],

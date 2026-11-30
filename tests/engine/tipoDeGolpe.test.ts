@@ -54,3 +54,24 @@ describe("golpes que o jogo conta em outra categoria (#99)", () => {
     expect(gain("normal", "Low/High Plunge DMG")).toBeCloseTo(0, 9);
   });
 });
+
+describe('Varka: Azure Devour e Four Winds (#102)', () => {
+  const mult = (label: string, talent: Act['talent'], tags: string[]) => solo('Varka', 0, { talent, label, tags });
+  it('o Azure Devour é Carregado', () => {
+    expect(game.moves.find((m) => m.character === 'Varka' && m.label === 'Azure Devour DMG')!.hitType).toBe('charged');
+  });
+  it('A1 multiplica os golpes do Sturm und Drang e o Four Winds, não o Normal comum', () => {
+    const gain = (label: string, talent: Act['talent']) => mult(label, talent, ['label:Varka A1 (1,4x)']).avg / mult(label, talent, []).avg;
+    expect(gain('Azure Devour DMG', 'skill')).toBeCloseTo(1.4, 5);
+    expect(gain("Four Winds' Ascension DMG", 'skill')).toBeCloseTo(1.4, 5);
+    expect(gain('1-Hit DMG', 'normal')).toBeCloseTo(1, 9);
+    expect(gain('Skill DMG', 'skill')).toBeCloseTo(1, 9);
+  });
+  it('A4: chega no Four Winds e no Normal, não no Skill DMG', () => {
+    const gain = (label: string, talent: Act['talent']) => mult(label, talent, ['label:Varka A4']).breakdown.dmgMultiplier - mult(label, talent, []).breakdown.dmgMultiplier;
+    expect(gain("Four Winds' Ascension DMG", 'skill')).toBeCloseTo(0.3, 5);
+    expect(gain('Azure Devour DMG', 'skill')).toBeCloseTo(0.3, 5);
+    expect(gain('1-Hit DMG', 'normal')).toBeCloseTo(0.3, 5);
+    expect(gain('Skill DMG', 'skill')).toBeCloseTo(0, 9);
+  });
+});

@@ -180,7 +180,7 @@ const KIT_HIT_TYPES: Record<string, [Talent, RegExp, HitType][]> = {
   Tighnari: [['normal', /Wreath|Clusterbloom/, 'charged']],
   Valeriy: [['normal', /Direct-Fire Mortar/, 'charged']],
   Varesa: [['burst', /Volcano Kablam/, 'plunge']],
-  Varka: [['burst', /-Hit/, 'burst']],
+  Varka: [['skill', /Azure Devour/, 'charged'], ['burst', /-Hit/, 'burst']],
   Xiangling: [['burst', /Swing/, 'burst']],
   Xianyun: [['skill', /Driftcloud Wave/, 'plunge']],
   Yelan: [['normal', /Breakthrough Barb/, 'charged']],

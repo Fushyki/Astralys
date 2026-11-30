@@ -24419,7 +24419,7 @@
       {
         "src": "p2",
         "kind": "partial",
-        "note": "Pendente: o texto só dá o número de stacks (25 de Lead Vocal, 10 de Chorus); como esses efeitos agem não está na descrição (só os params 40000, 260/140, 6500/3500), então não entram. Os dados de dano fixo antigos em flatDamage.json são da planilha e valem só para os alvos dela (Skirk, Furina, Escoffier)."
+        "note": "Os 25 acúmulos de Lead Vocal (em campo) e 10 de Chorus (fora de campo) estão no dano fixo: Hydro e Cryo e, nos golpes do kit, Redemoinho Estelar. Simplificação: os acúmulos do Redemoinho Estelar são contados à parte."
       },
       {
         "src": "p1",

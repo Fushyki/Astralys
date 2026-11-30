@@ -151,4 +151,14 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 - **Durin forma sombria** e **Rosaria A4** são janelas; a do Durin não abre sozinha (depende da forma escolhida).
 - **Venti Hexerei:** flechas Windsunder como golpes extras (aparecem para qualquer Venti; só valem com Hexerei, a nota diz) e o Stormeye a 135% junto do +50% de DMG, numa janela. **Freminet:** os níveis 1 a 3 do Shattering Pressure viraram dois golpes cada (Cryo e Físico).
 - **Ressonâncias:** o +15% de DMG da Geo com escudo e os +30/+20 de Maestria da Dendro viraram faixas ligadas à mão. O -20% de RES Geo e o +15% de Crítico da Cryo continuam sempre ligados, como antes (no GO são condições).
-- **Ficaram de fora:** Vodyanitsa A4 no Redemoinho Estelar (o dano direto já vem de flatDamage.json), Valeriy A4, Xinyan C6 (ATK por tipo de golpe), passiva do Viajante que depende de progresso no jogo e as condições com "Revelation" que o texto 7.2.0 não traz (ex.: Wriothesley).
+- **Ficaram de fora:** Vodyanitsa A4 no Redemoinho Estelar (entrou depois, #101), Valeriy A4, Xinyan C6 (entrou depois sem mudar o motor, #104), passiva do Viajante que depende de progresso no jogo e as condições com "Revelation" que o texto 7.2.0 não traz (ex.: Wriothesley).
+
+## 88. Conferência com o Genshin Optimizer, 30/11 (#99 a #104)
+
+- **Tipo de golpe:** o principal de Gaming, Xianyun e Varesa conta como Imersivo; Chasca como Normal/Carregado; o Azure Devour da Varka como Carregado. A Mavuika "Flamestrider Sprint" segue como Habilidade (no GO não tem tipo e o texto do jogo não diz): confirmar no jogo.
+- **Varka A4** vale também no Normal comum (texto do jogo); o GO só no Sturm und Drang.
+- **Números só do GO:** Ifa 0,2% por ponto no Lunar-Carregado, ATK em dobro da Alyosha C6, Rainbow Crash da Varesa no Volcano Kablam.
+- **Faixas novas à mão:** Durin por elemento da reação (só os do time) e Nicole A4.
+- **Vodyanitsa:** acúmulos do Redemoinho Estelar contados à parte dos de Hydro/Cryo.
+- **Sucrose A1** chega a Pyro, Hydro, Cryo e Electro; escolher qual elemento foi espalhado (como no GO) não existe ainda.
+- **Bônus de um golpe só (#104):** Sethos C1 e Freminet C1 passaram a valer sempre no golpe citado (antes eram faixa).

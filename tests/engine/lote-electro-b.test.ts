@@ -93,9 +93,9 @@ describe('Sethos', () => {
     const [n] = run([{ character: 'Sethos' }], [{ member: 0, talent: 'normal', label: '1-Hit DMG' }]);
     expect(n.flatDamage).toBe(0);
   });
-  it('C1: +15% de Taxa Crítica na janela', () => {
-    const [off] = run([{ character: 'Sethos', constellation: 1 }], [shot]);
-    const [on] = run([{ character: 'Sethos', constellation: 1 }], [{ ...shot, tags: ['label:Sethos C1'] }]);
+  it('C1: +15% de Taxa Crítica no Shadowpiercing Shot, sempre (#104)', () => {
+    const [off] = run([{ character: 'Sethos', constellation: 0 }], [shot]);
+    const [on] = run([{ character: 'Sethos', constellation: 1 }], [shot]);
     expect(on.critRate - off.critRate).toBeCloseTo(0.15, 9);
   });
 });

@@ -24,9 +24,9 @@ export const LOTE: Lote = {
         note: '+40% de DMG por 5 s depois de Estilhaçar (Shatter): janela. Só os golpes Shattering Pressure recebem.',
       },
       {
-        id: 'c1', label: 'Freminet C1', src: 'const1', scope: 'self', timed: true, stats: { critRateByType: { skill: { p: 0 } } },
+        id: 'c1', label: 'Freminet C1', src: 'const1', scope: 'self', timed: false, onlyLabels: ['Level 0 Shattering Pressure DMG', 'Level 1 Shattering Pressure DMG (Cryo)', 'Level 1 Shattering Pressure DMG (Physical)', 'Level 2 Shattering Pressure DMG (Cryo)', 'Level 2 Shattering Pressure DMG (Physical)', 'Level 3 Shattering Pressure DMG (Cryo)', 'Level 3 Shattering Pressure DMG (Physical)', 'Level 4 Shattering Pressure DMG'], stats: { critRateByType: { skill: { p: 0 } } },
         expect: 'The CRIT Rate of Pressurized Floe: Shattering Pressure will be increased by 15%',
-        note: '+15% de Taxa Crítica só do Shattering Pressure. O formato dá a todo golpe de habilidade, então virou janela: ligue só nos golpes Shattering Pressure (antes valia sempre, também no Upward Thrust).',
+        note: '+15% de Taxa Crítica só nos golpes Shattering Pressure, sempre.',
       },
       {
         id: 'c4', label: 'Freminet C4', src: 'const4', scope: 'self', timed: true, stats: { atkPct: { p: 0, x: 2 } },

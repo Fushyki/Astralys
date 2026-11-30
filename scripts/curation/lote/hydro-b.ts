@@ -19,9 +19,9 @@ const SHUN = ['Shunsuiken 1-Hit DMG', 'Shunsuiken 2-Hit DMG', 'Shunsuiken 3-Hit 
 const buffs: Record<string, BuffCuration[]> = {
   'Kamisato Ayato': [
     {
-      id: 'c1', label: 'Ayato C1', src: 'const1', scope: 'self', timed: true, stats: { byType: { normal: { p: 1 } } },
+      id: 'c1', label: 'Ayato C1', src: 'const1', scope: 'self', timed: true, onlyLabels: ['Shunsuiken 1-Hit DMG', 'Shunsuiken 2-Hit DMG', 'Shunsuiken 3-Hit DMG', 'char:c6'], stats: { byType: { normal: { p: 1 } } },
       expect: 'Shunsuiken DMG is increased by 40%',
-      note: '+40% de DMG dos Shunsuiken contra inimigos com 50% de HP ou menos: ligue a janela. Antes estava em "habilidade", mas os Shunsuiken são golpes Normais. O formato não tem bônus por golpe: vale para todo Normal na janela (desligue nos Normais fora do estado da habilidade).',
+      note: '+40% de DMG dos Shunsuiken contra inimigos com 50% de HP ou menos: ligue a janela. Vale só nos Shunsuiken (inclusive o extra da C6).',
     },
     {
       id: 'namisen', label: 'Ayato: Namisen', src: 'kit', kit: { talent: 'skill', key: 'Namisen DMG Bonus' }, scope: 'self', timed: false,
@@ -55,7 +55,7 @@ const buffs: Record<string, BuffCuration[]> = {
       id: 'a1', label: 'Neuvillette A1', src: 'p1', scope: 'self', timed: false, moveMult: { labels: ['Charged Attack: Equitable Judgment'], extra: { p: 2 } },
       stacks: { max: 3, unit: 'stacks de Past Draconic Glories', levels: [{ p: 0 }, { p: 1 }, { p: 2 }] },
       expect: 'to deal 110%/125%/160% of its original DMG',
-      note: 'O Equitable Judgment causa 110%/125%/160% do dano ORIGINAL (multiplica o dano base, não soma no DMG%), por stack escolhido de 0 a 3 (30 s). O formato não separa por golpe: vale para todo Carregado na janela, então desligue nos Carregados que não são o Equitable Judgment.',
+      note: 'O Equitable Judgment causa 110%/125%/160% do dano ORIGINAL (multiplica o dano base, não soma no DMG%), por stack escolhido de 0 a 3 (30 s). Vale só no Equitable Judgment.',
     },
     {
       id: 'a4', label: 'Neuvillette A4', src: 'p2', scope: 'self', timed: false, forElements: ['Hydro'], stats: { dmgPct: { p: 0 } },
@@ -64,10 +64,10 @@ const buffs: Record<string, BuffCuration[]> = {
       note: '+0,6% de DMG Hydro por 1% do HP atual acima de 30% do HP máximo, teto de +30% (50 pontos, ou seja, HP a 80% ou mais). Escolha de 0 a 50; o padrão é o teto.',
     },
     {
-      id: 'c2', label: 'Neuvillette C2', src: 'const2', scope: 'self', timed: true, stats: { critDmgByType: { charged: { p: 0, x: 3 } } },
+      id: 'c2', label: 'Neuvillette C2', src: 'const2', scope: 'self', timed: true, onlyLabels: ['Charged Attack: Equitable Judgment'], stats: { critDmgByType: { charged: { p: 0, x: 3 } } },
       stacks: { max: 3, of: 'a1', unit: 'stacks de Past Draconic Glories' },
       expect: 'Each stack of Past Draconic Glories will increase the CRIT DMG of Charged Attack: Equitable Judgment by 14%',
-      note: '+14% de Dano Crítico do Equitable Judgment por stack (até 42%); usa os stacks escolhidos no A1. O formato dá o bônus a todo Carregado na janela: desligue nos que não são o Equitable Judgment.',
+      note: '+14% de Dano Crítico do Equitable Judgment por stack (até 42%); usa os stacks escolhidos no A1. Vale só no Equitable Judgment.',
     },
   ],
   Furina: [

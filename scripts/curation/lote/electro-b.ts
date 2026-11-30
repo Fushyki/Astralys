@@ -56,9 +56,9 @@ export const LOTE: Lote = {
     ],
     Cyno: [
       {
-        id: 'a1', label: 'Cyno A1', src: 'p1', scope: 'self', timed: true, stats: { byType: { skill: { p: 0 } } },
+        id: 'a1', label: 'Cyno A1', src: 'p1', scope: 'self', timed: true, onlyLabels: ['Mortuary Rite DMG'], stats: { byType: { skill: { p: 0 } } },
         expect: 'increasing the DMG of this Secret Rite: Chasmic Soulfarer by 35%',
-        note: '+35% de DMG da habilidade (Mortuary Rite) com o Judication ativo: ligue só nessa janela. O bônus é por tipo, então também vale para os Duststalker Bolts (golpe de habilidade) dentro da janela; o texto diz só "this Secret Rite".',
+        note: '+35% de DMG do Mortuary Rite com o Judication ativo: ligue nessa janela. Os Duststalker Bolts não recebem (o texto diz só "this Secret Rite").',
       },
       {
         id: 'burst', label: 'Cyno: Pactsworn Pathclearer (Maestria)', src: 'kit', kit: { talent: 'burst' }, scope: 'self', timed: true, stats: { em: { lit: 100 } },
@@ -74,9 +74,9 @@ export const LOTE: Lote = {
         note: 'Soma 700% da Maestria ao dano base dos 4 primeiros Shadowpiercing Shots (golpe Carregado). Só ele recebe. A regra de 5 s e a volta do efeito em 15 s ficam por sua conta (use os stacks).',
       },
       {
-        id: 'c1', label: 'Sethos C1', src: 'const1', scope: 'self', timed: true, stats: { critRateByType: { charged: { p: 0 } } },
+        id: 'c1', label: 'Sethos C1', src: 'const1', scope: 'self', timed: false, onlyLabels: ['Shadowpiercing Shot DMG'], stats: { critRateByType: { charged: { p: 0 } } },
         expect: 'The CRIT Rate of Shadowpiercing Shot is increased by 15%',
-        note: '+15% de Taxa Crítica nos Shadowpiercing Shots. O bônus é por tipo (Carregado): ligue a janela SÓ nos Shadowpiercing Shots (no tiro mirado ele também valeria).',
+        note: '+15% de Taxa Crítica nos Shadowpiercing Shots, sempre.',
       },
     ],
   },

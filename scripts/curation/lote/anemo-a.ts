@@ -66,10 +66,10 @@ const buffs: Record<string, BuffCuration[]> = {
   ],
   Sayu: [
     {
-      id: 'c2', label: 'Sayu C2', src: 'const2', scope: 'self', timed: true, stats: { byType: { skill: { p: 0, x: 20 } } },
+      id: 'c2', label: 'Sayu C2', src: 'const2', scope: 'self', timed: true, onlyLabels: ['#Fuufuu Whirlwind Kick Press DMG', 'Fuufuu Whirlwind Kick Hold DMG'], stats: { byType: { skill: { p: 0, x: 20 } } },
       stacks: { max: 20, unit: 'degraus de 3,3% (Press = 1; Hold +1 a cada 0,5 s)', default: 20 },
       expect: 'The maximum DMG increase possible through this method is 66%',
-      note: '+3,3% de DMG do Fuufuu Whirlwind Kick (Press: 1 degrau; Hold: +1 degrau a cada 0,5 s no Windwheel), teto de 66% (20 degraus). O formato dá o bônus à habilidade inteira: ligue a janela só nas ações do Whirlwind Kick (o Windwheel e os golpes elementais não recebem no jogo).',
+      note: '+3,3% de DMG do Fuufuu Whirlwind Kick (Press: 1 degrau; Hold: +1 degrau a cada 0,5 s no Windwheel), teto de 66% (20 degraus). Vale só no Whirlwind Kick (o Windwheel e os golpes elementais não recebem): ligue a janela.',
     },
   ],
 };

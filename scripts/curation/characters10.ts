@@ -56,7 +56,7 @@ export const CHARACTERS_14: Record<string, BuffCuration[]> = {
   ],
   Kinich: [
     { id: 'a4', label: 'Kinich A4', src: 'p2', scope: 'self', timed: false, flat: [{ name: 'Scalespiker Cannon por ATK', sourceStat: 'ATK', perPoint: { p: 1, x: 2 }, hitTypes: ['skill'], stacks: 1 }], stacks: { max: 2, unit: "stacks de Hunter's Experience" }, expect: 'each stack consumed increasing the DMG dealt by this Cannon shot by 320%', note: 'Soma 640% do ATK (2 stacks de 320%) ao primeiro golpe da habilidade (o Scalespiker Cannon).' },
-    { id: 'c1', label: 'Kinich C1', src: 'const1', scope: 'self', timed: false, stats: { critDmgByType: { skill: { p: 2 } } }, expect: "Scalespiker Cannon's CRIT DMG is increased by 100%", note: '+100% de Dano Crítico no Scalespiker Cannon (aqui conta nos golpes de habilidade dele).' },
+    { id: 'c1', label: 'Kinich C1', src: 'const1', scope: 'self', timed: false, onlyLabels: ['Scalespiker Cannon DMG', 'char:c2p'], stats: { critDmgByType: { skill: { p: 2 } } }, expect: "Scalespiker Cannon's CRIT DMG is increased by 100%", note: '+100% de Dano Crítico no Scalespiker Cannon (e no canhão extra da C2), sempre.' },
     { id: 'c4', label: 'Kinich C4', src: 'const4', scope: 'self', timed: false, stats: { byType: { burst: { p: 2 } } }, expect: 'Hail to the Almighty Dragonlord deals 70% more DMG', note: '+70% de DMG do Supremo (Hail to the Almighty Dragonlord).' },
   ],
   Mualani: [

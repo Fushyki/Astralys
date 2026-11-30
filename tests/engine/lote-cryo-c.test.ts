@@ -52,9 +52,9 @@ describe('Freminet', () => {
     const on = solo('Freminet', 0, { ...hit, tags: ['label:Freminet A4'] }).out;
     expect(on.stats.dmgByType.skill - off.stats.dmgByType.skill).toBeCloseTo(0.4, 9);
   });
-  it('C1: +15% de Taxa Crítica na janela (só a partir da C1)', () => {
-    const off = solo('Freminet', 1, hit).out;
-    const on = solo('Freminet', 1, { ...hit, tags: ['label:Freminet C1'] }).out;
+  it('C1: +15% de Taxa Crítica no Shattering Pressure, sempre (#104)', () => {
+    const off = solo('Freminet', 0, hit).out;
+    const on = solo('Freminet', 1, hit).out;
     expect(on.critRate - off.critRate).toBeCloseTo(0.15, 9);
   });
   it('C4: ATK sobe com a janela; C6: +36% de Dano Crítico (3 stacks)', () => {

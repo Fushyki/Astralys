@@ -11,7 +11,7 @@ export const CHARACTERS_3: Record<string, BuffCuration[]> = {
     { id: 'c4', label: 'Tighnari C4', src: 'const4', scope: 'team', timed: true, stats: { em: { p: 0 } }, expect: 'gain 60 Elemental Mastery for 8s', note: '+60 de Maestria da equipe por 8 s depois do Supremo: ligue nas janelas. Os +60 extras por reação não entram.' },
   ],
   Cyno: [
-    { id: 'a1', label: 'Cyno A1', src: 'p1', scope: 'self', timed: true, stats: { byType: { skill: { p: 0 } } }, expect: 'increasing the DMG of this Secret Rite: Chasmic Soulfarer by 35%', note: '+35% de DMG da habilidade com o Julgamento ativo: ligue nas janelas. Os 3 raios extras não entram.' },
+    { id: 'a1', label: 'Cyno A1', src: 'p1', scope: 'self', timed: true, onlyLabels: ['Mortuary Rite DMG'], stats: { byType: { skill: { p: 0 } } }, expect: 'increasing the DMG of this Secret Rite: Chasmic Soulfarer by 35%', note: '+35% de DMG do Mortuary Rite com o Julgamento ativo: ligue nas janelas. Os raios extras estão nos golpes extras do A4.' },
     { id: 'c2', label: 'Cyno C2', src: 'const2', scope: 'self', timed: true, stats: { dmgPct: { p: 0, x: 5 } }, expect: 'Electro DMG Bonus will increase by 10%', note: 'Assume 5 stacks (+50% de DMG Electro) por 4 s depois de acertos Normais: ligue nas janelas.' },
   ],
   Nahida: [

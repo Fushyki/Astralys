@@ -23,8 +23,8 @@ const notes: Record<string, Partial<Record<Src, NoteCuration | null>>> = {
   },
   Xinyan: {
     p3: u('Só culinária (chance de produto em dobro).'),
-    const2: x('Taxa Crítica +100% só no dano Físico do Supremo (Skill DMG): o motor só aplica Taxa Crítica por tipo de golpe, e o Supremo inteiro inclui o Pyro DoT, que não recebe o bônus. Não entra.'),
-    const6: x('ATK = 50% da DEF só nos Carregados: o motor não tem ATK por tipo de golpe (não cabe em dano fixo, que não é multiplicado pelo talento). Não entra; a estamina não muda o dano.'),
+    const2: null,
+    const6: null,
   },
   'Hu Tao': {
     p3: u('Só culinária (chance de prato extra).'),
@@ -53,6 +53,16 @@ export const LOTE: Lote = {
         id: 'c4', label: 'Xinyan C4', src: 'const4', scope: 'self', timed: true, resShred: { value: { p: 0, x: -1 }, elements: ['Physical'] },
         expect: "decreases opponent's Physical RES by 15%",
         note: 'RES Física do inimigo -15% por 12 s depois do golpe da habilidade (Swing): janela de tempo, o usuário liga e decide a duração.',
+      },
+      {
+        id: 'c2', label: 'Xinyan C2', src: 'const2', scope: 'self', timed: false, onlyLabels: ['Skill DMG'], stats: { critRateByType: { burst: { p: 0 } } },
+        expect: "Riff Revolution's Physical DMG has its CRIT Rate increased by 100%",
+        note: '+100% de Taxa Crítica no golpe Físico do Supremo (Skill DMG), sempre. O dano contínuo Pyro não recebe. O escudo não muda o dano.',
+      },
+      {
+        id: 'c6', label: 'Xinyan C6', src: 'const6', scope: 'self', timed: false, onlyLabels: ['Charged Attack Cyclic DMG', 'Charged Attack Final DMG'], convert: { from: 'def', perPoint: { p: 1 }, to: ['atkFlat'] },
+        expect: 'gain an ATK Bonus equal to 50% of her DEF',
+        note: 'Nos Carregados, ATK extra igual a 50% da DEF, sempre. A estamina não muda o dano.',
       },
     ],
     'Hu Tao': [

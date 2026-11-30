@@ -6228,7 +6228,7 @@
             1
           ]
         },
-        "note": "O Equitable Judgment causa 110%/125%/160% do dano ORIGINAL (multiplica o dano base, não soma no DMG%), por stack escolhido de 0 a 3 (30 s). O formato não separa por golpe: vale para todo Carregado na janela, então desligue nos Carregados que não são o Equitable Judgment."
+        "note": "O Equitable Judgment causa 110%/125%/160% do dano ORIGINAL (multiplica o dano base, não soma no DMG%), por stack escolhido de 0 a 3 (30 s). Vale só no Equitable Judgment."
       },
       {
         "id": "a4",
@@ -6280,6 +6280,9 @@
           "on": [],
           "by": "team"
         },
+        "onlyLabels": [
+          "Charged Attack: Equitable Judgment"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -6310,7 +6313,7 @@
           "unit": "stacks de Past Draconic Glories",
           "of": "a1"
         },
-        "note": "+14% de Dano Crítico do Equitable Judgment por stack (até 42%); usa os stacks escolhidos no A1. O formato dá o bônus a todo Carregado na janela: desligue nos que não são o Equitable Judgment."
+        "note": "+14% de Dano Crítico do Equitable Judgment por stack (até 42%); usa os stacks escolhidos no A1. Vale só no Equitable Judgment."
       }
     ],
     "notes": [
@@ -6921,6 +6924,10 @@
         "minConstellation": 1,
         "scope": "self",
         "timed": false,
+        "onlyLabels": [
+          "Scalespiker Cannon DMG",
+          "char:c2p"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -6946,7 +6953,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+100% de Dano Crítico no Scalespiker Cannon (aqui conta nos golpes de habilidade dele)."
+        "note": "+100% de Dano Crítico no Scalespiker Cannon (e no canhão extra da C2), sempre."
       },
       {
         "id": "c4",
@@ -7862,6 +7869,64 @@
         },
         "flat": [],
         "note": "RES Física do inimigo -15% por 12 s depois do golpe da habilidade (Swing): janela de tempo, o usuário liga e decide a duração."
+      },
+      {
+        "id": "c2",
+        "label": "Xinyan C2",
+        "minConstellation": 2,
+        "scope": "self",
+        "timed": false,
+        "onlyLabels": [
+          "Skill DMG"
+        ],
+        "stats": {
+          "atkPct": 0,
+          "dmgPct": 0,
+          "critRate": 0,
+          "critDmg": 0,
+          "em": 0,
+          "er": 0,
+          "hpPct": 0,
+          "defPct": 0,
+          "dmgPctByType": {},
+          "critRateByType": {
+            "burst": 1
+          },
+          "critDmgByType": {},
+          "baseMultByType": {},
+          "defIgnore": 0,
+          "atkFlat": 0,
+          "atkBaseFlat": 0,
+          "hpFlat": 0,
+          "defFlat": 0,
+          "physDmgPct": 0,
+          "physCritDmg": 0,
+          "reactionBonus": {}
+        },
+        "flat": [],
+        "note": "+100% de Taxa Crítica no golpe Físico do Supremo (Skill DMG), sempre. O dano contínuo Pyro não recebe. O escudo não muda o dano."
+      },
+      {
+        "id": "c6",
+        "label": "Xinyan C6",
+        "minConstellation": 6,
+        "scope": "self",
+        "timed": false,
+        "onlyLabels": [
+          "Charged Attack Cyclic DMG",
+          "Charged Attack Final DMG"
+        ],
+        "convert": {
+          "from": "def",
+          "source": "self",
+          "perPoint": 0.5,
+          "threshold": 0,
+          "to": [
+            "atkFlat"
+          ]
+        },
+        "flat": [],
+        "note": "Nos Carregados, ATK extra igual a 50% da DEF, sempre. A estamina não muda o dano."
       }
     ],
     "notes": [
@@ -7874,16 +7939,6 @@
         "src": "const1",
         "kind": "utility",
         "note": "Só velocidade de ataque."
-      },
-      {
-        "src": "const2",
-        "kind": "partial",
-        "note": "Taxa Crítica +100% só no dano Físico do Supremo (Skill DMG): o motor só aplica Taxa Crítica por tipo de golpe, e o Supremo inteiro inclui o Pyro DoT, que não recebe o bônus. Não entra."
-      },
-      {
-        "src": "const6",
-        "kind": "partial",
-        "note": "ATK = 50% da DEF só nos Carregados: o motor não tem ATK por tipo de golpe (não cabe em dano fixo, que não é multiplicado pelo talento). Não entra; a estamina não muda o dano."
       },
       {
         "src": "p3",
@@ -12186,6 +12241,12 @@
         "minConstellation": 1,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Shunsuiken 1-Hit DMG",
+          "Shunsuiken 2-Hit DMG",
+          "Shunsuiken 3-Hit DMG",
+          "char:c6"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -12211,7 +12272,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+40% de DMG dos Shunsuiken contra inimigos com 50% de HP ou menos: ligue a janela. Antes estava em \"habilidade\", mas os Shunsuiken são golpes Normais. O formato não tem bônus por golpe: vale para todo Normal na janela (desligue nos Normais fora do estado da habilidade)."
+        "note": "+40% de DMG dos Shunsuiken contra inimigos com 50% de HP ou menos: ligue a janela. Vale só nos Shunsuiken (inclusive o extra da C6)."
       },
       {
         "id": "namisen",
@@ -12759,6 +12820,9 @@
         "minConstellation": 0,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "Mortuary Rite DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -12784,7 +12848,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+35% de DMG da habilidade (Mortuary Rite) com o Judication ativo: ligue só nessa janela. O bônus é por tipo, então também vale para os Duststalker Bolts (golpe de habilidade) dentro da janela; o texto diz só \"this Secret Rite\"."
+        "note": "+35% de DMG do Mortuary Rite com o Judication ativo: ligue nessa janela. Os Duststalker Bolts não recebem (o texto diz só \"this Secret Rite\")."
       },
       {
         "id": "burst",
@@ -14432,7 +14496,17 @@
         "label": "Freminet C1",
         "minConstellation": 1,
         "scope": "self",
-        "timed": true,
+        "timed": false,
+        "onlyLabels": [
+          "Level 0 Shattering Pressure DMG",
+          "Level 1 Shattering Pressure DMG (Cryo)",
+          "Level 1 Shattering Pressure DMG (Physical)",
+          "Level 2 Shattering Pressure DMG (Cryo)",
+          "Level 2 Shattering Pressure DMG (Physical)",
+          "Level 3 Shattering Pressure DMG (Cryo)",
+          "Level 3 Shattering Pressure DMG (Physical)",
+          "Level 4 Shattering Pressure DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -14458,7 +14532,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+15% de Taxa Crítica só do Shattering Pressure. O formato dá a todo golpe de habilidade, então virou janela: ligue só nos golpes Shattering Pressure (antes valia sempre, também no Upward Thrust)."
+        "note": "+15% de Taxa Crítica só nos golpes Shattering Pressure, sempre."
       },
       {
         "id": "c4",
@@ -15770,7 +15844,10 @@
         "label": "Sethos C1",
         "minConstellation": 1,
         "scope": "self",
-        "timed": true,
+        "timed": false,
+        "onlyLabels": [
+          "Shadowpiercing Shot DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -15796,7 +15873,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "+15% de Taxa Crítica nos Shadowpiercing Shots. O bônus é por tipo (Carregado): ligue a janela SÓ nos Shadowpiercing Shots (no tiro mirado ele também valeria)."
+        "note": "+15% de Taxa Crítica nos Shadowpiercing Shots, sempre."
       }
     ],
     "notes": [
@@ -26583,6 +26660,10 @@
         "minConstellation": 2,
         "scope": "self",
         "timed": true,
+        "onlyLabels": [
+          "#Fuufuu Whirlwind Kick Press DMG",
+          "Fuufuu Whirlwind Kick Hold DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -26613,7 +26694,7 @@
           "unit": "degraus de 3,3% (Press = 1; Hold +1 a cada 0,5 s)",
           "default": 20
         },
-        "note": "+3,3% de DMG do Fuufuu Whirlwind Kick (Press: 1 degrau; Hold: +1 degrau a cada 0,5 s no Windwheel), teto de 66% (20 degraus). O formato dá o bônus à habilidade inteira: ligue a janela só nas ações do Whirlwind Kick (o Windwheel e os golpes elementais não recebem no jogo)."
+        "note": "+3,3% de DMG do Fuufuu Whirlwind Kick (Press: 1 degrau; Hold: +1 degrau a cada 0,5 s no Windwheel), teto de 66% (20 degraus). Vale só no Whirlwind Kick (o Windwheel e os golpes elementais não recebem): ligue a janela."
       }
     ],
     "notes": [

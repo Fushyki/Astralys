@@ -593,7 +593,7 @@ export const FlatDamageEffectSchema = z.object({
   /** Quantos hits consomem o buff (undefined = ilimitado). Consumidos pelos primeiros hits elegíveis. */
   stacks: z.number().int().positive().optional(),
   /** Ver `WeaponFlat.reaction`, `WeaponFlat.pool` e `WeaponFlat.afterBurst`. */
-  reaction: z.enum(['lunarcrystallize']).optional(),
+  reaction: z.enum(['lunarcrystallize', 'stellarswirl']).optional(),
   pool: z.string().min(1).optional(),
   afterBurst: z.number().positive().optional(),
   /** Só golpes do 1º personagem do time, que fica em campo (`on`), ou dos outros, fora de campo (`off`); ausente = qualquer. O manual ignora. */

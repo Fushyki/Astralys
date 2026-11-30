@@ -110,7 +110,7 @@ export const LOTE: Lote = {
   notes: {
     Vodyanitsa: {
       p1: x('Entra a RES Anemo -35% por 6 s (janela). Os Wandering Vortex e os +4 s de Radiance: Stellar Swirl não entram.'),
-      p2: x('Pendente: o texto só dá o número de stacks (25 de Lead Vocal, 10 de Chorus); como esses efeitos agem não está na descrição (só os params 40000, 260/140, 6500/3500), então não entram. Os dados de dano fixo antigos em flatDamage.json são da planilha e valem só para os alvos dela (Skirk, Furina, Escoffier).'),
+      p2: x('Os 25 acúmulos de Lead Vocal (em campo) e 10 de Chorus (fora de campo) estão no dano fixo: Hydro e Cryo e, nos golpes do kit, Redemoinho Estelar. Simplificação: os acúmulos do Redemoinho Estelar são contados à parte.'),
       const2: x('Entram os +50% de Dano Crítico Hydro/Cryo e os +60% do Redemoinho Estelar (janelas). Os +9 s da Song of Ages Past são só duração.'),
       const4: x('Entra o +20% de HP máximo (até 3 stacks de 6 s; precisa de aliado com 40% de HP ou mais). A cura +50% abaixo de 40% é só informativa.'),
       const6: x('Entram +60% de DMG Hydro/Cryo e +25% de Redemoinho Estelar enquanto a Song of Ages Past estiver ativa (janelas).'),

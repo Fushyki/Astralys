@@ -13,6 +13,10 @@ const SS = { reaction: 'stellarswirl' } as const;
 
 const ELEMENTOS = [['pyro', 'Pyro', 'Pyro'], ['hydro', 'Hydro', 'Hydro'], ['cryo', 'Cryo', 'Cryo'], ['electro', 'Electro', 'Electro']] as const;
 
+/** Golpes do Sturm und Drang (onde a A1 multiplica) e todos os que a A4 alcança. */
+const STURM = [...[1, 2, 3, 4, 5].map((n) => `Sturm und Drang ${n}-Hit DMG`), 'Sturm und Drang Charged Attack DMG', "Four Winds' Ascension DMG", 'Azure Devour DMG'];
+const VARKA_A4 = [...[1, 2, 3, 4, 5].map((n) => `${n}-Hit DMG`), 'Charged Attack DMG', ...STURM];
+
 export const LOTE: Lote = {
   buffs: {
     'Yumemizuki Mizuki': [
@@ -48,19 +52,19 @@ export const LOTE: Lote = {
     ],
     Varka: [
       {
-        id: 'a1m', label: 'Varka A1 (1,4x)', src: 'p1', scope: 'self', timed: true, stacks: false, stats: { baseMultByType: { normal: { lit: 0.4 }, charged: { lit: 0.4 } } },
+        id: 'a1m', label: 'Varka A1 (1,4x)', src: 'p1', scope: 'self', timed: true, stacks: false, onlyLabels: STURM, stats: { baseMultByType: { normal: { lit: 0.4 }, charged: { lit: 0.4 }, skill: { lit: 0.4 } } },
         expect: 'will deal 140% of their original DMG',
-        note: 'Sturm und Drang com 2+ Anemo OU 2+ do mesmo elemento entre Pyro/Hydro/Electro/Cryo: Normal e Carregado causam 140% do dano original (+40% no dano base). Ligue a janela do modo; com as duas condições use "Varka A1 (2,2x)" no lugar. Pendente: Azure Devour e Four Winds\' Ascension são golpes de habilidade e o formato multiplica por tipo, não por rótulo.',
+        note: 'Sturm und Drang com 2+ Anemo OU 2+ do mesmo elemento entre Pyro/Hydro/Electro/Cryo: os Normais e Carregados do modo, o Azure Devour e o Four Winds\' Ascension causam 140% do dano original (+40% no dano base). Ligue a janela do modo; com as duas condições use "Varka A1 (2,2x)" no lugar.',
       },
       {
-        id: 'a1m2', label: 'Varka A1 (2,2x)', src: 'p1', scope: 'self', timed: true, stacks: false, stats: { baseMultByType: { normal: { lit: 0.8 }, charged: { lit: 0.8 } } },
+        id: 'a1m2', label: 'Varka A1 (2,2x)', src: 'p1', scope: 'self', timed: true, stacks: false, onlyLabels: STURM, stats: { baseMultByType: { normal: { lit: 0.8 }, charged: { lit: 0.8 }, skill: { lit: 0.8 } } },
         expect: 'the aforementioned effect will be increased to 220%',
-        note: 'Com 2+ Anemo E 2+ de outro elemento igual: Normal e Carregado causam 220% do dano original (+120% no dano base): soma +80% ao "Varka A1 (1,4x)" (40% + 80% = 120%), então ligue as duas janelas. Mesma pendência dos golpes de habilidade.',
+        note: 'Com 2+ Anemo E 2+ de outro elemento igual: os mesmos golpes causam 220% do dano original (+120% no dano base): soma +80% ao "Varka A1 (1,4x)" (40% + 80% = 120%), então ligue as duas janelas.',
       },
       {
-        id: 'a4', label: 'Varka A4', src: 'p2', scope: 'self', timed: true, stats: { byType: { normal: { p: 1, x: 4 }, charged: { p: 1, x: 4 } } },
+        id: 'a4', label: 'Varka A4', src: 'p2', scope: 'self', timed: true, onlyLabels: VARKA_A4, stats: { byType: { normal: { p: 1, x: 4 }, charged: { p: 1, x: 4 }, skill: { p: 1, x: 4 } } },
         expect: 'by 7.5% for 8s',
-        note: '+7,5% de DMG de Normal e Carregado por stack de Azure Fang\'s Oath (até 4, 8 s): ligue a janela e escolha os stacks. Pendente: o bônus vale também para Azure Devour e Four Winds\' Ascension (habilidade), que o formato não separa do Skill DMG.',
+        note: '+7,5% de DMG de Normal, Carregado, Azure Devour e Four Winds\' Ascension por stack de Azure Fang\'s Oath (até 4, 8 s): ligue a janela e escolha os stacks.',
       },
       {
         id: 'c6', label: 'Varka C6', src: 'const6', scope: 'self', timed: true, stats: { critDmg: { p: 1, x: 4 } }, stacks: { max: 4, of: 'a4', unit: "Azure Fang's Oath" },
@@ -139,8 +143,8 @@ export const LOTE: Lote = {
       const1: x('Pendente: 50% de chance de ricochete, sem valor de dano no texto além do próprio Meowball.'),
     },
     Varka: {
-      p1: x('Entram o DMG por ATK e os multiplicadores 1,4x e 2,2x (Normal e Carregado). Pendente: o elemento extra do time e os golpes de habilidade (Azure Devour, Four Winds\' Ascension).'),
-      p2: x('Entra o bônus de Normal e Carregado. Pendente: Azure Devour e Four Winds\' Ascension (habilidade).'),
+      p1: x('Entram o DMG por ATK e os multiplicadores 1,4x e 2,2x nos golpes do Sturm und Drang. Pendente: o elemento extra do time.'),
+      p2: null,
       const1: x('Pendente: o uso extra da habilidade especial e o Lyrical Libation (200% do dano original) dependem de multiplicar o dano de um golpe só.'),
     },
     Prune: {

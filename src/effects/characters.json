@@ -20636,6 +20636,16 @@
           ],
           "cast": true
         },
+        "onlyLabels": [
+          "Sturm und Drang 1-Hit DMG",
+          "Sturm und Drang 2-Hit DMG",
+          "Sturm und Drang 3-Hit DMG",
+          "Sturm und Drang 4-Hit DMG",
+          "Sturm und Drang 5-Hit DMG",
+          "Sturm und Drang Charged Attack DMG",
+          "Four Winds' Ascension DMG",
+          "Azure Devour DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -20650,7 +20660,8 @@
           "critDmgByType": {},
           "baseMultByType": {
             "normal": 0.4,
-            "charged": 0.4
+            "charged": 0.4,
+            "skill": 0.4
           },
           "defIgnore": 0,
           "atkFlat": 0,
@@ -20662,7 +20673,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "Sturm und Drang com 2+ Anemo OU 2+ do mesmo elemento entre Pyro/Hydro/Electro/Cryo: Normal e Carregado causam 140% do dano original (+40% no dano base). a janela nasce sozinha do modo; com as duas condições use \"Varka A1 (2,2x)\" no lugar. Pendente: Azure Devour e Four Winds' Ascension são golpes de habilidade e o formato multiplica por tipo, não por rótulo."
+        "note": "Sturm und Drang com 2+ Anemo OU 2+ do mesmo elemento entre Pyro/Hydro/Electro/Cryo: os Normais e Carregados do modo, o Azure Devour e o Four Winds' Ascension causam 140% do dano original (+40% no dano base). a janela nasce sozinha do modo; com as duas condições use \"Varka A1 (2,2x)\" no lugar."
       },
       {
         "id": "a1m2",
@@ -20677,6 +20688,16 @@
           ],
           "cast": true
         },
+        "onlyLabels": [
+          "Sturm und Drang 1-Hit DMG",
+          "Sturm und Drang 2-Hit DMG",
+          "Sturm und Drang 3-Hit DMG",
+          "Sturm und Drang 4-Hit DMG",
+          "Sturm und Drang 5-Hit DMG",
+          "Sturm und Drang Charged Attack DMG",
+          "Four Winds' Ascension DMG",
+          "Azure Devour DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -20691,7 +20712,8 @@
           "critDmgByType": {},
           "baseMultByType": {
             "normal": 0.8,
-            "charged": 0.8
+            "charged": 0.8,
+            "skill": 0.8
           },
           "defIgnore": 0,
           "atkFlat": 0,
@@ -20703,7 +20725,7 @@
           "reactionBonus": {}
         },
         "flat": [],
-        "note": "Com 2+ Anemo E 2+ de outro elemento igual: Normal e Carregado causam 220% do dano original (+120% no dano base): soma +80% ao \"Varka A1 (1,4x)\" (40% + 80% = 120%), então ligue as duas janelas. Mesma pendência dos golpes de habilidade."
+        "note": "Com 2+ Anemo E 2+ de outro elemento igual: os mesmos golpes causam 220% do dano original (+120% no dano base): soma +80% ao \"Varka A1 (1,4x)\" (40% + 80% = 120%), então ligue as duas janelas."
       },
       {
         "id": "a4",
@@ -20716,6 +20738,22 @@
           "on": [],
           "by": "team"
         },
+        "onlyLabels": [
+          "1-Hit DMG",
+          "2-Hit DMG",
+          "3-Hit DMG",
+          "4-Hit DMG",
+          "5-Hit DMG",
+          "Charged Attack DMG",
+          "Sturm und Drang 1-Hit DMG",
+          "Sturm und Drang 2-Hit DMG",
+          "Sturm und Drang 3-Hit DMG",
+          "Sturm und Drang 4-Hit DMG",
+          "Sturm und Drang 5-Hit DMG",
+          "Sturm und Drang Charged Attack DMG",
+          "Four Winds' Ascension DMG",
+          "Azure Devour DMG"
+        ],
         "stats": {
           "atkPct": 0,
           "dmgPct": 0,
@@ -20727,7 +20765,8 @@
           "defPct": 0,
           "dmgPctByType": {
             "normal": 0.3,
-            "charged": 0.3
+            "charged": 0.3,
+            "skill": 0.3
           },
           "critRateByType": {},
           "critDmgByType": {},
@@ -20745,7 +20784,7 @@
         "stacks": {
           "max": 4
         },
-        "note": "+7,5% de DMG de Normal e Carregado por stack de Azure Fang's Oath (até 4, 8 s): a janela nasce sozinha; escolha os stacks. Pendente: o bônus vale também para Azure Devour e Four Winds' Ascension (habilidade), que o formato não separa do Skill DMG."
+        "note": "+7,5% de DMG de Normal, Carregado, Azure Devour e Four Winds' Ascension por stack de Azure Fang's Oath (até 4, 8 s): a janela nasce sozinha; escolha os stacks."
       },
       {
         "id": "c6",
@@ -20933,12 +20972,7 @@
       {
         "src": "p1",
         "kind": "partial",
-        "note": "Entram o DMG por ATK e os multiplicadores 1,4x e 2,2x (Normal e Carregado). Pendente: o elemento extra do time e os golpes de habilidade (Azure Devour, Four Winds' Ascension)."
-      },
-      {
-        "src": "p2",
-        "kind": "partial",
-        "note": "Entra o bônus de Normal e Carregado. Pendente: Azure Devour e Four Winds' Ascension (habilidade)."
+        "note": "Entram o DMG por ATK e os multiplicadores 1,4x e 2,2x nos golpes do Sturm und Drang. Pendente: o elemento extra do time."
       }
     ],
     "infos": [],
@@ -24419,7 +24453,7 @@
       {
         "src": "p2",
         "kind": "partial",
-        "note": "Pendente: o texto só dá o número de stacks (25 de Lead Vocal, 10 de Chorus); como esses efeitos agem não está na descrição (só os params 40000, 260/140, 6500/3500), então não entram. Os dados de dano fixo antigos em flatDamage.json são da planilha e valem só para os alvos dela (Skirk, Furina, Escoffier)."
+        "note": "Os 25 acúmulos de Lead Vocal (em campo) e 10 de Chorus (fora de campo) estão no dano fixo: Hydro e Cryo e, nos golpes do kit, Redemoinho Estelar. Simplificação: os acúmulos do Redemoinho Estelar são contados à parte."
       },
       {
         "src": "p1",

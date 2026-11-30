@@ -285,12 +285,14 @@ function reactionAction(i: ReactionActionInput): { element: ElementOrPhysical; b
   const r = hit.reaction;
   const critRate = info.canCrit ? rb(`${r}CritRate`) : 0;
   const critDmg = info.canCrit ? rb(`${r}CritDmg`) : 0;
+  // `swirlHydro`/`swirlCryo`: bônus que o texto dá só ao Redemoinho daquele elemento.
+  const dmgBonus = rb(r) + (r === 'swirl' ? rb(`swirl${hit.element ?? 'Pyro'}`) : 0);
   const t = computeTransformative({
     reaction: r, characterLevel: i.characterLevel, em: i.stats.em, enemy: i.enemy, critMode: 'hit',
-    bonuses: { dmgBonus: rb(r), flatDamage: rb(`${r}Flat`) },
+    bonuses: { dmgBonus, flatDamage: rb(`${r}Flat`) },
     ...(r === 'swirl' ? { swirl: swirlOptions(hit.element ?? 'Pyro', i.reaction, i.stats), ampCoefficient: i.ampCoefficient } : {}),
   });
-  const plain = r === 'swirl' && i.reaction && i.reaction !== 'none' ? computeTransformative({ reaction: r, characterLevel: i.characterLevel, em: i.stats.em, enemy: i.enemy, critMode: 'hit', bonuses: { dmgBonus: rb(r), flatDamage: rb(`${r}Flat`) }, swirl: { element: hit.element ?? 'Pyro' } }) : t;
+  const plain = r === 'swirl' && i.reaction && i.reaction !== 'none' ? computeTransformative({ reaction: r, characterLevel: i.characterLevel, em: i.stats.em, enemy: i.enemy, critMode: 'hit', bonuses: { dmgBonus, flatDamage: rb(`${r}Flat`) }, swirl: { element: hit.element ?? 'Pyro' } }) : t;
   const element: ElementOrPhysical = r === 'swirl' ? hit.element ?? 'Pyro' : info.resist;
   const baseTotal = t.base * i.executions;
   return {

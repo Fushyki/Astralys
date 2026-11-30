@@ -25,9 +25,9 @@ const buffs: Record<string, BuffCuration[]> = {
   Mona: [
     {
       id: 'c1', label: 'Mona C1 (reações)', src: 'const1', scope: 'team', timed: true,
-      stats: { reactionBonus: { electrocharged: { p: 0 }, lunarcharged: { p: 1 }, lunarcrystallize: { lit: 0.15 } }, vaporizeBonus: { lit: 0.15 } },
+      stats: { reactionBonus: { electrocharged: { p: 0 }, lunarcharged: { p: 1 }, lunarcrystallize: { lit: 0.15 }, swirlHydro: { p: 3 } }, vaporizeBonus: { lit: 0.15 } },
       expect: 'Electro-Charged DMG increases by 15%, Lunar-Charged DMG increases by 15%, Vaporize DMG increases by 15%',
-      note: '+15% de Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar por 8 s depois que um aliado acerta inimigo com Presságio: ligue a janela. Pendente: Redemoinho Hydro (o bônus de Redemoinho do motor vale para todo elemento) não entra; o reforço para 160% quando quem aciona está fora de campo também não.',
+      note: '+15% de Vaporizar, Eletrocarregado, Lunar-Carregado, Lunar-Cristalizar e Redemoinho Hydro por 8 s depois que um aliado acerta inimigo com Presságio: ligue a janela. Pendente: o reforço para 160% quando quem aciona está fora de campo.',
     },
     {
       id: 'c4', label: 'Mona C4', src: 'const4', scope: 'team', timed: true, stats: { critRate: { p: 1 } },

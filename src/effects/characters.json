@@ -9223,11 +9223,12 @@
           "reactionBonus": {
             "superconduct": 0.5,
             "stellarconduct": 0.5,
-            "stellarswirl": 0.5
+            "stellarswirl": 0.5,
+            "swirlCryo": 0.5
           }
         },
         "flat": [],
-        "note": "Radiance: Stellar Glimmer, enquanto o Herald of Frost está em campo: +50% de DMG de Supercondutor, Estelar-Conduct e Redemoinho Estelar para a equipe (janela). O +50% do Redemoinho de Cryo comum NÃO entra (o formato não separa o elemento do Redemoinho)."
+        "note": "Radiance: Stellar Glimmer, enquanto o Herald of Frost está em campo: +50% de DMG de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo para a equipe (janela)."
       },
       {
         "id": "c2atk",
@@ -9310,7 +9311,7 @@
       {
         "src": "p4",
         "kind": "partial",
-        "note": "Entra o +50% de Supercondutor, Estelar-Conduct e Redemoinho Estelar (Radiance, janela). Pendente: o +50% do Redemoinho Cryo comum (o formato não separa o elemento). A recarga do Herald of Frost (15 s) é informativa."
+        "note": "Entra o +50% de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo (Radiance, janela). A recarga do Herald of Frost (15 s) é informativa."
       },
       {
         "src": "const2",
@@ -9653,11 +9654,12 @@
           "reactionBonus": {
             "superconduct": 0.4,
             "stellarconduct": 0.4,
-            "stellarswirl": 0.4
+            "stellarswirl": 0.4,
+            "swirlCryo": 0.4
           }
         },
         "flat": [],
-        "note": "Radiance: Stellar Glimmer, dentro do Signature Mix: +40% de DMG de Supercondutor, Estelar-Conduct e Redemoinho Estelar (janela). O +40% do Redemoinho de Cryo comum NÃO entra (o formato não separa o elemento do Redemoinho)."
+        "note": "Radiance: Stellar Glimmer, dentro do Signature Mix: +40% de DMG de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo (janela)."
       }
     ],
     "notes": [
@@ -9694,7 +9696,7 @@
       {
         "src": "const6",
         "kind": "partial",
-        "note": "Entram +200 de Maestria acima de 50% de HP (janela), +25% do HP máximo dela e +40% das reações Estelares (Radiance, janela). A cura recebida +30% é informativa. Pendente: +40% do Redemoinho Cryo comum."
+        "note": "Entram +200 de Maestria acima de 50% de HP (janela), +25% do HP máximo dela e +40% das reações Estelares e do Redemoinho Cryo (Radiance, janela). A cura recebida +30% é informativa."
       }
     ],
     "infos": [
@@ -9958,12 +9960,13 @@
           "reactionBonus": {
             "electrocharged": 0.15,
             "lunarcharged": 0.15,
-            "lunarcrystallize": 0.15
+            "lunarcrystallize": 0.15,
+            "swirlHydro": 0.15
           },
           "vaporizeBonus": 0.15
         },
         "flat": [],
-        "note": "+15% de Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar por 8 s depois que um aliado acerta inimigo com Presságio: a janela nasce sozinha. Pendente: Redemoinho Hydro (o bônus de Redemoinho do motor vale para todo elemento) não entra; o reforço para 160% quando quem aciona está fora de campo também não."
+        "note": "+15% de Vaporizar, Eletrocarregado, Lunar-Carregado, Lunar-Cristalizar e Redemoinho Hydro por 8 s depois que um aliado acerta inimigo com Presságio: a janela nasce sozinha. Pendente: o reforço para 160% quando quem aciona está fora de campo."
       },
       {
         "id": "c4",
@@ -10271,7 +10274,7 @@
       {
         "src": "const1",
         "kind": "partial",
-        "note": "Entram Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar +15% (janela). Pendente: o Redemoinho Hydro e o reforço para 160% fora de campo."
+        "note": "Entram Vaporizar, Eletrocarregado, Lunar-Carregado, Lunar-Cristalizar e Redemoinho Hydro +15% (janela). Pendente: o reforço para 160% fora de campo."
       },
       {
         "src": "const6",

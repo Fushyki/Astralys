@@ -22,9 +22,9 @@ const buffs: Record<string, BuffCuration[]> = {
   Qiqi: [
     {
       id: 'a4rad', label: 'Qiqi A4 (Radiance)', src: 'p4', scope: 'team', timed: true,
-      stats: { reactionBonus: { superconduct: { p: 1 }, stellarconduct: { p: 1 }, stellarswirl: { p: 1 } } },
+      stats: { reactionBonus: { superconduct: { p: 1 }, stellarconduct: { p: 1 }, stellarswirl: { p: 1 }, swirlCryo: { p: 1 } } },
       expect: 'Superconduct and Stellar-Conduct reaction DMG is increased by 50%',
-      note: 'Radiance: Stellar Glimmer, enquanto o Herald of Frost está em campo: +50% de DMG de Supercondutor, Estelar-Conduct e Redemoinho Estelar para a equipe (janela). O +50% do Redemoinho de Cryo comum NÃO entra (o formato não separa o elemento do Redemoinho).',
+      note: 'Radiance: Stellar Glimmer, enquanto o Herald of Frost está em campo: +50% de DMG de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo para a equipe (janela).',
     },
     {
       id: 'c2atk', label: 'Qiqi C2 (Radiance: ATK)', src: 'const2', scope: 'self', timed: true, stats: { atkPct: { p: 0 } },
@@ -71,9 +71,9 @@ const buffs: Record<string, BuffCuration[]> = {
     },
     {
       id: 'c6rad', label: 'Diona C6 (Radiance)', src: 'const6', scope: 'team', timed: true,
-      stats: { reactionBonus: { superconduct: { p: 3 }, stellarconduct: { p: 3 }, stellarswirl: { p: 3 } } },
+      stats: { reactionBonus: { superconduct: { p: 3 }, stellarconduct: { p: 3 }, stellarswirl: { p: 3 }, swirlCryo: { p: 3 } } },
       expect: 'Superconduct, Stellar-Conduct reaction DMG increased by 40%',
-      note: 'Radiance: Stellar Glimmer, dentro do Signature Mix: +40% de DMG de Supercondutor, Estelar-Conduct e Redemoinho Estelar (janela). O +40% do Redemoinho de Cryo comum NÃO entra (o formato não separa o elemento do Redemoinho).',
+      note: 'Radiance: Stellar Glimmer, dentro do Signature Mix: +40% de DMG de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo (janela).',
     },
   ],
 };
@@ -100,7 +100,7 @@ const notes: Record<string, Partial<Record<Src, NoteCuration | null>>> = {
     const6: x('Pendente: o texto não diz quantos acertos cada icicle dá; entra o Skill DMG do Supremo por execução e o icicle extra você soma como execução a mais. A energia (15) é só informativa.'),
   },
   Qiqi: {
-    p4: x('Entra o +50% de Supercondutor, Estelar-Conduct e Redemoinho Estelar (Radiance, janela). Pendente: o +50% do Redemoinho Cryo comum (o formato não separa o elemento). A recarga do Herald of Frost (15 s) é informativa.'),
+    p4: x('Entra o +50% de Supercondutor, Estelar-Conduct, Redemoinho Estelar e Redemoinho Cryo (Radiance, janela). A recarga do Herald of Frost (15 s) é informativa.'),
     const2: x('Entram +15% de Normal/Carregado contra Cryo (assumido sempre) e, no Radiance, +50% de ATK (janela).'),
     const6: x('Entram os +600% do ATK da Qiqi nas reações Estelares do personagem em campo (janela). Reviver e 50% de HP são informativos; o limite de 4 stacks e os 12 s você controla pela janela.'),
   },
@@ -111,7 +111,7 @@ const notes: Record<string, Partial<Record<Src, NoteCuration | null>>> = {
   Diona: {
     p4: x('Entram os 3 Icy Paws extras (golpe extra). Não entram o estado Radiance de Polestar Field e de 8 s depois de um Redemoinho Estelar: dependem do time.'),
     const2: x('Entra +15% de DMG da habilidade (sempre). A absorção do escudo e o escudo extra são informativos.'),
-    const6: x('Entram +200 de Maestria acima de 50% de HP (janela), +25% do HP máximo dela e +40% das reações Estelares (Radiance, janela). A cura recebida +30% é informativa. Pendente: +40% do Redemoinho Cryo comum.'),
+    const6: x('Entram +200 de Maestria acima de 50% de HP (janela), +25% do HP máximo dela e +40% das reações Estelares e do Redemoinho Cryo (Radiance, janela). A cura recebida +30% é informativa.'),
   },
 };
 

@@ -55,3 +55,20 @@ describe("bônus de um golpe só (#104)", () => {
     expect(crit("Neuvillette", 2, "normal", "Charged Attack DMG", tag)).toBeCloseTo(crit("Neuvillette", 2, "normal", "Charged Attack DMG"), 9);
   });
 });
+
+describe('Redemoinho por elemento na rotação (#105)', () => {
+  const swirl = (element: string, tags: string[]) => {
+    const p = {
+      ...sampleProject(), compat: 'none', elementMode: 'personagem', members: [{ ...defaultMember('Qiqi', game), constellation: 0 }],
+      actions: [{ id: 'a0', member: 0, move: { character: 'Qiqi', talent: 'reaction', label: `swirl:${element}`, variant: 0 }, executions: 1, reaction: 'none', activeTags: tags, tagSource: 'manual', dmgAdjust: 0, time: 0 }],
+      buffWindows: [], disabled: [],
+    };
+    const r = resolveProject(semAuto(p as never, game, effects), game, effects);
+    return evaluateRotation({ members: r.team.members, assembly: assembleTeam(r.team), config: r.team.config, rolls: r.team.members.map(() => minimumRolls(2)), flatEffects: r.flatEffects }, r.actions).actions[0].avg;
+  };
+  it('Qiqi A4: Redemoinho Cryo sobe, Pyro não', () => {
+    const tag = ['label:Qiqi A4 (Radiance)'];
+    expect(swirl('Cryo', tag)).toBeGreaterThan(swirl('Cryo', []));
+    expect(swirl('Pyro', tag)).toBeCloseTo(swirl('Pyro', []), 6);
+  });
+});

@@ -59,7 +59,7 @@ export const KIT_INFUSIONS: Record<string, { element: ElementOrPhysical; when: s
 /** Golpes cujo elemento foge da regra geral (casados pelo rótulo em inglês). Fonte: fichas do Genshin Optimizer (docs/VARREDURA_GO.md). */
 const MOVE_ELEMENT: Record<string, [RegExp, ElementOrPhysical]> = {
   Eula: [/Lightfall Sword|DMG Per Stack/, 'Physical'],
-  Freminet: [/Level 4 Shattering/, 'Physical'],
+  Freminet: [/Level 4 Shattering|\(Physical\)$/, 'Physical'],
   Ganyu: [/Charge Level 1/, 'Cryo'],
   Lyney: [/Charge Level 1/, 'Pyro'],
   Sethos: [/Charge Level 1/, 'Electro'],

@@ -84,7 +84,7 @@ interface Talents { character: { name?: string } | string; passives: unknown; co
 const talents = read<Talents[]>('src/data/generated/talents.json');
 /** Mantissa: tira as potências de 10 (coeficiente por ponto de stat, ex.: 0,1% por 1000 de HP = 0,000001). */
 const mantissa = (v: number) => Number((Math.abs(v) / 10 ** Math.floor(Math.log10(Math.abs(v)))).toPrecision(9));
-const SCALED = /(perPoint|capPerHit)$/;
+const SCALED = /(perPoint|capPerHit|flat\[\d+\]\.threshold)$/;
 
 /**
  * Personagens: cada número dos buffs tem que existir no texto das passivas, constelações ou kit do personagem

@@ -63,6 +63,8 @@ export interface TeamInput {
   config: GlobalConfig;
   /** Ids de fontes/buffs que o usuário desligou (ver `AssembleOptions.disabled`). */
   disabled?: string[];
+  /** Acúmulos de Estrela Polar (0 a 12). Presente = o time tem as faixas de reação (Supercondutor e Estrela Polar); ausente no modo planilha. */
+  polestarStacks?: number;
 }
 
 export interface AssembleOptions {
@@ -134,15 +136,52 @@ export function resonanceEffects(members: MemberInput[]): ResonanceEffect[] {
   if (count('Cryo') >= 2) {
     out.push({ element: 'Cryo', label: 'Ressonância Cryo (+15% de Taxa Crítica)', delta: { critRate: 0.15 }, note: '+15% de Taxa Crítica contra inimigos sob Cryo ou congelados (assumido sempre ativo).' });
   }
-  if (count('Dendro') >= 2) out.push({ element: 'Dendro', label: 'Ressonância Dendro (+50 de Maestria)', delta: { em: 50 }, note: '+50 de Maestria. Os +30 e +20 depois de reações NÃO entram.' });
+  if (count('Dendro') >= 2) out.push({ element: 'Dendro', label: 'Ressonância Dendro (+50 de Maestria)', delta: { em: 50 }, note: '+50 de Maestria. Os +30 e +20 depois de reações são faixas na linha do tempo.' });
   if (count('Geo') >= 2) {
-    out.push({ element: 'Geo', label: 'Ressonância Geo (-20% de RES Geo)', delta: {}, resShred: { value: 0.2, element: 'Geo' }, note: '-20% de RES Geo do inimigo (assumido sempre ativo). O +15% de DMG com escudo NÃO entra.' });
+    out.push({ element: 'Geo', label: 'Ressonância Geo (-20% de RES Geo)', delta: {}, resShred: { value: 0.2, element: 'Geo' }, note: '-20% de RES Geo do inimigo (assumido sempre ativo). O +15% de DMG com escudo é uma faixa na linha do tempo.' });
   }
   return out;
 }
 
 export function pyroResonanceAtkPct(members: MemberInput[]): number {
   return members.length >= RESONANCE_TEAM_SIZE && members.filter((m) => m.character.element === 'Pyro').length >= 2 ? 0.25 : 0;
+}
+
+/** Estrela Polar por acúmulo (0 a 12): multiplicador da Condução Estelar e DMG Cryo/Electro (Genshin Optimizer, `libs/gi/sheets/src/Reaction.tsx`, MIT). */
+export const POLESTAR_CONDUCT_MULT = [0, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1];
+export const POLESTAR_DMG = [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4];
+
+/** Faixa do Campo da Estrela Polar na linha do tempo (a que tem os acúmulos para escolher). */
+export const POLESTAR_TAG = 'label:Campo da Estrela Polar';
+
+/**
+ * Efeitos de reação que valem para o time, só com Cryo ou Electro (como no Genshin Optimizer). São faixas na linha do tempo
+ * sem janela automática: nada muda até o usuário colocar a janela.
+ */
+export function reactionBuffs(members: MemberInput[], polestarStacks: number): TeamBuff[] {
+  if (!members.some((m) => m.character.element === 'Cryo' || m.character.element === 'Electro')) return [];
+  const n = Math.min(12, Math.max(0, Math.round(polestarStacks)));
+  return [
+    { id: 'reaction-superconduct', tag: labelTag('Supercondutor'), targets: 'all', delta: { resShred: { Physical: 0.4 } }, description: 'Supercondutor: -40% de RES Física do inimigo', duration: 12, manual: true },
+    {
+      id: 'reaction-polestar', tag: POLESTAR_TAG, targets: 'all',
+      delta: { dmgByElement: { Cryo: POLESTAR_DMG[n], Electro: POLESTAR_DMG[n] }, reactionBonus: { stellarconductMult: POLESTAR_CONDUCT_MULT[n] } },
+      description: `Campo da Estrela Polar (${n} acúmulo${n === 1 ? '' : 's'}): DMG Cryo e Electro e multiplicador da Condução Estelar`, duration: 4, manual: true,
+    },
+  ];
+}
+
+/** Partes das ressonâncias que dependem de condição (Genshin Optimizer, `Resonance.tsx`): faixas ligadas à mão, como as de reação. */
+export function resonanceBuffs(members: MemberInput[]): (TeamBuff & { resonance: Element })[] {
+  const active = new Set(resonanceEffects(members).map((r) => r.element));
+  const extra = (resonance: Element, id: string, label: string, delta: StatDelta, description: string) => ({ resonance, id, tag: labelTag(label), targets: 'all' as const, delta, description, manual: true as const });
+  return [
+    ...(active.has('Geo') ? [extra('Geo', 'resonance-geo-shield', 'Ressonância Geo: com escudo', { dmgBonus: 0.15 }, 'Ressonância Geo: +15% de DMG de quem está protegido por escudo')] : []),
+    ...(active.has('Dendro') ? [
+      extra('Dendro', 'resonance-dendro-30', 'Ressonância Dendro: +30', { em: 30 }, 'Ressonância Dendro: +30 de Maestria depois de Queimadura, Intensificar ou Florescer'),
+      extra('Dendro', 'resonance-dendro-20', 'Ressonância Dendro: +20', { em: 20 }, 'Ressonância Dendro: +20 de Maestria depois de Propagar, Espalhar, Hiperflorescer ou Brotar'),
+    ] : []),
+  ];
 }
 
 /** Quem recebe um buff `pickReceiver`: os escolhidos que estão no time; sem escolha (ou se saíram todos), o 1º que não é o dono. */
@@ -285,6 +324,12 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
     });
   });
 
+  // 3b) Reações de time
+  if (input.polestarStacks !== undefined) {
+    for (const b of reactionBuffs(members, input.polestarStacks)) if (!off(b.id)) addBuff(b);
+    for (const { resonance, ...b } of resonanceBuffs(members)) if (!off(b.id) && !off(`resonance-${resonance.toLowerCase()}`)) addBuff(b);
+  }
+
   // 4) ATK de referência (rolls mínimos, todas as etiquetas ativas, sem ATK fixo de time)
   const minRolls = minimumRolls(config.minRollsPerSubstat);
   const referenceAtk = members.map((m, i) => {
@@ -326,7 +371,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       const srcBase = members[srcIndex].character.baseAtk + members[srcIndex].weapon.baseAtk;
       const partyEnergy = members.reduce((sum, x) => sum + (x.character.burst.energyCost ?? 0), 0);
       const own = c.ownOnly && c.source !== 'highestEm' ? finalStats(members[srcIndex], statics[srcIndex], options.rolls?.[srcIndex] ?? minRolls, zeroBlock(), 0) : s;
-      const stat = { atk: own.atk, baseAtk: srcBase, hp: s.hp, def: s.def, em: s.em, er: s.er, partyEnergy }[c.from];
+      const stat = { atk: own.atk, baseAtk: srcBase, hp: s.hp, def: s.def, em: s.em, er: s.er, critRate: s.critRate, partyEnergy }[c.from];
       const raw = (c.perPoint ?? 0) * Math.max(0, stat - (c.threshold ?? 0));
       const caps = [c.cap, c.capBaseAtk !== undefined ? c.capBaseAtk * srcBase : undefined].filter((x): x is number => x !== undefined);
       const value = caps.length ? Math.min(raw, ...caps) : raw;

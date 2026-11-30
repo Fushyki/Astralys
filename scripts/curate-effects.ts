@@ -672,13 +672,14 @@ function buildCharacters(): CharacterEffect[] {
                 ...(s.normalEle !== undefined ? { normalEleDmg: v(s.normalEle) } : {}),
                 reactionBonus: Object.fromEntries(Object.entries(s.reactionBonus ?? {}).map(([k, x]) => [k, v(x)])),
                 ...(s.vaporizeBonus !== undefined ? { vaporizeBonus: v(s.vaporizeBonus) } : {}),
+                ...(s.meltBonus !== undefined ? { meltBonus: v(s.meltBonus) } : {}),
               },
             }
           : {}),
         ...(b.flat
           ? {
               flat: b.flat.map((f) => ({
-                name: f.name, sourceStat: f.sourceStat, perPoint: v(f.perPoint), ...(f.cap !== undefined ? { capPerHit: v(f.cap) } : {}),
+                name: f.name, sourceStat: f.sourceStat, perPoint: v(f.perPoint), ...(f.threshold !== undefined ? { threshold: v(f.threshold) } : {}), ...(f.cap !== undefined ? { capPerHit: v(f.cap) } : {}),
                 hitTypes: f.hitTypes, ...(f.labels ? { labels: f.labels } : {}), ...(f.stacks !== undefined ? { stacks: f.stacks } : {}),
                 ...(f.targets ? { targets: f.targets } : {}), ...(f.elements ? { elements: f.elements } : {}), ...(f.decay ? { decay: f.decay } : {}),
                 ...(f.reaction ? { reaction: f.reaction } : {}), ...(f.pool ? { pool: f.pool } : {}), ...(f.extra ? { extra: f.extra } : {}), ...(f.afterBurst ? { afterBurst: f.afterBurst } : {}), ...(f.field ? { field: f.field } : {}),
@@ -745,7 +746,13 @@ function buildCharacters(): CharacterEffect[] {
       if (p.of) {
         const orig = moves.find((m) => m.character === name && m.talent === p.of!.talent && m.label === p.of!.label && m.variant === (p.of!.variant ?? 0));
         if (!orig) errors.push(`${name} ${p.id}: o golpe "${p.of.label}" (${p.of.talent}) não existe no Lunaris`);
-        of = { talent: p.of.talent, label: p.of.label, variant: p.of.variant ?? 0, fraction: valueOf(p.of.fraction, node.params, `${name} ${p.id}`) };
+        let levels: number[] | undefined;
+        if (p.of.levelKey) {
+          const row = raw.skills?.[SKILL_KEY[p.of.talent]]?.multipliers?.[p.of.levelKey];
+          if (!row || row.length !== 15) errors.push(`${name} ${p.id}: a linha "${p.of.levelKey}" não existe ou não tem 15 níveis`);
+          else levels = row.map(percentOf);
+        }
+        of = { talent: p.of.talent, label: p.of.label, variant: p.of.variant ?? 0, fraction: valueOf(p.of.fraction, node.params, `${name} ${p.id}`), ...(levels ? { levels } : {}) };
       }
       return ProcSchema.parse({
         id: p.id, label: p.label, scale, src: p.src, minConstellation: isConst ? Number(p.src.slice(5)) : 0,

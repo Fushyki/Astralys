@@ -78,8 +78,9 @@ const BuffStatsSchema = z.object({
   normalEleDmg: z.number().optional(),
   /** Bônus de dano de reação (ex.: "+40% de Florescer"), por reação. Derreter/Vaporizar ficam nos campos próprios dos sets. */
   reactionBonus: z.record(ReactionBonusKeySchema, z.number()).default({}),
-  /** Bônus de dano de Vaporizar, em fração (ex.: Mona C1). */
+  /** Bônus de dano de Vaporizar e de Derreter, em fração (ex.: Mona C1, Durin A1). */
   vaporizeBonus: z.number().optional(),
+  meltBonus: z.number().optional(),
 });
 export type BuffStats = z.infer<typeof BuffStatsSchema>;
 
@@ -116,7 +117,7 @@ export const ProcSchema = z.object({
    * Golpe que é uma fração do dano de outro golpe do kit (ex.: Amber C1, segunda flecha = 20% da primeira): a escala é
    * `fraction` × a escala daquele golpe no nível de talento do dono. Sem `hitType`, herda o tipo do golpe original.
    */
-  of: z.object({ talent: z.enum(['normal', 'skill', 'burst']), label: z.string().min(1), variant: z.number().int().min(0).default(0), fraction: z.number().positive() }).optional(),
+  of: z.object({ talent: z.enum(['normal', 'skill', 'burst']), label: z.string().min(1), variant: z.number().int().min(0).default(0), fraction: z.number().positive(), /** Fração que muda com o nível do talento (Windsunder Arrow do Venti). */ levels: z.array(z.number().positive()).length(15).optional() }).optional(),
   note: z.string().optional(),
 });
 export type Proc = z.infer<typeof ProcSchema>;
@@ -168,7 +169,7 @@ export type ConvertTarget = z.infer<typeof ConvertTargetSchema>;
 export const BuffConvertSchema = z.object({
   /** 'baseAtk' = ATK base do personagem + arma (ex.: ATK que a Kujou Sara dá). */
   /** 'partyEnergy' = soma da energia do Supremo de todos os membros (ex.: Mouun's Moon). */
-  from: z.enum(['atk', 'baseAtk', 'hp', 'def', 'em', 'er', 'partyEnergy']),
+  from: z.enum(['atk', 'baseAtk', 'hp', 'def', 'em', 'er', 'critRate', 'partyEnergy']),
   source: z.enum(['self', 'highestEm']).default('self'),
   perPoint: z.number(),
   threshold: z.number().default(0),
@@ -306,6 +307,8 @@ export const WeaponFlatSchema = z.object({
   /** 'BaseATK' = ATK base do dono (personagem + arma; ex.: Faruzan A4). */
   sourceStat: z.enum(['ATK', 'HP', 'DEF', 'EM', 'BaseATK']),
   perPoint: z.number(),
+  /** Só conta o stat acima disto (ex.: Sigewinne A1, HP acima de 30.000). */
+  threshold: z.number().optional(),
   capPerHit: z.number().optional(),
   hitTypes: z.array(HitTypeSchema).default([]),
   /** Só estes golpes, pelo rótulo do Lunaris (ex.: "Frostfall Storm DMG"); vazio = qualquer golpe do tipo. */

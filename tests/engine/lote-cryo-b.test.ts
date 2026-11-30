@@ -57,8 +57,8 @@ describe('Rosaria: A1, C1 e C6 viram janelas; A4 sai (pendente)', () => {
     expect(off.stats.resShred.Physical ?? 0).toBe(0);
     expect(on.stats.resShred.Physical).toBeCloseTo(0.2, 9);
   });
-  it('o A4 antigo (teto assumido) foi removido', () => {
-    expect(buffOf('Rosaria', 'a4')).toBeUndefined();
+  it('o A4 não assume mais o teto: converte a Taxa Crítica dela e só vai aos outros', () => {
+    expect(buffOf('Rosaria', 'a4')).toMatchObject({ scope: 'others', convert: { from: 'critRate', perPoint: 0.15, cap: 0.15 } });
   });
 });
 

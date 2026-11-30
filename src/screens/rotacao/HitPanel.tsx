@@ -16,7 +16,13 @@ import { PoolExtra } from '../personagem/PoolExtra';
 import { Num, Sel, Seg, dec } from './ui';
 
 const REACTIONS: ActionRef['reaction'][] = ['none', 'melt', 'vaporize', 'spread', 'aggravate'];
-const REACTION_OPTIONS = REACTIONS.map((r) => ({ value: r, label: r === 'none' ? 'Sem reação' : REACTION_LABEL[r] }));
+const optionsOf = (list: ActionRef['reaction'][]) => list.map((r) => ({ value: r, label: r === 'none' ? 'Sem reação' : REACTION_LABEL[r] }));
+/** Reações que o golpe aceita. Na ação de reação, só o Redemoinho reage de novo, conforme o elemento espalhado. */
+function reactionsOf(move: ActionRef['move']): ActionRef['reaction'][] {
+  if (move.talent !== 'reaction') return REACTIONS;
+  const by: Record<string, ActionRef['reaction'][]> = { 'swirl:Pyro': ['vaporize', 'melt'], 'swirl:Hydro': ['vaporize'], 'swirl:Cryo': ['melt'], 'swirl:Electro': ['aggravate'] };
+  return ['none', ...(by[move.label] ?? [])];
+}
 const ELEMENTS = ['', 'Physical', 'Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'] as const;
 const ELEMENT_LABEL: Record<(typeof ELEMENTS)[number], string> = { '': 'Padrão', Physical: 'Físico', Pyro: 'Pyro', Hydro: 'Hydro', Anemo: 'Anemo', Electro: 'Electro', Dendro: 'Dendro', Cryo: 'Cryo', Geo: 'Geo' };
 const EVERY_N = [1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: `1 de ${n}` }));
@@ -45,6 +51,8 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
   const project = v.project;
   const result = v.bundle.optimization.result.actions.find((r) => r.action.id === action.id);
   const effect = v.resolved.team.members[action.member]?.characterEffect;
+  const reactions = reactionsOf(action.move);
+  const reactionOptions = optionsOf(reactions);
   const procs = memberProcs(v.resolved.team.members[action.member], v.data.game.moves);
   const special = specialOfMoveRef(action.move, specialOfMove(action.move, action.move.variant, effect), procs);
   const name = (action.displayName ?? action.move.label).replace(`${action.move.character} - `, '');
@@ -214,7 +222,7 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
           {pointsSection}
           <div className="rt-two">
             <Num label="Hits por vez" value={hitsEach} digits={0} onCommit={(n) => setAll({ executions: Math.max(1, Math.round(n)) })} min={1} />
-            <Sel label="Reação" value={action.reaction} options={REACTION_OPTIONS} onChange={(r) => setAll({ reaction: r })} />
+            <Sel label="Reação" value={action.reaction} options={reactionOptions} onChange={(r) => setAll({ reaction: r })} />
           </div>
           <div className="rt-exec">
             <div className="eh">
@@ -222,7 +230,7 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
               <span className="num" data-testid="chain-total" title="Soma do dano médio de todas as execuções">{formatInt(chainTotal)} · {formatPercent(total > 0 ? chainTotal / total : 0)} do time</span>
               <span style={{ fontSize: 'var(--fs-1)', color: '#a7b0d6' }}>Reação em</span>
               <span style={{ width: 84 }}>
-                <Sel className="sm" ariaLabel="Reação em 1 de N" value={everyN} options={EVERY_N} onChange={(n) => { setEveryN(n); if (chainId) st().reactionEveryN(chainId, Number(n), action.reaction === 'none' ? 'melt' : action.reaction); }} />
+                <Sel className="sm" ariaLabel="Reação em 1 de N" value={everyN} options={EVERY_N} onChange={(n) => { setEveryN(n); if (chainId) st().reactionEveryN(chainId, Number(n), action.reaction === 'none' ? reactions[1] ?? 'none' : action.reaction); }} />
               </span>
             </div>
             {execs.map((e) => {
@@ -239,7 +247,7 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
                     onClick={() => st().select(e.id)}
                   />
                   <Num ariaLabel={`Instante da execução ${dec(e.time, 1)} s`} className="sm" value={e.time} unit="s" onCommit={(t) => st().moveAction(e.id, t)} min={0} />
-                  <Sel className="sm" ariaLabel="Reação desta execução" value={e.reaction} options={REACTION_OPTIONS} onChange={(r) => update(e.id, { reaction: r })} />
+                  <Sel className="sm" ariaLabel="Reação desta execução" value={e.reaction} options={reactionOptions} onChange={(r) => update(e.id, { reaction: r })} />
                   <span className="num dmg" title="Dano médio desta execução">{formatHits(execAvg(e.id), v.bundle.optimization.result.actions.find((r) => r.action.id === e.id)?.hitShare)}</span>
                   <button type="button" className="rt-ico sm" aria-label="Remover esta execução" onClick={() => st().removeAction(e.id)}><TrashX /></button>
                 </div>
@@ -261,7 +269,7 @@ function HitBody({ v, action, color }: { v: ProjectView; action: ActionRef; colo
           <div className="rt-three">
             <Num label="Instante" value={action.time} unit="s" onCommit={(t) => update(action.id, { time: t })} min={0} />
             <Num label={teamReaction ? 'Procs' : 'Hits'} value={action.executions} digits={0} onCommit={(n) => update(action.id, { executions: Math.max(1, Math.round(n)) })} min={1} />
-            <Sel label="Reação" value={action.reaction} options={REACTION_OPTIONS} onChange={(r) => update(action.id, { reaction: r })} />
+            <Sel label="Reação" value={action.reaction} options={reactionOptions} onChange={(r) => update(action.id, { reaction: r })} />
           </div>
           {contribSection}
           {pointsSection}

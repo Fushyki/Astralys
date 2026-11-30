@@ -236,6 +236,8 @@ export const RotationProjectSchema = z
     autoOff: z.array(z.string()).default([]),
     /** Golpes contínuos: intervalo e fim com que cada grupo (`ActionRef.chainId`) foi criado. */
     chains: z.record(z.object({ every: z.number().positive(), until: z.number().min(0) })).default({}),
+    /** Acúmulos de Estrela Polar (0 a 12) da faixa de mesmo nome. */
+    polestarStacks: z.number().int().min(0).max(12).optional(),
     /** Ids de buffs/fontes desligados pelo usuário (checkbox em "Buffs recebidos"). */
     disabled: z.array(z.string()).default([]),
     /** Buffs de arma/set que o usuário ligou em membros com `gearManual` (os demais começam desligados). */
@@ -460,7 +462,7 @@ export function memberProcs(
         const of = p.of;
         const orig = moves?.find((x) => x.character === m.character.name && x.talent === of.talent && x.label === of.label && x.variant === of.variant);
         const i = Math.min(15, Math.max(1, Math.round(m.talents?.[of.talent] ?? 1))) - 1;
-        const at = (arr?: number[]) => fifteen(arr?.[i] ? arr[i] * of.fraction : undefined);
+        const at = (arr?: number[]) => fifteen(arr?.[i] ? arr[i] * of.fraction * (of.levels?.[i] ?? 1) : undefined);
         scale = orig ? { atk: at(orig.scale.atk), hp: at(orig.scale.hp), def: at(orig.scale.def), em: at(orig.scale.em), flat: at(orig.scale.flat) } : {};
         if (orig && !p.hitType) hitType = orig.hitType;
         if (orig) hits = orig.hits;
@@ -616,7 +618,7 @@ export function gearFlat(members: MemberInput[], off: ReadonlySet<string> = new 
         const targets = f.targets === 'team' ? 'all' as const : f.targets === 'others' ? others : [m.character.name];
         if (Array.isArray(targets) && targets.length === 0) continue;
         out.push({
-          name: `${origin}: ${f.name}`, source: m.character.name, sourceStat: f.sourceStat, perPoint: f.perPoint, threshold: 0,
+          name: `${origin}: ${f.name}`, source: m.character.name, sourceStat: f.sourceStat, perPoint: f.perPoint, threshold: f.threshold ?? 0,
           ...(f.capPerHit !== undefined ? { capPerHit: f.capPerHit } : {}), targets, elements: f.elements ?? [], hitTypes: f.hitTypes, ...(f.labels?.length ? { labels: f.labels } : {}),
           ...(f.stacks !== undefined ? { stacks: f.stacks } : {}), ...(f.decay ? { decay: f.decay } : {}), ...(f.reaction ? { reaction: f.reaction } : {}), ...(f.pool ? { pool: f.pool } : {}), ...(f.afterBurst ? { afterBurst: f.afterBurst } : {}), ...(f.field ? { field: f.field } : {}), active: true, fonte_info: `Passiva de ${origin} (curadoria do Lunaris)`,
           ...(f.duration ? { window: true, ...autoOfFlat(f.auto, f.duration, i, m) } : {}),
@@ -1052,7 +1054,7 @@ export function resolveProject(project: RotationProject, data: GameData, effects
     const off = (m.characterEffect?.buffs ?? []).filter((b) => b.onMove && disabled.includes(`cbuff-${i}-${b.id}`));
     return off.length ? { ...m, characterEffect: { ...m.characterEffect!, buffs: m.characterEffect!.buffs.filter((b) => !off.includes(b)) } } : m;
   });
-  const team: TeamInput = { members: playing, extras: project.extras, config, disabled };
+  const team: TeamInput = { members: playing, extras: project.extras, config, disabled, ...(project.compat === 'planilha' ? {} : { polestarStacks: project.polestarStacks ?? 0 }) };
   const flatEffects = teamFlat(effects.flatDamage, members, new Set(team.disabled), project.compat === 'planilha', project.flatStacks);
   const assembly = assembleTeam(team, {});
   // Faixa que o usuário já controla (janelas dele, tirada, ou etiqueta marcada à mão num golpe) não ganha janela automática.

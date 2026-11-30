@@ -235,6 +235,16 @@ interface ReactionActionInput {
   scale: { atk: number; em: number; hp: number; def: number; flat: number };
   characterLevel: number;
   enemy: EnemyStats;
+  /** Reação escolhida na ação: no Redemoinho, o que o elemento espalhado dispara (Vaporizar, Derreter ou Propagar). */
+  reaction?: ReactionChoice;
+  ampCoefficient?: number;
+}
+
+/** Redemoinho que amplifica (Pyro, Hydro, Cryo) ou propaga (Electro), como no Genshin Optimizer; escolha que não serve ao elemento não faz nada. */
+function swirlOptions(element: Element, reaction: ReactionChoice | undefined, stats: FinalStats) {
+  if (reaction === 'melt' || reaction === 'vaporize') return { element, amplifying: { kind: reaction, bonus: reaction === 'melt' ? stats.meltBonus : stats.vaporizeBonus } };
+  if (reaction === 'aggravate') return { element, additive: { kind: reaction, bonus: (stats.reactionBonus as Record<string, number>)?.aggravate ?? 0 } };
+  return { element };
 }
 
 /** Dano de um golpe Lunar/Estelar ou de uma reação posta na rotação (sem crítico: ele vem em `critRate`/`critDmg`). */
@@ -278,13 +288,14 @@ function reactionAction(i: ReactionActionInput): { element: ElementOrPhysical; b
   const t = computeTransformative({
     reaction: r, characterLevel: i.characterLevel, em: i.stats.em, enemy: i.enemy, critMode: 'hit',
     bonuses: { dmgBonus: rb(r), flatDamage: rb(`${r}Flat`) },
-    ...(r === 'swirl' ? { swirl: { element: hit.element ?? 'Pyro' } } : {}),
+    ...(r === 'swirl' ? { swirl: swirlOptions(hit.element ?? 'Pyro', i.reaction, i.stats), ampCoefficient: i.ampCoefficient } : {}),
   });
+  const plain = r === 'swirl' && i.reaction && i.reaction !== 'none' ? computeTransformative({ reaction: r, characterLevel: i.characterLevel, em: i.stats.em, enemy: i.enemy, critMode: 'hit', bonuses: { dmgBonus: rb(r), flatDamage: rb(`${r}Flat`) }, swirl: { element: hit.element ?? 'Pyro' } }) : t;
   const element: ElementOrPhysical = r === 'swirl' ? hit.element ?? 'Pyro' : info.resist;
   const baseTotal = t.base * i.executions;
   return {
     element,
-    breakdown: { base: t.base, executions: i.executions, flatDamage: 0, additive: 0, baseTotal, dmgMultiplier: 1, crit: 1, def: t.def, res: t.res, amp: t.amp, reactionApplied: true, total: baseTotal * t.def * t.res * t.amp },
+    breakdown: { base: plain.base, executions: i.executions, flatDamage: 0, additive: t.base - plain.base, baseTotal, dmgMultiplier: 1, crit: 1, def: t.def, res: t.res, amp: t.amp, reactionApplied: true, total: baseTotal * t.def * t.res * t.amp },
     critRate,
     critDmg,
   };
@@ -523,7 +534,8 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
     };
     const kind = damageKind(move);
     // Multiplicador só de certos golpes (Membros do Salon da Furina, ×1,1 a ×1,4): vale sobre a escala × stat, como o de tipo.
-    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
+    // Em buff de janela, só com a faixa ligada neste golpe (Stormeye do Venti Hexerei).
+    const labelMult = 1 + activeCharacterBuffs(member).reduce((s, b) => (b.moveMult?.labels.includes(move.label) && (!b.timed || action.activeTags.includes(labelTag(b.label))) && (!b.moveMult.talents || (b.moveMult.talents as string[]).includes(move.talent)) ? s + b.moveMult.extra : s), 0);
 
     // Golpe Lunar/Estelar ou reação: fórmula própria, sem DMG% nem dano fixo comuns (não consome stacks).
     if (kind !== 'direct') {
@@ -549,7 +561,7 @@ export function evaluateRotation(ctx: RotationContext, actions: readonly Rotatio
       }
       // Golpe Lunar/Estelar do kit também recebe o multiplicador do golpe (Spirit Blades da Vesna); reação do time não.
       const kitScale = move.special && !move.reactionHit && labelMult !== 1 ? { atk: scale.atk * labelMult, em: scale.em * labelMult, hp: scale.hp * labelMult, def: scale.def * labelMult, flat: scale.flat * labelMult } : scale;
-      const r = withElementCrit(reactionAction, kind)({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale: kitScale, characterLevel: member.level ?? config.characterLevel, enemy });
+      const r = withElementCrit(reactionAction, kind)({ move, executions: action.executions, ownElement: member.character.element, stats: own, scale: kitScale, characterLevel: member.level ?? config.characterLevel, enemy, reaction: action.reaction, ampCoefficient: ctx.ampCoefficient });
       const hit = move.reactionHit;
       if (hit && (hit.kind === 'lunar' || hit.kind === 'stellarswirl')) {
         // Reação do time: cada contribuinte vale por si (EM e crítico próprios) e o total é a soma ponderada 1 + 1/2 + 1/12 + 1/12.

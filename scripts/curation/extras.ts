@@ -101,8 +101,8 @@ export const EXTRA_BUFFS: Record<string, BuffCuration[]> = {
     { id: 'c6cd', label: 'Mizuki C6 (Dano Crítico)', src: 'const6', scope: 'self', timed: false, convert: { from: 'em', perPoint: { p: 3 }, threshold: { p: 1 }, cap: { p: 5 }, to: ['critDmg'] }, expect: 'and her CRIT DMG by 0.16%', note: '+0,16% de Dano Crítico por ponto de Maestria acima de 500, até 80%.' },
   ],
   Ifa: [
-    { id: 'a1', label: 'Ifa A1 (Rescue Essentials)', src: 'p1', scope: 'team', timed: true, stats: { reactionBonus: { swirl: { p: 3, x: 150 }, electrocharged: { p: 3, x: 150 }, stellarswirl: { p: 4, x: 150 } } }, stacks: { max: 150, unit: 'pontos de Rescue Essentials' }, expect: 'Rescue Essentials will increase the Swirl, Stellar Swirl, Electro-Charged, and Lunar-Charged reaction DMG', note: 'Assume 150 pontos de Rescue Essentials (o máximo): +1,5% por ponto no Redemoinho e Eletrocarregado e +0,24% no Redemoinho Estelar (parâmetros do Lunaris): ligue nas janelas. O de Lunar-Carregado NÃO entra (o Genshin Optimizer usa 0,2% por ponto, número que não aparece no Lunaris).' },
-    { id: 'c2', label: 'Ifa C2 (limite +50)', src: 'const2', scope: 'team', timed: true, stats: { reactionBonus: { swirl: { p: 2, x: 0.015 }, electrocharged: { p: 2, x: 0.015 } } }, stacks: { max: 50, unit: 'pontos extras (C2)' }, expect: "Ifa's Rescue Essentials limit is increased by 50", note: 'Os 50 pontos a mais de Rescue Essentials (1,5% cada, do A1) no Redemoinho e Eletrocarregado, na mesma janela do A1. O Redemoinho Estelar e o Lunar-Carregado destes pontos NÃO entram.' },
+    { id: 'a1', label: 'Ifa A1 (Rescue Essentials)', src: 'p1', scope: 'team', timed: true, stats: { reactionBonus: { swirl: { p: 3, x: 150 }, electrocharged: { p: 3, x: 150 }, stellarswirl: { p: 4, x: 150 }, lunarcharged: { lit: 0.3 } } }, stacks: { max: 150, unit: 'pontos de Rescue Essentials' }, expect: 'Rescue Essentials will increase the Swirl, Stellar Swirl, Electro-Charged, and Lunar-Charged reaction DMG', note: 'Assume 150 pontos de Rescue Essentials (o máximo): +1,5% por ponto no Redemoinho e Eletrocarregado e +0,24% no Redemoinho Estelar (parâmetros do Lunaris) e +0,2% no Lunar-Carregado (número do Genshin Optimizer): ligue nas janelas.' },
+    { id: 'c2', label: 'Ifa C2 (limite +50)', src: 'const2', scope: 'team', timed: true, stats: { reactionBonus: { swirl: { p: 2, x: 0.015 }, electrocharged: { p: 2, x: 0.015 }, stellarswirl: { lit: 0.12 }, lunarcharged: { lit: 0.1 } } }, stacks: { max: 50, unit: 'pontos extras (C2)' }, expect: "Ifa's Rescue Essentials limit is increased by 50", note: 'Os 50 pontos a mais de Rescue Essentials (1,5% cada, do A1) no Redemoinho e Eletrocarregado (0,24% no Redemoinho Estelar e 0,2% no Lunar-Carregado), na mesma janela do A1.' },
   ],
   Baizhu: [
     { id: 'a4', label: 'Baizhu A4 (reações)', src: 'p2', scope: 'team', timed: true, convert: { from: 'hp', perPoint: { p: 1, x: 0.001 }, cap: { p: 3, x: 0.00002 }, to: ['burning', 'bloom', 'hyperbloom', 'burgeon'] }, expect: 'will increase the Burning, Bloom, Hyperbloom, and Burgeon reaction DMG dealt by these characters by 2%', note: '+2% de Queimadura, Florescer, Hiperflorescer e Brotar por 1.000 de HP dele (até 50.000) por 6 s depois do escudo curar: ligue nas janelas.' },
@@ -235,7 +235,7 @@ export const NOTE_UPDATES: Record<string, Partial<Record<'p1' | 'p2' | 'p3' | 'c
   Xilonen: { const4: null },
   'Yumemizuki Mizuki': { const1: null, const6: null },
   Ifa: {
-    p1: partial('Redemoinho, Eletrocarregado e Redemoinho Estelar entram (faixa); o de Lunar-Carregado não: o Genshin Optimizer usa 0,2% por ponto, número que não está no Lunaris.'),
+    p1: null,
     const2: null,
   },
   Durin: { const1: null, const6: null },

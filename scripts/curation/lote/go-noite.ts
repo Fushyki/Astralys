@@ -74,7 +74,7 @@ export const LOTE: Lote = {
       const1: x('Entra a Maestria +200 do Together We Rise (Radiância, janela). A velocidade de ataque é só utilidade.'),
       const2: x('Entram +10% de DMG Electro por stack (até 5, janela) e +16% de Condução Estelar por stack do Together We Rise (Radiância, janela).'),
     },
-    Alyosha: { const6: x('Entram +100 de Maestria e o dobro do bônus de Condução Estelar com 2 acúmulos (janelas). Pendente: o texto não diz se o ATK do Hunter\'s Precision dobra com 2 acúmulos.') },
+    Alyosha: { const6: x('Entram +100 de Maestria, o dobro do ATK e do bônus de Condução Estelar com 2 acúmulos (janelas).') },
     Mona: {
       p4: x('Entra o +15% de Vaporizar dos outros (3 acúmulos de Astral Glow of Mercury, Hexerei). A extensão do Presságio (+2 s) é utilidade.'),
       const1: x('Entram Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar +15% (janela). Pendente: o Redemoinho Hydro e o reforço para 160% fora de campo.'),

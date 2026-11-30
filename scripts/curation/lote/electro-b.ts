@@ -97,10 +97,10 @@ export const LOTE: Lote = {
       p1: null,
       p3: u('Só chance de material ao fabricar.'),
       p4: x('Pendente: o texto diz "DMG dealt is increased at 80% of Yae Miko\'s ATK" sem dizer se soma ao raio ou é um golpe novo, e depende de Supercondutor/Estelar-Condução (1 vez a cada 2,5 s). A duração +10 s e o golpe de 200% do ATK do Radiance também não entram.'),
-      const1: x('Entra +50% de DMG Electro da equipe por 10 s (janela). O bônus de dano Estelar-Condução e a energia (informativa) não entram.'),
+      const1: x('Entram +50% de DMG Electro e de Condução Estelar da equipe por 10 s (janelas). A energia é só informativa.'),
       const2: x('Entra a Maestria por nível da Sesshou Sakura (janela). Nível inicial e alcance não mudam o dano.'),
       const4: x('Entram +20% de DMG Electro da equipe por 5 s (janela) e +100% do Supremo (sempre). A energia é só informativa.'),
-      const6: x('Entra ignorar 60% da DEF (janela, vale para todos os golpes dela na janela). O +200% de Dano Crítico do dano Estelar-Condução não entra: o formato não tem bônus de crítico por reação.'),
+      const6: x('Entram ignorar 60% da DEF (janela, vale para todos os golpes dela na janela) e o +200% de Dano Crítico de Condução Estelar.'),
     },
     'Kuki Shinobu': {
       p1: u('Só Bônus de Cura (informativo).'),

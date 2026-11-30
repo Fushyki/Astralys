@@ -79,7 +79,7 @@ export const LOTE: Lote = {
       p1: x('Entra o +40% de DMG de Normal, Carregado e Imersivo (janela de 4 s). A infusão Geo da A1 entra escolhendo o golpe em "Ataque normal (Geo)" na Rotação.'),
     },
     Chiori: {
-      p1: x('Entra o ataque coordenado do Tamoto (100% do golpe para cima, conta como habilidade). A infusão Geo do efeito Tailoring (5 s) não entra: escolha o elemento do golpe à mão.'),
+      p1: x('Entra o ataque coordenado do Tamoto (100% do golpe para cima, conta como habilidade). A infusão Geo do efeito Tailoring (5 s): escolha a infusão na página do personagem.'),
     },
     Zibai: {
     },

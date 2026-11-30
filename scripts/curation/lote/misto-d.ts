@@ -97,7 +97,12 @@ export const LOTE: Lote = {
       {
         id: 'hp', label: "Alyosha: Hunter's Precision (ATK)", src: 'kit', kit: { talent: 'skill', key: "Hunter's Precision ATK Bonus" }, scope: 'team', timed: true, stats: { atkPct: { lit: 1 } },
         expect: "apply the Hunter's Mark",
-        note: "ATK% pelo nível da habilidade (11,66% a 27,56%) para quem está em campo, por 15 s depois de ativar o Hunter's Mark: ligue na janela. Com 1 stack. Pendente: no C6 o efeito acumula até 2 stacks, mas o texto não diz se o ATK dobra.",
+        note: "ATK% pelo nível da habilidade (11,66% a 27,56%) para quem está em campo, por 15 s depois de ativar o Hunter's Mark: ligue na janela. Com 1 stack. No C6 o 2º acúmulo está em \"Alyosha C6 (2 acúmulos, ATK)\".",
+      },
+      {
+        id: 'c6atk', label: 'Alyosha C6 (2 acúmulos, ATK)', src: 'kit', kit: { talent: 'skill', key: "Hunter's Precision ATK Bonus" }, minConstellation: 6, scope: 'team', timed: true, stats: { atkPct: { lit: 1 } },
+        expect: "apply the Hunter's Mark",
+        note: "Com 2 acúmulos do Hunter's Precision (C6) o ATK vale em dobro (Genshin Optimizer). Soma ao de 1 acúmulo: ligue as duas janelas.",
       },
       {
         id: 'a3', label: 'Alyosha A4 (Stellar-Conduct)', src: 'p3', scope: 'team', timed: true, stats: { reactionBonus: { stellarconduct: { p: 0 } } },

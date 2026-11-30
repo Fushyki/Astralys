@@ -48,6 +48,26 @@ const travelerNotes: Partial<Record<Src, NoteCuration>> = {
   const6: x('+40% de Dano Crítico de Normal, Carregado e Imersivo em Nightsoul\'s Blessing, como janela. A conversão para Pyro já é o padrão do cálculo.'),
 };
 
+const durinReacted: BuffCuration[] = [
+  ...(['Dendro', 'Electro', 'Anemo', 'Geo'] as const).flatMap((el): BuffCuration[] => [
+    {
+      id: `a1-${el}`, label: `Durin A1 (RES ${el})`, src: 'p1', scope: 'self', timed: true, team: { eachOf: [el] }, resShred: { value: { p: 0 }, elements: [el] },
+      expect: 'RES for the corresponding Element involved in the reaction',
+      note: `RES ${el} do inimigo -20% por 6 s quando a reação do Dragão da Chama Branca envolve ${el}: ligue a janela.`,
+    },
+    {
+      id: `a1hex-${el}`, label: `Durin A1 (RES ${el}, Hexerei)`, src: 'p4', scope: 'self', timed: true, replaces: `a1-${el}`, team: { eachOf: [el], hexerei: 2 }, resShred: { value: { lit: 0.35 }, elements: [el] },
+      expect: 'except for Duration) by 75%',
+      note: `Com 2 Hexerei, a RES ${el} cai 35% no lugar de 20%: ligue a janela.`,
+    },
+  ]),
+  ...(['Hydro', 'Cryo', 'Dendro', 'Electro', 'Anemo', 'Geo'] as const).map((el): BuffCuration => ({
+    id: `c2-${el}`, label: `Durin C2 (DMG ${el})`, src: 'const2', scope: 'team', timed: true, team: { eachOf: [el] }, forElements: [el], stats: { dmgPct: { p: 2 } },
+    expect: 'to the corresponding elemental DMG involved in the reaction',
+    note: `+50% de DMG ${el} da equipe por 6 s quando a reação envolve ${el}: ligue a janela.`,
+  })),
+];
+
 export const LOTE: Lote = {
   buffs: {
     Gaming: [
@@ -66,7 +86,7 @@ export const LOTE: Lote = {
       {
         id: 'a1', label: 'Durin A1', src: 'p1', scope: 'self', timed: true, resShred: { value: { p: 0 }, elements: ['Pyro'] },
         expect: 'Pyro RES, and the RES for the corresponding Element involved in the reaction, are decreased by 20%',
-        note: 'RES Pyro do inimigo -20% por 6 s depois de uma reação Pyro ou de dano Pyro/Dendro em inimigo com Burning (forma Dragão da Chama Branca, 20 s): janela de tempo, o usuário liga e decide a duração. A RES do elemento da reação (Dendro, Electro...) não entra. Com 2 Hexerei, veja "Durin A1 (Hexerei)".',
+        note: 'RES Pyro do inimigo -20% por 6 s depois de uma reação Pyro ou de dano Pyro/Dendro em inimigo com Burning (forma Dragão da Chama Branca, 20 s): janela de tempo, o usuário liga e decide a duração. A RES do elemento da reação tem faixas próprias. Com 2 Hexerei, veja "Durin A1 (Hexerei)".',
       },
       {
         id: 'a1hex', label: 'Durin A1 (Hexerei)', src: 'p4', scope: 'self', timed: true, replaces: 'a1', team: { hexerei: 2 }, resShred: { value: { lit: 0.35 }, elements: ['Pyro'] },
@@ -83,6 +103,7 @@ export const LOTE: Lote = {
         expect: "that opponent's DEF is decreased by 30% for 6s",
         note: 'DEF do inimigo -30% por 6 s depois que o Principle of Purity e o Dragon of White Flame acertam: janela de tempo, o usuário liga e decide a duração.',
       },
+      ...durinReacted,
     ],
     Nicole: [
       {
@@ -96,6 +117,11 @@ export const LOTE: Lote = {
         id: 'a1', label: 'Nicole A1', src: 'p1', scope: 'others', timed: true, stats: { atkFlat: { p: 2 } },
         expect: 'increasing their ATK by an additional 300',
         note: '+300 de ATK dos aliados observados, depois de 3 s em campo (Guidance of Theosis), por 20 s depois da habilidade: ligue na janela. Aliado Hexerei recebe na hora.',
+      },
+      {
+        id: 'a4', label: 'Nicole A4 (Guidance própria)', src: 'p1', scope: 'self', timed: true, stats: { atkFlat: { p: 2 } },
+        expect: 'increasing their ATK by an additional 300',
+        note: 'Passiva A4: o Grace dela vira Guidance of Theosis por 8 s quando um aliado em campo acerta dano elemental, e ela ganha os mesmos +300 de ATK (como no Genshin Optimizer, só com ela fora de campo): ligue na janela.',
       },
       {
         id: 'c2', label: 'Nicole C2', src: 'const2', scope: 'team', timed: true, stats: { atkFlat: { p: 0 } },
@@ -124,18 +150,18 @@ export const LOTE: Lote = {
       const6: x('Entram +10% de Taxa e +70% de Dano Crítico de Normal e Supremo por 20 s (janela). O dano extra do Balemoon Rising (ATK x 700% da % de Bond of Life) não entra: depende da % de Bond of Life no momento.'),
     },
     Durin: {
-      p1: x('Entra a RES Pyro -20% (janela, 35% com Hexerei). Não entram a RES do elemento da reação nem o +40% (70% com Hexerei) de Vaporizar/Derreter da forma Dark Decay: o formato dos buffs não tem bônus de Vaporizar/Derreter.'),
+      p1: x('Entra a RES Pyro e a do elemento da reação -20% (janelas, 35% com Hexerei). Não entra o +40% (70% com Hexerei) de Vaporizar/Derreter da forma Dark Decay.'),
       p2: x('Entra como DMG% do Supremo (aproximação, janela de 20 s): no jogo só os ataques periódicos do dragão recebem, 1 stack cada, e o bônus é "% do dano original".'),
       p3: u('Só recompensa de expedição.'),
       p4: x('Entra o +75% do A1 (RES Pyro 35%) com 2 Hexerei. O +75% do Vaporizar/Derreter não entra.'),
       const1: x('Entram os stacks de Cycle of Enlightenment (60% do ATK dele nos 20 primeiros golpes dos aliados; 150% nos 10 primeiros Supremos dele). O limite de 20 s e os stacks individuais por aliado são simplificados.'),
-      const2: x('Entra +50% de DMG Pyro da equipe Pyro por 6 s (janela). O bônus do elemento da reação (Hydro, Dendro...) não entra.'),
+      const2: x('Entram +50% de DMG Pyro e do elemento da reação por 6 s (uma janela por elemento do time).'),
       const4: x('Entra o +40% de DMG do Supremo. A chance de 30% de não gastar stacks do C1 não entra.'),
       const6: x('Entram: ignora 30% da DEF no Supremo (janela), -30% de DEF do inimigo por 6 s (janela) e +40% de DEF ignorada no Principle of Darkness e no Dragon of Dark Decay (janela).'),
     },
     Nicole: {
       p1: x('Entram +300 de ATK dos aliados observados (janela). O tempo de observação (3 s) e o Hexerei imediato dependem de você ligar a janela no instante certo.'),
-      p2: x('Pendente: o A4 faz o Grace dela virar Guidance of Theosis por 8 s, mas o texto não diz o ATK que ela mesma ganha; não entra.'),
+      p2: null,
       p3: u('Só exploração (Treasure Compass).'),
       p4: x('Hexerei: Secret Rite (+300% do ATK da Nicole nas Arcane Projections dos Hexerei) não entra: a Arcane Projection é golpe de outro personagem com o ATK dele.'),
       const1: x('A Arcane Projection: Unity (600% do ATK do personagem ativo, a cada 6 s) não entra: o golpe usa o ATK de outro personagem, não o da Nicole.'),

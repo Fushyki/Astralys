@@ -77,7 +77,7 @@ export const LOTE: Lote = {
     Alyosha: { const6: x('Entram +100 de Maestria, o dobro do ATK e do bônus de Condução Estelar com 2 acúmulos (janelas).') },
     Mona: {
       p4: x('Entra o +15% de Vaporizar dos outros (3 acúmulos de Astral Glow of Mercury, Hexerei). A extensão do Presságio (+2 s) é utilidade.'),
-      const1: x('Entram Vaporizar, Eletrocarregado, Lunar-Carregado e Lunar-Cristalizar +15% (janela). Pendente: o Redemoinho Hydro e o reforço para 160% fora de campo.'),
+      const1: x('Entram Vaporizar, Eletrocarregado, Lunar-Carregado, Lunar-Cristalizar e Redemoinho Hydro +15% (janela). Pendente: o reforço para 160% fora de campo.'),
     },
   },
 };

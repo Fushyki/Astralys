@@ -23,7 +23,7 @@ export const CRIT_TRANSFORMATIVE = ['swirl', 'burning', 'bloom', 'burgeon', 'hyp
  * `<r>Flat` = `<r>_dmgInc` (dano fixo somado à base da reação).
  */
 export const REACTION_BONUS_KEYS = [
-  'overloaded', 'shattered', 'electrocharged', 'superconduct', 'swirl', 'burning', 'bloom', 'burgeon', 'hyperbloom', 'spread', 'aggravate',
+  'overloaded', 'shattered', 'electrocharged', 'superconduct', 'swirl', 'swirlHydro', 'swirlCryo', 'burning', 'bloom', 'burgeon', 'hyperbloom', 'spread', 'aggravate',
   'swirlCritRate', 'swirlCritDmg', 'burningCritRate', 'burningCritDmg', 'bloomCritRate', 'bloomCritDmg', 'burgeonCritRate', 'burgeonCritDmg', 'hyperbloomCritRate', 'hyperbloomCritDmg',
   'overloadedFlat', 'shatteredFlat', 'electrochargedFlat', 'superconductFlat', 'swirlFlat', 'burningFlat', 'bloomFlat', 'burgeonFlat', 'hyperbloomFlat',
   'lunarcharged', 'lunarchargedBase', 'lunarchargedSpecial', 'lunarchargedCritRate', 'lunarchargedCritDmg', 'lunarchargedFlat',

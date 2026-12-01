@@ -162,3 +162,7 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 - **Vodyanitsa:** acúmulos do Redemoinho Estelar contados à parte dos de Hydro/Cryo.
 - **Sucrose A1** chega a Pyro, Hydro, Cryo e Electro; escolher qual elemento foi espalhado (como no GO) não existe ainda.
 - **Bônus de um golpe só (#104):** Sethos C1 e Freminet C1 passaram a valer sempre no golpe citado (antes eram faixa).
+
+## 89. Redemoinho por elemento (#105, branch `redemoinho-elemento`)
+
+- Bônus próprios de Redemoinho Hydro (Mona C1, +15%) e Cryo (Diona C6 +40%, Qiqi A4 +50%), somados ao bônus geral de Redemoinho. O texto do jogo restringe ao elemento; o Genshin Optimizer aplica a todo Redemoinho: seguimos o texto.

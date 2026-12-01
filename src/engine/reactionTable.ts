@@ -38,7 +38,7 @@ export function reactionTable({ characterLevel, em, enemy, reactionBonus = {} }:
     rows.push({ id: reaction, name: info.name, group: 'transformative', element: info.resist, total });
   }
   for (const element of SWIRL_ELEMENTS) {
-    const total = computeTransformative({ reaction: 'swirl', characterLevel, em, enemy, swirl: { element }, bonuses: { dmgBonus: reactionBonus.swirl ?? 0 } }).total;
+    const total = computeTransformative({ reaction: 'swirl', characterLevel, em, enemy, swirl: { element }, bonuses: { dmgBonus: (reactionBonus.swirl ?? 0) + ((reactionBonus as Record<string, number>)[`swirl${element}`] ?? 0) } }).total;
     rows.push({ id: `swirl-${element}`, name: `Redemoinho ${element}`, group: 'transformative', element, total });
   }
 

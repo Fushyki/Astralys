@@ -42,7 +42,7 @@ export function deltaChips(d: StatDelta): string[] {
 
 /** Nome de cada reação; nas etiquetas de buff só entra o bônus de dano dela (crítico, base e dano fixo ficam fora). */
 const REACTION_NAME: Record<string, string> = {
-  melt: 'Derreter', vaporize: 'Vaporizar', overloaded: 'Sobrecarga', shattered: 'Estilhaçar', electrocharged: 'Eletrocarregado', superconduct: 'Supercondutor', swirl: 'Redemoinho',
+  melt: 'Derreter', vaporize: 'Vaporizar', overloaded: 'Sobrecarga', shattered: 'Estilhaçar', electrocharged: 'Eletrocarregado', superconduct: 'Supercondutor', swirl: 'Redemoinho', swirlHydro: 'Redemoinho Hydro', swirlCryo: 'Redemoinho Cryo',
   burning: 'Queimadura', bloom: 'Florescer', burgeon: 'Brotar', hyperbloom: 'Hiperflorescer', spread: 'Intensificar', aggravate: 'Propagar',
   lunarcharged: 'Lunar-Carregado', lunarbloom: 'Lunar-Florescer', lunarcrystallize: 'Lunar-Cristalizar', stellarconduct: 'Condução Estelar', stellarswirl: 'Redemoinho Estelar',
 };

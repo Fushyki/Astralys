@@ -10,6 +10,8 @@ import { installImageRetry } from './app/retryImages';
 
 installDeployRecovery();
 installImageRetry();
+// As fontes do index.html entram sem travar a primeira pintura; ligadas aqui porque a CSP não aceita `onload` na página.
+document.getElementById('fontes')?.setAttribute('media', 'all');
 
 // O editor (e os ~1 MB de dados do jogo) só é baixado quando a rota é aberta.
 const ProjectLayout = lazy(() => import('./app/ProjectLayout'));

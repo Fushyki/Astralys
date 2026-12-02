@@ -452,3 +452,7 @@
   .pc-views { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
   .pc-views button { flex: none; min-height: 40px; }
 }
+
+/* Importar pelo UID: campo e botão na mesma linha. */
+.pc-uid { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.pc-uid .dz-input { max-width: 260px; }

@@ -1,7 +1,8 @@
 /**
- * Importar pelo UID (Enka.Network, a fonte do akasha.cv): a chamada ao backend é simulada com a vitrine de teste.
+ * Importar pelo UID (Enka.Network, a fonte do akasha.cv): o backend é simulado com a vitrine de teste.
+ * O UID aparece em dois lugares: Inventário (a vitrine inteira vai para a base) e a página do personagem (o build real dele).
  * Precisa do build com a API ligada:
- *   1) VITE_API_URL=http://localhost:8000 npm run build:conta && npx vite preview --outDir dist-conta --port 4174
+ *   1) VITE_API_URL=http://localhost:8000 npx vite build --outDir dist-conta && npx vite preview --outDir dist-conta --port 4174
  *   2) node scripts/e2e/uid.cjs
  */
 const { chromium } = require('playwright-core');
@@ -23,76 +24,94 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   const problems = [];
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/status of [45][0-9][0-9]|404/.test(m.text())) problems.push(`console.${m.type()}: ${m.text().slice(0, 200)}`); });
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message.slice(0, 200)}`));
-  const settle = () => page.waitForTimeout(600);
+  const settle = (ms = 700) => page.waitForTimeout(ms);
 
-  let asked = [];
+  const asked = [];
   await page.route('**/enka/*', async (route) => {
     const uid = route.request().url().split('/enka/')[1];
     asked.push(uid);
-    if (uid === '100000404') return route.fulfill({ status: 404, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ detail: 'Esse UID não existe no Enka.Network.' }) });
-    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: VITRINE });
+    const cors = { 'access-control-allow-origin': '*' };
+    if (uid === '100000404') return route.fulfill({ status: 404, contentType: 'application/json', headers: cors, body: JSON.stringify({ detail: 'Esse UID não existe no Enka.Network.' }) });
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: VITRINE });
   });
 
-  await page.goto(`${BASE}/projeto/exemplo/personagem/Bennett?aba=build`, { waitUntil: 'networkidle' });
+  // Início: o atalho "Importar o meu build" existe com servidor e leva ao /novo
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
-  await page.waitForSelector('.pc-weapon');
-  check('Bennett abre com a arma do exemplo', /Absolution/.test(await page.textContent('.pc-weapon')), (await page.textContent('.pc-weapon')).trim().slice(0, 60));
+  check('o início oferece "Importar o meu build" quando há servidor', (await page.locator('.in-path:has-text("Importar o meu build")').count()) === 1);
 
+  // Inventário: campo validado, erro do servidor e a vitrine inteira na base
   await page.goto(`${BASE}/inventario`, { waitUntil: 'networkidle' });
-  check('o painel oferece buscar pelo UID', (await page.locator('input[aria-label="UID do jogo"]').count()) === 1);
+  check('o Inventário oferece buscar pelo UID', (await page.locator('input[aria-label="UID do jogo"]').count()) === 1);
   check('o botão fica desligado até o UID ter 9 números', await page.isDisabled('button:has-text("Buscar pelo UID")'));
-
-  await page.fill('input[aria-label="UID do jogo"]', 'abc12'); // letras são ignoradas
+  await page.fill('input[aria-label="UID do jogo"]', 'abc12');
   check('só números entram no campo', (await page.inputValue('input[aria-label="UID do jogo"]')) === '12');
-
   await page.fill('input[aria-label="UID do jogo"]', '100000404');
   await page.click('button:has-text("Buscar pelo UID")');
   await page.waitForSelector('.dz-error');
   check('UID inexistente mostra o erro do servidor', /não existe/.test(await page.textContent('.dz-error')), (await page.textContent('.dz-error')).trim());
-
   await page.fill('input[aria-label="UID do jogo"]', '100000001');
-  await page.click('button:has-text("Buscar pelo UID")');
-  await page.waitForSelector('.pc-notes');
-  const notes = await page.textContent('.pc-notes');
-  check('importa os personagens da vitrine', /2 personagens importados/.test(notes) && /Amber, Bennett/.test(notes), notes.trim().slice(0, 160));
-  check('avisa que o Bennett está na vitrine', /Bennett está na vitrine/.test(notes));
-  check('o inventário passa a existir', /2 personagens, 2 armas e 10 artefatos/.test(await page.textContent('.pc-good')));
-  check('o servidor recebeu o UID certo', asked.includes('100000001'));
+  await page.press('input[aria-label="UID do jogo"]', 'Enter');
+  await page.waitForSelector('.inv-imp .note');
+  const note = await page.textContent('.inv-imp .note');
+  check('Enter busca e a vitrine entra na base', /2 personagens da vitrine \(Amber, Bennett\)/.test(note), note.trim().slice(0, 120));
+  check('a base ganha as 10 peças e as 2 armas', /10\s*artefatos/.test((await page.textContent('.inv-imp .now')).replace(/\s+/g, ' ')) && /2\s*armas/.test(await page.textContent('.inv-imp .now')), (await page.textContent('.inv-imp .now')).trim());
 
-  await page.click('button:has-text("Aplicar o build de Bennett")'); await settle();
-  await page.click('.pc-views button:has-text("Build")'); await settle();
-  check('o build real foi aplicado (arma Freedom-Sworn)', /Freedom-Sworn/.test(await page.textContent('.pc-weapon')), (await page.textContent('.pc-weapon')).trim().slice(0, 60));
-  check('o set muda para Noblesse Oblige', /Noblesse Oblige/.test(await page.textContent('.pc-good, body')));
-
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.click('.pc-views button:has-text("Avançado")'); await settle();
-  await page.click('.dz-seg[aria-label="Ferramenta"] button:has-text("Inventário GOOD")'); await settle();
-  check('o UID fica lembrado', (await page.inputValue('input[aria-label="UID do jogo"]')) === '100000001');
-
-  // Montar um time: o passo 2 importa o build real pelo UID
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  check('o início oferece "Importar o meu build" quando há servidor', (await page.locator('.in-path:has-text("Importar o meu build")').count()) === 1);
-  await page.click('.in-path:has-text("Importar o meu build")');
-  await page.waitForURL('**/novo?origem=uid');
-  await page.click('button[aria-label="Escolher o personagem 1"]');
+  // Time novo: o personagem entra sem nada, o UID traz o build real e ele vale no cálculo
+  await page.goto(`${BASE}/novo?origem=uid`, { waitUntil: 'networkidle' });
+  check('vindo de "Importar o meu build", o /novo explica onde importar', /Importar pelo UID/.test(await page.textContent('main')));
+  await page.waitForSelector('.eq-add:not([disabled])');
+  await page.click('.eq-add >> nth=0');
   await page.waitForSelector('.dz-dialog');
   await page.fill('.dz-dialog input[type="search"]', 'Bennett');
   await page.click('.dz-dialog .pick:has(.n:text-is("Bennett"))');
-  await page.click('button:has-text("Continuar")');
-  check('vindo de "Importar o meu build" a origem UID já vem marcada', await page.isChecked('input[name="source"] >> nth=1'));
-  await page.fill('input[aria-label="UID do jogo"]', '100000001');
-  await page.click('.nt-uid button:has-text("Buscar")');
-  await page.waitForSelector('.nt-uid .note');
-  check('o passo 2 diz de quem veio o build real', /Build real importado de: Bennett/.test(await page.textContent('.nt-uid .note')), (await page.textContent('.nt-uid .note')).trim());
-  await page.click('button:has-text("Continuar")');
-  await page.click('button:has-text("Criar o time")');
   await page.waitForURL(/\/projeto\/(?!exemplo)[^/]+$/);
   await page.waitForSelector('.eq-card');
-  check('o time nasce com a arma real da vitrine (Freedom-Sworn)', /Freedom-Sworn/.test(await page.textContent('.eq-card')), (await page.textContent('.eq-card')).replace(/\s+/g, ' ').slice(0, 120));
+  const url = page.url();
+  check('o time nasce sem arma e sem artefatos', /Sem arma/.test(await page.getAttribute('.eq-tile.weapon', 'aria-label')) && /Sem artefatos/.test(await page.getAttribute('.eq-pieces', 'aria-label')));
+
+  await page.goto(`${url}/personagem/Bennett`, { waitUntil: 'networkidle' }); await settle(1500);
+  check('a página do personagem oferece "Importar pelo UID"', (await page.locator('button:has-text("Importar pelo UID")').count()) === 1);
+  await page.click('button:has-text("Importar pelo UID")');
+  await page.fill('.dz-dialog input[aria-label="UID do jogo"]', '');
+  check('o botão Importar fica desligado sem UID', await page.isDisabled('.dz-dialog button:has-text("Importar")'));
+  await page.fill('.dz-dialog input[aria-label="UID do jogo"]', '100000001');
+  await page.click('.dz-dialog button:has-text("Importar")');
+  await page.waitForSelector('.dz-dialog [role="status"]');
+  const status = await page.textContent('.dz-dialog [role="status"]');
+  check('diz o que veio (arma, constelação e 5 peças)', /Build real de Bennett importado de Jogador de teste: Freedom-Sworn, C6, 5 peças/.test(status), status.trim().slice(0, 140));
+  check('o servidor recebeu o UID certo', asked.includes('100000001'));
+  await page.click('.dz-dialog button:has-text("Fechar")');
+  await settle(1500);
+  check('a arma real é a Freedom-Sworn', /Freedom-Sworn/.test(await page.textContent('.pcard.weapon')), (await page.textContent('.pcard.weapon')).replace(/\s+/g, ' ').slice(0, 80));
+  check('as 5 peças são as dele, sem posição vazia', (await page.locator('.pcard:not(.weapon)').count()) === 5 && !/Sem peça/.test(await page.textContent('.pc-gear')));
+  check('o set é o Noblesse Oblige', /Noblesse Oblige/.test(await page.textContent('main')));
+  check('sem o aviso de "Sem artefatos"', !/Sem artefatos/.test(await page.textContent('main')));
+
+  await page.reload({ waitUntil: 'networkidle' }); await settle(1500);
+  check('depois de recarregar, as peças continuam (a base do time guardou)', (await page.locator('.pcard:not(.weapon)').count()) === 5 && /Freedom-Sworn/.test(await page.textContent('.pcard.weapon')));
+  await page.goto(url, { waitUntil: 'networkidle' }); await settle(1500);
+  check('a Equipe mostra a arma e as peças reais', /Freedom-Sworn/.test(await page.getAttribute('.eq-tile.weapon', 'aria-label')) && !/sem artefatos/i.test(await page.getAttribute('.eq-pieces', 'aria-label')), await page.getAttribute('.eq-pieces', 'aria-label'));
+
+  // Quem não está na vitrine e o UID lembrado
+  await page.goBack(); await settle();
+  await page.goto(`${BASE}/novo`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.eq-add:not([disabled])');
+  await page.click('.eq-add >> nth=0');
+  await page.fill('.dz-dialog input[type="search"]', 'Citlali');
+  await page.click('.dz-dialog .pick:has(.n:text-is("Citlali"))');
+  await page.waitForURL(/\/projeto\/(?!exemplo)[^/]+$/);
+  await page.goto(`${page.url()}/personagem/Citlali`, { waitUntil: 'networkidle' }); await settle(1500);
+  await page.click('button:has-text("Importar pelo UID")');
+  check('o UID fica lembrado', (await page.inputValue('.dz-dialog input[aria-label="UID do jogo"]')) === '100000001');
+  await page.click('.dz-dialog button:has-text("Importar")');
+  await page.waitForSelector('.dz-dialog .dz-error');
+  const err = await page.textContent('.dz-dialog .dz-error');
+  check('personagem fora da vitrine explica e lista quem está', /Citlali não está/.test(err) && /Amber, Bennett/.test(err), err.trim().slice(0, 140));
 
   await page.screenshot({ path: path.join(OUT, 'uid-personagem.png'), fullPage: true });
-  await page.setViewportSize({ width: 390, height: 900 }); await page.waitForTimeout(400);
+  await page.setViewportSize({ width: 390, height: 900 }); await settle(400);
   check('celular sem rolagem horizontal da página', !(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)));
 
   await browser.close();

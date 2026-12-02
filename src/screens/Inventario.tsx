@@ -13,7 +13,7 @@ import { AddArtifact } from './inventario/AddArtifact';
 import { BaseBar, ImportPreview } from './inventario/Bases';
 import { useGameData } from '../features/rotation/data';
 import { ONLINE_ENABLED } from '../online/config';
-import { fetchEnka } from '../online/enka';
+import { fetchEnka, UID_PATTERN } from '../online/enka';
 import { MAIN_LABEL, SUB_LABEL, characterDisplayName, formatMain, formatSub } from '../features/good/labels';
 import { formatInt } from '../ui/format';
 import './otimizador.css';
@@ -160,10 +160,10 @@ export default function Inventario() {
               <div className="opt">
                 <b>Vitrine do jogo (UID)</b>
                 <span className="muted small">Traz os personagens que estão na sua vitrine, com arma e as 5 peças.</span>
-                <div className="row">
-                  <input className="dz-input" inputMode="numeric" placeholder="UID" value={uid} onChange={(e) => setUid(e.target.value)} aria-label="UID" />
-                  <button type="button" className="dz-btn" disabled={fetching || !data} onClick={() => void fromGame()}>{fetching ? 'Buscando…' : 'Buscar pelo UID'}</button>
-                </div>
+                <form className="row" onSubmit={(e) => { e.preventDefault(); void fromGame(); }}>
+                  <input className="dz-input" inputMode="numeric" placeholder="UID" value={uid} onChange={(e) => setUid(e.target.value.replace(/\D/g, '').slice(0, 10))} aria-label="UID do jogo" />
+                  <button type="submit" className="dz-btn" disabled={fetching || !data || !UID_PATTERN.test(uid.trim())}>{fetching ? 'Buscando…' : 'Buscar pelo UID'}</button>
+                </form>
               </div>
             )}
             {good && (

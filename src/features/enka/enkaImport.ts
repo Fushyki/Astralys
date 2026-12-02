@@ -7,6 +7,7 @@
  */
 import type { Good, GoodArtifact } from '../good/goodImport';
 import { buildFromGood, norm } from '../good/goodImport';
+import { inventoryPiecesOf } from '../good/inventoryPieces';
 import type { GameData, MemberRef } from '../../engine';
 import skillOrder from './skillOrder.json';
 
@@ -166,22 +167,27 @@ export function mergeGood(base: Good | null, incoming: Good): Good {
   };
 }
 
-/** Aplica ao time os builds reais da vitrine (quem não está nela fica como estava). */
-export function applyGoodToMembers(
-  members: MemberRef[],
-  good: Good,
+/**
+ * O build real de UM personagem da vitrine, pronto para o membro: arma e refino, constelação, talentos, nível e as peças
+ * equipadas (as peças já são as do inventário `merged`, que precisa conter a vitrine). Sem o personagem na vitrine, devolve o motivo.
+ * `noArtifacts`/`piecesChoice` saem de cena: o membro deixa de ser "sem artefatos" (senão o cálculo ignoraria as peças).
+ */
+export function buildFromEnka(
+  imported: EnkaImport,
+  merged: Good,
+  member: Pick<MemberRef, 'character'>,
   game: Pick<GameData, 'characters' | 'weapons' | 'artifacts'>,
-): { members: MemberRef[]; applied: string[]; missing: string[] } {
-  const applied: string[] = [];
-  const missing: string[] = [];
-  const next = members.map((m) => {
-    if (!good.characters.some((c) => norm(c.key) === norm(m.character))) {
-      missing.push(m.character);
-      return m;
-    }
-    const { patch } = buildFromGood(good, m.character, game);
-    applied.push(m.character);
-    return { ...m, ...patch };
-  });
-  return { members: next, applied, missing };
+): { patch: Partial<MemberRef>; notes: string[] } | { error: string } {
+  const here = imported.characters.find((n) => norm(n) === norm(member.character));
+  if (!here) {
+    const who = imported.nickname ? `na vitrine de ${imported.nickname}` : 'na vitrine deste UID';
+    return { error: `${member.character} não está ${who}.${imported.characters.length ? ` Lá estão: ${imported.characters.join(', ')}.` : ''} No jogo: Perfil > Editar > Vitrine de personagens, e ative "Mostrar detalhes dos personagens".` };
+  }
+  const { patch, notes } = buildFromGood(merged, here, game);
+  const level = merged.characters.find((c) => norm(c.key) === norm(here))?.level;
+  const pieces = inventoryPiecesOf(merged, here) ?? merged.artifacts.filter((a) => norm(a.location) === norm(here));
+  return {
+    patch: { ...patch, ...(level && level >= 1 && level <= 100 ? { level } : {}), pieces: pieces.length ? pieces : undefined, noArtifacts: undefined, piecesChoice: undefined },
+    notes: [...imported.notes.filter((n) => n.startsWith(here)), ...notes],
+  };
 }

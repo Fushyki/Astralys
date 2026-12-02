@@ -8,6 +8,8 @@ import { loadGood } from '../../features/good/goodStore';
 import { norm, type GoodArtifact } from '../../features/good/goodImport';
 import { MAIN_LABEL, formatMain } from '../../features/good/labels';
 import { PiecePickerDialog } from './PiecePicker';
+import { UidImportDialog } from './UidImportDialog';
+import { ONLINE_ENABLED } from '../../online/config';
 import { NumberInput } from '../../design/fields';
 import { Panel } from '../../design/primitives';
 import { SecHead, StatChip, STAT_COLOR } from '../../design/filtros';
@@ -87,6 +89,7 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
   const [actsSlot, setActsSlot] = useState<HTMLElement | null>(null);
   useEffect(() => { if (compact) setActsSlot(document.getElementById('gear-acts-slot')); }, [compact]);
   const [pickSet, setPickSet] = useState(false);
+  const [uidOpen, setUidOpen] = useState(false);
   const [pickPiece, setPickPiece] = useState<PieceSlot | null>(null);
   const update = useRotationStore((st) => st.updateMember);
   const character = data.game.characters.find((c) => c.name === memberRef.character);
@@ -134,6 +137,7 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
       ) : inventoryPieces ? (
         <button type="button" className={compact ? "dz-btn" : "dz-btn sm"} onClick={() => update(index, { pieces: inventoryPieces, piecesChoice: undefined })} title="Usa as 5 peças que ele tem equipadas no inventário importado">Usar as peças dele do inventário</button>
       ) : null}
+      {ONLINE_ENABLED && <button type="button" className={compact ? "dz-btn" : "dz-btn sm"} onClick={() => setUidOpen(true)} title="Traz do jogo a arma, a constelação, os talentos e os 5 artefatos deste personagem">Importar pelo UID</button>}
       {editBtn && <button type="button" className="dz-btn sm" onClick={() => setOpen(true)}>Editar build</button>}
     </span>
   );
@@ -374,13 +378,14 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
           onClose={() => setPickSet(false)}
         />
       )}
+      {uidOpen && <UidImportDialog data={data} index={index} character={memberRef.character} projectId={projectId} onClose={() => setUidOpen(false)} />}
       {open && character && <BuildDialog data={data} index={index} memberRef={memberRef} onClose={() => setOpen(false)} />}
     </>
   );
   return compact ? (
     <div className="gr">
       {body}
-      {(memberRef.pieces || inventoryPieces) && (actsSlot ? createPortal(acts(false), actsSlot) : <div className="gr-foot">{acts(false)}</div>)}
+      {(memberRef.pieces || inventoryPieces || ONLINE_ENABLED) && (actsSlot ? createPortal(acts(false), actsSlot) : <div className="gr-foot">{acts(false)}</div>)}
     </div>
   ) : (
     <Panel title="Equipamento" aside={acts(true)}>{body}</Panel>

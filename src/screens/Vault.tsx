@@ -320,7 +320,7 @@ export default function Vault() {
                   {newOpen ? (
                     <div className="vt-opts">
                       <button type="button" className="vt-opt gold" onClick={createNew}>
-                        <i aria-hidden="true">✦</i><span><b>Novo time</b><small>Monte do zero, passo a passo</small></span>
+                        <i aria-hidden="true">✦</i><span><b>Novo time</b><small>Escolha os personagens e comece</small></span>
                       </button>
                       <button type="button" className="vt-opt" disabled={busy} onClick={() => jsonInput.current?.click()}>
                         <i aria-hidden="true">⤓</i><span><b>Importar arquivo</b><small>Projeto .json exportado</small></span>

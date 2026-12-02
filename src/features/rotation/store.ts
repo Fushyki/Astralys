@@ -89,9 +89,10 @@ export interface RotationState {
   setEnergy: (next: RotationProject) => void;
 
   updateMember: (index: number, patch: Partial<MemberRef>) => void;
-  addMember: (ref: MemberRef) => void;
+  /** `after` ajusta o projeto já com o membro (nome e rotação do time novo) no mesmo passo do desfazer. */
+  addMember: (ref: MemberRef, after?: (next: RotationProject) => RotationProject) => void;
   removeMember: (index: number) => void;
-  replaceMember: (index: number, ref: MemberRef) => void;
+  replaceMember: (index: number, ref: MemberRef, after?: (next: RotationProject) => RotationProject) => void;
   useManualRolls: (index: number, start: Record<Substat, number>) => void;
   useAutoRolls: (index: number) => void;
   setManualRoll: (index: number, substat: Substat, value: number) => void;
@@ -263,11 +264,11 @@ export const useRotationStore = create<RotationState>((set, get) => {
     setElementMode: (mode) => commit(get().project && ops.setElementMode(get().project!, mode)),
 
     updateMember: (index, patch) => commit(get().project && team.updateMember(get().project!, index, patch)),
-    addMember: (ref) => {
+    addMember: (ref, after) => {
       const project = get().project;
       if (!project) return;
       const next = team.addMember(project, ref);
-      commit(next);
+      commit(next !== project && after ? after(next) : next);
       if (next !== project) set({ selectedMember: next.members.length - 1 });
     },
     removeMember: (index) => {
@@ -277,10 +278,11 @@ export const useRotationStore = create<RotationState>((set, get) => {
       commit(next, null);
       if (next !== project) set({ selectedMember: Math.min(get().selectedMember, next.members.length - 1), selectedWindowId: null });
     },
-    replaceMember: (index, ref) => {
+    replaceMember: (index, ref, after) => {
       const project = get().project;
       if (!project) return;
-      commit(team.replaceMember(project, index, ref), null);
+      const next = team.replaceMember(project, index, ref);
+      commit(next !== project && after ? after(next) : next, null);
     },
     useManualRolls: (index, start) => commit(get().project && team.useManualRolls(get().project!, index, start)),
     useAutoRolls: (index) => commit(get().project && team.useAutoRolls(get().project!, index)),

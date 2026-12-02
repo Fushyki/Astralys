@@ -8,7 +8,8 @@ import { splashCrop, splashUrl } from './card/cardParts';
 import { bindProject, databaseOfProject } from '../features/good/goodStore';
 import { pieceIconUrl, weaponIconUrl } from '../design/images';
 import { MAX_TEAM_SIZE, effectiveDuration, effectiveTalents, type MemberRef } from '../engine';
-import type { LoadedData } from '../features/rotation/data';
+import { dataFor, type LoadedData } from '../features/rotation/data';
+import { afterJoin } from '../features/rotation/newTeam';
 import { effectStatus } from '../features/rotation/teamInfo';
 import { weaponsFor } from '../features/rotation/teamOps';
 import { SetPickerDialog } from './personagem/SetPicker';
@@ -110,11 +111,15 @@ export default function Equipe() {
   const names = project.members.map((m) => m.character).join(' · ');
   const actionsOf = (i: number) => project.actions.filter((a) => a.member === i).length;
 
-  const pick = (name: string) => {
+  const pick = async (name: string) => {
     try {
       const ref = nakedMember(name, data.game);
-      if (picker?.mode === 'replace') replaceMember(picker.index, ref);
-      else addMember(ref);
+      const index = picker?.mode === 'replace' ? picker.index : project.members.length;
+      // Os golpes de quem entra ainda podem não estar carregados: a rotação básica precisa deles.
+      const d = await dataFor(data, { ...project, members: [...project.members, ref] });
+      const join = (next: typeof project) => afterJoin(project, next, index, d.game, d.effects);
+      if (picker?.mode === 'replace') replaceMember(index, ref, join);
+      else addMember(ref, join);
       setError(null);
       setPicker(null);
     } catch (e) {

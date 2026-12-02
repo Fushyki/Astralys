@@ -12,7 +12,7 @@ const json = <T>(rel: string): T => JSON.parse(readFileSync(path.join(__dirname,
 const game: GameData = { characters: json('src/data/generated/characters.json'), moves: json('src/data/generated/moves.json'), weapons: json('src/data/generated/weapons.json'), artifacts: json('src/data/generated/artifacts.json') };
 const effects: EffectsData = { characters: json('src/effects/characters.json'), weapons: json('src/effects/weapons.json'), sets: json('src/effects/sets.json'), flatDamage: json('src/effects/flatDamage.json') };
 
-const project = buildNewTeam({ characters: ['Zibai', 'Illuga'], rotation: 'basic' }, game);
+const project = buildNewTeam({ characters: ['Zibai', 'Illuga'] }, game);
 const resolved = resolveProject(project, game, effects);
 const rolls = analyzeProject({ team: resolved.team, actions: resolved.actions, flatEffects: resolved.flatEffects }).optimization.rolls;
 const run = (index: number, conds = {}) => computeTalents(goRequest(project, resolved, rolls, index, 'hit', conds));
@@ -46,7 +46,7 @@ describe('aba Talentos pelas fichas do Genshin Optimizer', () => {
 
 describe('colegas sem ficha empacotada', () => {
   it('contam para o Presságio Lunar', () => {
-    const p = buildNewTeam({ characters: ['Zibai', 'Columbina'], rotation: 'basic' }, game);
+    const p = buildNewTeam({ characters: ['Zibai', 'Columbina'] }, game);
     const r = resolveProject(p, game, effects);
     const req = goRequest(p, r, rolls, 0, 'hit', {});
     const label = 'Dano Adicional do 4º Golpe de Conversão de Fase Lunar';

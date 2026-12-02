@@ -71,7 +71,7 @@ describe('dados do site', () => {
     const all = await loadData(names);
     for (const name of names) {
       const own = await loadData([name]);
-      const project = buildNewTeam({ characters: [name], rotation: 'basic' }, all.game, all.effects);
+      const project = buildNewTeam({ characters: [name] }, all.game, all.effects);
       const mine = resolveProject(project, own.game, own.effects);
       const theirs = resolveProject(project, all.game, all.effects);
       expect(mine, name).toEqual(theirs);

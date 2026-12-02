@@ -57,7 +57,7 @@ describe('time da Comunidade (#111)', () => {
   });
 
   it('escolher um set tira o membro do "sem artefatos" e o set passa a contar', () => {
-    const novo = buildNewTeam({ characters: ['Hu Tao'], rotation: 'blank' }, game);
+    const novo = buildNewTeam({ characters: ['Hu Tao'] }, game);
     const comSet = updateMember(novo, 0, { primarySet: 'Crimson Witch of Flames', fourPiece: true });
     expect(comSet.members[0].noArtifacts).toBeUndefined();
     expect(run(comSet).r.team.members[0].primarySet?.name).toBe('Crimson Witch of Flames');

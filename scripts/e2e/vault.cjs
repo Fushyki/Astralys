@@ -23,18 +23,14 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message.slice(0, 200)}`));
   const settle = () => page.waitForTimeout(500);
   const cards = () => page.locator('.vt-card');
-  // "Novo time" abre o passo a passo: escolhe a Citlali, mantém o build padrão e a rotação básica.
-  const createTeam = async (name) => {
+  // "Novo time" abre as vagas: escolher a Citlali já cria o time e abre a Equipe.
+  const createTeam = async () => {
     await page.click('button[aria-label="Adicionar time"]'); await page.click('.vt-opt:has-text("Novo time")');
     await page.waitForURL('**/novo');
     await page.click('button[aria-label="Escolher o personagem 1"]');
     await page.waitForSelector('.dz-dialog');
     await page.fill('.dz-dialog input[type="search"]', 'Citlali');
     await page.click('.dz-dialog .pick:has(.n:text-is("Citlali"))');
-    await page.fill('.nt-name input', name);
-    await page.click('button:has-text("Continuar")');
-    await page.click('button:has-text("Continuar")');
-    await page.click('button:has-text("Criar o time")');
     await page.waitForURL(/\/projeto\/(?!exemplo)[^/]+$/);
   };
   // O Vault só mostra os cards: as ações ficam nos menus (⋯ de cada card e "Importar e sincronizar" no topo).
@@ -72,7 +68,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   check('o card cabe na largura do cartão (miniatura escalada)', await page.evaluate(() => { const c = document.querySelector('.vt-card'); const p = document.querySelector('.vt-card .pc-box'); return !!c && !!p && p.getBoundingClientRect().width <= c.getBoundingClientRect().width + 1; }));
 
   // Novo time -> editor -> volta
-  await createTeam('Novo time');
+  await createTeam();
   check('"Novo time" abre o projeto novo', /\/projeto\/[^/]+$/.test(page.url()) && !page.url().endsWith('/exemplo'));
   await page.waitForSelector('.dz-pagehead');
   await page.click('.dz-subnav button:has-text("Salvar nos Times")');

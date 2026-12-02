@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { assembleTeam, damageTable, evaluateRotation, optimizeTeam, resolveProject, type EffectsData, type GameData, type RotationProject } from '../../src/engine';
-import { buildNewTeam } from '../../src/features/rotation/newTeam';
+import { addBasicRotation, buildNewTeam } from '../../src/features/rotation/newTeam';
 import { setMemberPoints } from '../../src/features/rotation/projectOps';
 
 const json = <T>(rel: string): T => JSON.parse(readFileSync(path.join(__dirname, '../..', rel), 'utf8'));
@@ -11,8 +11,9 @@ const game: GameData = { characters: json('src/data/generated/characters.json'),
 const effects: EffectsData = { characters: json('src/effects/characters.json'), weapons: json('src/effects/weapons.json'), sets: json('src/effects/sets.json'), flatDamage: json('src/effects/flatDamage.json') };
 
 const skirk = (constellation?: number) => {
-  const p = buildNewTeam({ characters: ['Skirk'], rotation: 'basic' }, game, effects);
-  return constellation ? buildNewTeam({ characters: ['Skirk'], rotation: 'basic', builds: { Skirk: { ...p.members[0], constellation } } }, game, effects) : p;
+  const p = buildNewTeam({ characters: ['Skirk'] }, game, effects);
+  // A constelação muda o teto dos pontos: a rotação básica é refeita com ela.
+  return constellation ? addBasicRotation({ ...p, members: [{ ...p.members[0], constellation }], actions: [] }, 0, game, effects) : p;
 };
 const burst = (p: RotationProject) => p.actions.find((a) => a.move.label === 'Slash DMG')!;
 

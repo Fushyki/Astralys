@@ -7,6 +7,7 @@ import { weaponStatsAt, type AutoWindow } from '../effects/schema';
 import type { ResistanceMap } from './damage';
 import type { ElementOrPhysical } from './constants/reactions';
 import type { Rolls } from './artifacts';
+import { restOf } from './stacks';
 import { autoSource } from './timing';
 import { elementScope, perElement,
   type SetLockout,
@@ -285,7 +286,7 @@ export function assembleTeam(input: TeamInput, options: AssembleOptions = {}): T
       });
       if (targets.length === 0) continue;
       const decays = b.decay && !(b.decay.noDecayFrom !== undefined && (m.constellation ?? 0) >= b.decay.noDecayFrom);
-      addBuff({ id: `cbuff-${i}-${b.id}`, tag: b.onCharTag ? characterTag(i) : labelTag(b.label), targets, delta, description: `${names[i]}: ${b.label}`, ...(b.timed ? {} : isLabelGated(b) ? { gated: true as const } : { always: true as const }), ...(decays ? { decay: b.decay!.duration } : {}), ...windowOf(b, i, m) });
+      addBuff({ id: `cbuff-${i}-${b.id}`, tag: b.onCharTag ? characterTag(i) : labelTag(b.label), targets, delta, description: `${names[i]}: ${b.label}`, ...(b.timed ? {} : isLabelGated(b) ? { gated: true as const } : { always: true as const }), ...(decays ? { decay: b.decay!.duration, ...(restOf(b, m.constellation) !== undefined ? { rest: restOf(b, m.constellation) } : {}) } : {}), ...windowOf(b, i, m) });
     }
   });
 

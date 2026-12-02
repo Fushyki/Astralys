@@ -60,7 +60,7 @@ export interface BuffCur {
   forFactions?: ('moonsign' | 'hexerei')[];
   stats?: StatsCur;
   /** Stacks/pontos que o usuário escolhe: os números valem para `max`; `levels` = o valor em cada quantidade (1..max) quando sobe aos saltos. */
-  stacks?: { max: number; unit?: string; levels?: Val[]; /** Usa a quantidade escolhida em outro buff do mesmo efeito (id dele), sem pedir de novo. */ of?: string; /** Quantidade enquanto o usuário não escolhe (padrão: `max`). */ default?: number; step?: number; /** O teto da conversão cresce junto. */ scalesCap?: true } | false;
+  stacks?: { max: number; unit?: string; levels?: Val[]; /** Usa a quantidade escolhida em outro buff do mesmo efeito (id dele), sem pedir de novo. */ of?: string; /** Quantidade enquanto o usuário não escolhe (padrão: `max`). */ default?: number; step?: number; /** O teto da conversão cresce junto. */ scalesCap?: true; /** Os stacks são os segundos que faltam de um buff com `decay`: valem só sem rotação (Talentos). */ decayRest?: true } | false;
   convert?: { from: 'atk' | 'baseAtk' | 'hp' | 'def' | 'em' | 'er' | 'partyEnergy'; perPoint: Sum; threshold?: Sum; cap?: Sum; to: ConvertTarget[] };
   team?: BuffTeamRules;
 }

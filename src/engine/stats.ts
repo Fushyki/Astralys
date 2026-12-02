@@ -491,6 +491,8 @@ export interface TeamBuff {
   derived?: true;
   /** Cai em linha reta até 0 em `decay` segundos depois do início da janela (ver `CharacterBuff.decay`). */
   decay?: number;
+  /** Segundos que ainda faltam do buff que cai (escolha da aba Talentos): vale só nas contas sem rotação (`ages` ausente). */
+  rest?: number;
   /** Quanto dura o efeito (s), quando o texto do jogo diz: é o tamanho da janela criada na linha do tempo. */
   duration?: number;
   /** Quem abre sozinho as janelas deste buff (armas e sets com duração); ver `applyAutoWindows`. */
@@ -519,7 +521,8 @@ export function activeTeamDelta(
     if (!receivesBuff(b, characterName) || !include(b)) continue;
     // 'all' é a ficha com tudo ligado: o buff de certos golpes e o de reação ficam de fora.
     if (tags === 'all' ? b.gated || b.manual : !b.always && !tags.has(b.tag)) continue;
-    const k = (b.decay && ages ? Math.min(1, Math.max(0, 1 - (ages[b.tag] ?? 0) / b.decay)) : 1) * (share?.[b.tag] ?? 1);
+    const fall = !b.decay ? 1 : ages ? Math.min(1, Math.max(0, 1 - (ages[b.tag] ?? 0) / b.decay)) : Math.min(1, (b.rest ?? b.decay) / b.decay);
+    const k = fall * (share?.[b.tag] ?? 1);
     addDelta(sum, k === 1 ? b.delta : scaleDelta(b.delta, k));
   }
   return sum;

@@ -20,7 +20,7 @@ import {
 import { deltaChips } from '../team/teamModel';
 import type { ActionResult, DamageRow } from '../../engine';
 import { stacksOf } from '../../engine';
-import { fourPieceActive } from '../../engine/stats';
+import { fourPieceActive, scaleDelta } from '../../engine/stats';
 
 // ---------- Tabela de dano ----------
 
@@ -257,7 +257,8 @@ export function receivedBuffs(project: RotationProject, resolved: ResolvedProjec
         giver,
         giverName: giver !== null ? names[giver] : 'Time',
         window: b.always ? 'o tempo todo' : b.gated ? 'só em certos golpes' : windowText(project, b.tag, auto.get(b.tag)),
-        value: deltaChips(b.delta).join(', ') || '—',
+        // Sem rotação o buff que cai vale a fração que o usuário escolheu (`rest`).
+        value: deltaChips(b.decay && b.rest !== undefined ? scaleDelta(b.delta, b.rest / b.decay) : b.delta).join(', ') || '—',
         active,
         share: active && mine ? mine.contribution / memberAvg : null,
         needsConfirmation: flagged,
@@ -358,6 +359,8 @@ export function memberBuffCards(project: RotationProject, resolved: ResolvedProj
     const giver = Number(m[1]);
     const buff = project.members[giver] && resolved.team.members[giver]?.characterEffect?.buffs.find((x) => x.id === m[2]);
     if (!buff || !buff.stacks || buff.stacks.of) return undefined;
+    // Buff que cai com o tempo: a C4 tira a queda, e com ela o seletor do que falta.
+    if (buff.stacks.decayRest && buff.decay?.noDecayFrom !== undefined && (project.members[giver].constellation ?? 0) >= buff.decay.noDecayFrom) return undefined;
     return { giver, buffId: m[2], max: buff.stacks.max, n: stacksOf(buff, project.members[giver].stacks?.[m[2]]), ...(buff.stacks.unit ? { unit: buff.stacks.unit } : {}), ...(buff.stacks.step ? { step: buff.stacks.step } : {}) };
   };
 

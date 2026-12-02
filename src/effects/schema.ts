@@ -412,6 +412,11 @@ export const CharacterBuffSchema = z.object({
     step: z.number().positive().optional(),
     /** O teto da conversão também cresce com os stacks (Hymn of the Maelstrom: até 8% de ATK por stack). */
     scalesCap: z.boolean().optional(),
+    /**
+     * Os stacks são os segundos que ainda faltam de um buff que cai com o tempo (`decay`): valem só nas contas sem rotação (aba
+     * Talentos, um golpe). Na rotação o buff cai sozinho pelo tempo do golpe, então a escolha não conta duas vezes.
+     */
+    decayRest: z.boolean().optional(),
   }).optional(),
   /** O que foi assumido e o que não entra. */
   note: z.string().optional(),

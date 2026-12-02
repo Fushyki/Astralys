@@ -84,7 +84,13 @@
           "duration": 20,
           "noDecayFrom": 4
         },
-        "note": "+40% de DMG de quem está em campo (200 de Espírito Lutador no Supremo), caindo em linha reta até 0 em 20 s (4% a cada 2 s). Na rotação ele cai sozinho pelo tempo do golpe. A C4 tira o decaimento."
+        "stacks": {
+          "max": 10,
+          "unit": "tempo restante do buff (s)",
+          "step": 2,
+          "decayRest": true
+        },
+        "note": "+40% de DMG de quem está em campo (200 de Espírito Lutador no Supremo), caindo em linha reta até 0 em 20 s (4% a cada 2 s). Na rotação ele cai sozinho pelo tempo do golpe. Na aba Talentos (um golpe, sem rotação) escolha quantos segundos faltam, de 0 a 20 (padrão 20 s, o valor cheio). A C4 tira o decaimento e o seletor."
       },
       {
         "id": "c1",

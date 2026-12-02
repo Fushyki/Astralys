@@ -20,7 +20,7 @@ export interface BuffCuration {
   scope: 'self' | 'others' | 'team';
   timed: boolean;
   /** Stacks/pontos: sem isto, vem do multiplicador inteiro `x` (2 a 20) dos valores em `stats`; `false` desliga. Os números valem para `max`. */
-  stacks?: { max: number; unit?: string; levels?: Val[]; of?: string; default?: number; step?: number } | false;
+  stacks?: { max: number; unit?: string; levels?: Val[]; of?: string; default?: number; step?: number; /** Os stacks são os segundos que faltam de um buff com `decay`: valem só sem rotação (Talentos). */ decayRest?: true } | false;
   /** Multiplicador sobre o dano base só destes golpes (ver `CharacterBuff.moveMult`); `extra` vale no máximo de stacks. */
   moveMult?: { labels: string[]; extra: Val; talents?: ('normal' | 'skill' | 'burst' | 'proc')[] };
   /** Cai com o tempo (ver `CharacterBuff.decay`). */

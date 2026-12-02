@@ -148,7 +148,7 @@ function Condition({ buff, now, index, constellation, disabled, chips, onToggle,
         <span className="txt" title={buff.note}>{buff.label}{locked ? ` · libera na C${buff.minConstellation}` : buff.timed ? '' : ' · sempre'}</span>
         {rows[0] && <span className="dz-badge gold num">{rows[0].value || rows[0].name}</span>}
       </label>
-      {buff.stacks && onStacks && (
+      {buff.stacks && onStacks && !(buff.stacks.decayRest && buff.decay?.noDecayFrom !== undefined && constellation >= buff.decay.noDecayFrom) && (
         <div className="tl-stacks" role="group" aria-label={`Quantidade de ${buff.stacks.unit ?? 'stacks'} de ${buff.label}`}>
           <span>{buff.stacks.unit ?? 'Stacks'}</span>
           <StackInput value={n} max={cap ?? buff.stacks.max} step={buff.stacks.step} disabled={locked} label={`${buff.stacks.unit ?? 'Stacks'} de ${buff.label}`} onChange={onStacks} />

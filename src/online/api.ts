@@ -82,7 +82,7 @@ export const getPublic = async (id: string): Promise<PublicProject> => {
   return { id: t.id, nome: t.nome, character_name: t.members[0] ?? '', author: t.author, dados: t.dados, atualizado_em: t.criado_em };
 };
 
-export const publishTeam = (body: { nome: string; author: string; version: string; members: string[]; resumo: unknown; dados: unknown }) =>
+export const publishTeam = (body: { nome: string; author: string; version: string; members: string[]; resumo: unknown; dados: unknown; turnstile_token?: string }) =>
   call<{ id: string; edit_token: string }>('/times', { method: 'POST', body: JSON.stringify(body) });
 
 export const unpublishTeam = (id: string, auth: { editToken?: string; adminToken?: string }) =>
@@ -90,6 +90,9 @@ export const unpublishTeam = (id: string, auth: { editToken?: string; adminToken
     method: 'DELETE',
     headers: { 'X-Edit-Token': auth.editToken ?? '', 'X-Admin-Token': auth.adminToken ?? '' },
   });
+
+/** Denuncia um time da galeria; com 3 denúncias de endereços diferentes o servidor o esconde. */
+export const reportTeam = (id: string) => call<{ mensagem: string }>(`/times/${encodeURIComponent(id)}/denunciar`, { method: 'POST' });
 
 export const listTeams = (f: { q: string; personagem: string; versao: string; offset: number; limit: number }) => {
   const qs = new URLSearchParams({ limit: String(f.limit), offset: String(f.offset) });

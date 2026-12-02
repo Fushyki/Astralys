@@ -9,7 +9,7 @@ import { hitTypeLookup, rotationHits } from '../card/cardModel';
 import { buildSummary } from './teamSummary';
 
 /** Calcula o time, publica e devolve o id público (o link é `/p/<id>`). */
-export async function publishProject(p: RotationProject, data: LoadedData, author: string): Promise<string> {
+export async function publishProject(p: RotationProject, data: LoadedData, author: string, turnstileToken = ''): Promise<string> {
   const r = resolveProject(p, data.game, data.effects);
   const res = analyzeProject({ team: r.team, actions: r.actions, flatEffects: r.flatEffects, ampCoefficient: r.ampCoefficient }).optimization.result;
   const avgById = new Map(res.actions.map((a) => [a.action.id, a.avg]));
@@ -17,6 +17,7 @@ export async function publishProject(p: RotationProject, data: LoadedData, autho
   const resumo = buildSummary(p, { dps: res.totals.dps, dpr: res.totals.avg, duration: effectiveDuration(p), shares: res.members.map((m) => m.share), hits });
   const { id, edit_token } = await publishTeam({
     nome: p.name, author, version: p.gameVersion, members: p.members.map((m) => m.character), resumo, dados: { ...p, meta: { ...p.meta, shared: false, favorite: false } },
+    ...(turnstileToken ? { turnstile_token: turnstileToken } : {}),
   });
   rememberPublished(p.id, id, edit_token);
   return id;

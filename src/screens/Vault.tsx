@@ -18,6 +18,7 @@ import { copyCardImage, DOWNLOADED_INSTEAD } from './card/copyCard';
 import { POSTER_SIZE, PosterCard, ScaledPoster } from './card/PosterCard';
 import { publishedOf, saveAuthor, savedAuthor } from '../features/community/published';
 import { publishProject, unpublishProject } from '../features/community/publish';
+import { Turnstile, TURNSTILE_ENABLED } from '../features/community/Turnstile';
 import { ONLINE_ENABLED } from '../online/config';
 import { NO_FILTERS, filterProjects, type VaultFilters } from '../features/vault/vaultModel';
 import './vault.css';
@@ -85,6 +86,7 @@ export default function Vault() {
   };
   const [shareMsg, setShareMsg] = useState<string | null>(null);
   const [sharing, setSharing] = useState<string | null>(null);
+  const [captcha, setCaptcha] = useState('');
   const toggleShare = async (id: string) => {
     const current = loadProject(id);
     if (!current || !data) return;
@@ -103,6 +105,7 @@ export default function Vault() {
     }
   };
   const publish = async (id: string, name: string) => {
+    const token = captcha; // fechar o diálogo apaga o estado
     setSharing(null);
     const current = loadProject(id);
     if (!current || !data) return;
@@ -110,7 +113,7 @@ export default function Vault() {
     setShareMsg(null);
     try {
       saveAuthor(name);
-      const pubId = await publishProject(current, await dataFor(data, current), name);
+      const pubId = await publishProject(current, await dataFor(data, current), name, token);
       edit(id, (p) => ({ ...p, meta: { ...p.meta, shared: true } }));
       const link = `${window.location.origin}/p/${pubId}`;
       let copied = false;
@@ -347,9 +350,12 @@ export default function Vault() {
           hint="O time e a rotação ficam públicos na aba Comunidade, com este nome. Deixe em branco para publicar sem nome."
           initial={savedAuthor()}
           confirm="Compartilhar"
+          confirmDisabled={TURNSTILE_ENABLED && !captcha}
           onSubmit={(name) => void publish(sharing, name)}
           onClose={() => setSharing(null)}
-        />
+        >
+          <Turnstile onToken={setCaptcha} />
+        </NameDialog>
       )}
     </div>
   );

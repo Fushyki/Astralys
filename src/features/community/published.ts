@@ -52,19 +52,38 @@ export const saveAuthor = (name: string): void => {
   }
 };
 
+const REPORTED = 'astralys.denunciados';
+/** Times que este navegador denunciou: ficam escondidos aqui, mesmo antes de o servidor os esconder para todos. */
+export const reportedTeams = (): string[] => {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(REPORTED) ?? '[]');
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+export function rememberReported(id: string): void {
+  try {
+    localStorage.setItem(REPORTED, JSON.stringify([...new Set([...reportedTeams(), id])]));
+  } catch {
+    /* sem armazenamento: escondido só até recarregar */
+  }
+}
+
 const ADMIN = 'astralys.admin';
-/** Código do dono do site (campo "Código" das Configurações), guardado só no navegador dele; o servidor confere com `ADMIN_TOKEN`. */
+/** Código do dono do site (campo "Código" das Configurações), guardado só até fechar a aba; o servidor confere com `ADMIN_TOKEN`. */
 export const adminToken = (): string => {
   try {
-    return localStorage.getItem(ADMIN) ?? '';
+    localStorage.removeItem(ADMIN); // versões antigas guardavam o código para sempre: apaga, sem migrar
+    return sessionStorage.getItem(ADMIN) ?? '';
   } catch {
     return '';
   }
 };
 export function setAdminToken(t: string): void {
   try {
-    if (t) localStorage.setItem(ADMIN, t);
-    else localStorage.removeItem(ADMIN);
+    if (t) sessionStorage.setItem(ADMIN, t);
+    else sessionStorage.removeItem(ADMIN);
   } catch {
     /* sem armazenamento: o modo admin não persiste */
   }

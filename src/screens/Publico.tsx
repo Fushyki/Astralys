@@ -8,6 +8,7 @@ import { CharacterAvatar, Chip, StackedBar } from '../design/primitives';
 import { analyzeProject, effectiveDuration, parseProject, resolveProject, type RotationProject } from '../engine';
 import { covers, teamNames, useGameData } from '../features/rotation/data';
 import { cloneProject, saveProject } from '../features/rotation/persistence';
+import { withoutGear } from '../features/rotation/teamOps';
 import { getPublic, type PublicProject } from '../online/api';
 import { ONLINE_ENABLED } from '../online/config';
 import { compact, formatDecimal, formatInt, formatPercent } from '../ui/format';
@@ -70,7 +71,7 @@ export default function Publico() {
 
   const openCopy = () => {
     if (loaded.state !== 'ok') return;
-    const copy = cloneProject(loaded.project, loaded.project.name);
+    const copy = cloneProject(withoutGear(loaded.project), loaded.project.name);
     saveProject({ ...copy, meta: { ...copy.meta, shared: false, favorite: false } });
     navigate(`/projeto/${copy.id}`);
   };
@@ -95,7 +96,7 @@ export default function Publico() {
             <section className="dz-pagehead">
               <div className="titles">
                 <h1 className="h1">{loaded.project.name}</h1>
-                <span className="muted">Compartilhado por {loaded.meta.author}. Somente leitura: abra uma cópia para editar.</span>
+                <span className="muted">Compartilhado por {loaded.meta.author}. Somente leitura: abra uma cópia para editar. A cópia vem sem armas e sem artefatos, para você pôr os seus.</span>
               </div>
               <div className="actions">
                 <button type="button" className="dz-btn gold" onClick={openCopy}>Abrir nos meus Times</button>

@@ -22,7 +22,9 @@ export function remapTag(tag: string, removed: number): string | null {
 
 export function updateMember(project: RotationProject, index: number, patch: Partial<MemberRef>): RotationProject {
   if (!project.members[index]) return project;
-  return touch({ ...project, members: project.members.map((m, i) => (i === index ? { ...m, ...patch, ...(patch.weapon && patch.weapon !== m.weapon && m.stacks ? { stacks: withoutWeaponStacks(m.stacks) } : {}) } : m)) });
+  // Escolher set ou main stat é pedir um build: o membro sai do "sem artefatos" (senão o cálculo ignoraria a escolha).
+  const chose = !!(patch.primarySet || patch.artifacts) && !('noArtifacts' in patch);
+  return touch({ ...project, members: project.members.map((m, i) => (i === index ? { ...m, ...patch, ...(chose ? { noArtifacts: undefined } : {}), ...(patch.weapon && patch.weapon !== m.weapon && m.stacks ? { stacks: withoutWeaponStacks(m.stacks) } : {}) } : m)) });
 }
 
 /** Os stacks escolhidos para a arma antiga não passam para a nova. */
@@ -149,6 +151,30 @@ export function defaultMember(characterName: string, data: Pick<GameData, 'chara
 /** Personagem recém-escolhido: sem arma e sem artefatos (o usuário equipa o que quiser), talentos 10. */
 export function nakedMember(characterName: string, data: Pick<GameData, 'characters' | 'weapons'>): MemberRef {
   return { ...defaultMember(characterName, data), weapon: NO_WEAPON, noArtifacts: true, piecesChoice: 'generic' };
+}
+
+/**
+ * Time que vem de outra conta (Comunidade): sai tudo que é do inventário de quem publicou (arma, refino, sets, peças e
+ * substats). Personagens, constelações, talentos, rotação e cenário ficam.
+ */
+export function withoutGear(project: RotationProject): RotationProject {
+  const gearTag = (tag: string) => /^gear:\d+$/.test(tag);
+  return touch({
+    ...project,
+    members: project.members.map((m) => {
+      const { pieces: _pieces, manualRolls: _rolls, refinement: _refine, primarySet: _set, secondarySet: _second, fourPiece: _four, totalRolls: _total, forcedCritRolls: _crit, ...rest } = m;
+      return {
+        ...rest,
+        weapon: NO_WEAPON,
+        noArtifacts: true,
+        piecesChoice: 'generic' as const,
+        artifacts: { rarity: { flower: 5, plume: 5, sands: 5, goblet: 5, circlet: 5 } as const, sands: 'ATK%', goblet: 'DMG%', circlet: 'CR' },
+        ...(m.stacks ? { stacks: withoutWeaponStacks(m.stacks) } : {}),
+      };
+    }),
+    buffWindows: project.buffWindows.filter((w) => !gearTag(w.tag)),
+    autoOff: project.autoOff.filter((t) => !gearTag(t)),
+  });
 }
 
 export const ALL_SUBSTATS = SUBSTATS;

@@ -102,14 +102,17 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
     const by = Object.fromEntries(mine.map((a) => [a.slotKey, a]));
     return PIECE_SLOTS.every((sl) => by[sl]) ? PIECE_SLOTS.map((sl) => by[sl]) : null;
   })();
+  /** Sem artefatos e sem peças: as posições aparecem vazias (nada do build teórico entra no cálculo). */
+  const bare = !!memberRef.noArtifacts && !memberRef.pieces?.length;
   const setPiece = (slot: PieceSlot, piece: RealPiece | null) => {
-    // a primeira peça real parte das que ele já usa no inventário (se tiver), para não zerar as outras posições
-    const base: RealPiece[] = memberRef.pieces ?? (inventoryPieces ?? []);
+    // a primeira peça real parte das que ele já usa no inventário (se tiver), para não zerar as outras posições;
+    // quem está sem artefatos recebe só a peça escolhida.
+    const base: RealPiece[] = memberRef.pieces ?? (bare ? [] : (inventoryPieces ?? []));
     const next = [...base.filter((p) => p.slotKey !== slot), ...(piece ? [piece] : [])];
     update(index, { pieces: next.length ? next : undefined });
     setPickPiece(null);
   };
-  const sets = [real ? real.primarySet : memberRef.primarySet, real ? real.secondarySet : memberRef.secondarySet]
+  const sets = (bare ? [] : [real ? real.primarySet : memberRef.primarySet, real ? real.secondarySet : memberRef.secondarySet])
     .filter((n): n is string => !!n)
     .map((n) => data.game.artifacts.find((x) => x.name === n))
     .filter((x): x is NonNullable<typeof x> => !!x);
@@ -139,7 +142,7 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
     <>
       {!memberRef.pieces?.length && (
         <div className="pc-theory" role="note">
-          <span>Build teórica (substats otimizados) — não são as suas peças</span>
+          <span>{bare ? 'Sem artefatos: toque numa posição para pôr uma peça, ou escolha um set para um build teórico' : 'Build teórica (substats otimizados) — não são as suas peças'}</span>
           {inventoryPieces && <button type="button" className="dz-btn sm" onClick={() => update(index, { pieces: inventoryPieces, piecesChoice: undefined })} title="Usa as 5 peças que ele tem equipadas no inventário importado">Usar as peças dele do inventário</button>}
         </div>
       )}
@@ -151,7 +154,7 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
             <div className="phead"><span className="slot">Arma</span><em>R{refine}</em></div>
             <div className="pic">
               {infoButton(<Img src={weapon?.icon ? weaponIconUrl(weapon.icon) : undefined} fallback="" />)}
-              <i className="stars" aria-label={`${weapon?.rarity ?? 5} estrelas`}>{'★'.repeat(weapon?.rarity ?? 5)}</i>
+              {weapon && <i className="stars" aria-label={`${weapon.rarity} estrelas`}>{'★'.repeat(weapon.rarity)}</i>}
             </div>
             <span className="setname" title={memberRef.weapon}>{memberRef.weapon}</span>
             <div className="main">
@@ -177,7 +180,7 @@ export function BuildStrip({ data, index, member: memberRef, projectId, compact,
         )}
         {PIECE_SLOTS.map((slot, i) => {
           const piece = memberRef.pieces?.find((p) => p.slotKey === slot);
-          if (memberRef.pieces) {
+          if (memberRef.pieces || bare) {
             const pset = piece ? data.game.artifacts.find((x) => norm(x.name) === norm(piece.setKey)) : undefined;
             const main = piece ? mainStatOf(piece) : null;
             if (compact && piece) {

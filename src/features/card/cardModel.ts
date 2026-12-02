@@ -199,7 +199,7 @@ export function buildCardModel(
       refinement: m.refinement ?? 1,
       sets: [m.primarySet, m.secondarySet].filter((s): s is string => !!s),
       gear: gearOf(m, artifacts),
-      mains: [abbr(m.artifacts.sands), abbr(m.artifacts.goblet), abbr(m.artifacts.circlet)].join(' / '),
+      mains: m.noArtifacts && !m.pieces?.length ? '' : [abbr(m.artifacts.sands), abbr(m.artifacts.goblet), abbr(m.artifacts.circlet)].join(' / '),
       er: stats?.er ?? 1,
       critRate: stats?.critRate ?? 0,
       critDmg: stats?.critDmg ?? 0,

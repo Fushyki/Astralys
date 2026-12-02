@@ -148,12 +148,14 @@ const MAIN_LABEL: Record<string, string> = { 'ATK%': 'ATK%', 'HP%': 'HP%', 'DEF%
 
 /** "EM · Pyro% · Dano crít." (areia, cálice e tiara). */
 export function mainsText(ref: RotationProject['members'][number], element: string | undefined): string {
+  if (ref.noArtifacts && !ref.pieces?.length) return 'sem artefatos';
   const label = (stat: string) => (stat === 'DMG%' ? `${element ?? 'Elemental'}%` : MAIN_LABEL[stat] ?? stat);
   return [ref.artifacts.sands, ref.artifacts.goblet, ref.artifacts.circlet].map(label).join(' · ');
 }
 
 /** "4 pç", "2+2 pç" ou "2 pç" conforme o set escolhido. */
 export function setPiecesText(ref: RotationProject['members'][number]): { name: string; pieces: string } {
+  if (ref.noArtifacts && !ref.pieces?.length) return { name: 'Sem artefatos', pieces: '' };
   if (ref.primarySet && ref.secondarySet) return { name: `${ref.primarySet} + ${ref.secondarySet}`, pieces: '2+2 pç' };
   if (ref.primarySet) return { name: ref.primarySet, pieces: ref.fourPiece === false ? '2 pç' : '4 pç' };
   return { name: 'Sem set', pieces: '' };

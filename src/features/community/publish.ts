@@ -3,6 +3,7 @@ import { analyzeProject, effectiveDuration, parseProject, resolveProject, type R
 import { getPublic, publishTeam, unpublishTeam } from '../../online/api';
 import { cloneProject, loadStoredProject, saveProject } from '../rotation/persistence';
 import type { LoadedData } from '../rotation/data';
+import { withoutGear } from '../rotation/teamOps';
 import { adminToken, forgetPublished, ownedPublic, publishedOf, rememberPublished } from './published';
 import { hitTypeLookup, rotationHits } from '../card/cardModel';
 import { buildSummary } from './teamSummary';
@@ -40,7 +41,7 @@ export const unpublishProject = (projectId: string): Promise<void> => {
 /** "Utilizar": baixa o time da galeria e salva uma cópia nos seus Times. Devolve o id da cópia. */
 export async function useTeam(publicId: string): Promise<string> {
   const meta = await getPublic(publicId);
-  const copy = cloneProject(parseProject(meta.dados), meta.nome);
+  const copy = cloneProject(withoutGear(parseProject(meta.dados)), meta.nome);
   saveProject({ ...copy, meta: { ...copy.meta, shared: false, favorite: false } });
   return copy.id;
 }

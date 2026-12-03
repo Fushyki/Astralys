@@ -96,7 +96,6 @@ export function AppHeader({ projectId, memberName, projectName, onRename, favori
     { to: '/comunidade', label: 'Comunidade', on: pathname.startsWith('/comunidade') || pathname.startsWith('/p/') },
     { to: '/personagens', label: 'Personagens', on: pathname.startsWith('/personagens') },
     { to: '/inventario', label: 'Inventário', on: pathname.startsWith('/inventario') },
-    { to: '/scanner', label: 'Scanner', on: pathname.startsWith('/scanner') },
     { to: projectId ? `${base}/recarga` : '/recarga', label: 'Recarga', on: pathname.endsWith('/recarga') },
     { to: projectId ? `/comparar?a=${projectId}` : '/comparar', label: 'Comparar', on: pathname.startsWith('/comparar') },
     ...(projectId

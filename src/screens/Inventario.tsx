@@ -122,7 +122,6 @@ export default function Inventario() {
               <div><b className="v num">{formatInt(good.weapons.length)}</b><span className="l">armas</span></div>
               <div><b className="v num">{formatInt(good.characters.length)}</b><span className="l">personagens</span></div>
               <div><b className="v num">{formatInt(good.artifacts.filter((x) => !x.location).length)}</b><span className="l">peças livres</span></div>
-              {sets[0] && <div><b className="v">{setName(sets[0][0])?.name ?? sets[0][0]}</b><span className="l">set mais comum · {sets[0][1]} peças</span></div>}
             </div>
           ) : (
             <div className="kpis empty">

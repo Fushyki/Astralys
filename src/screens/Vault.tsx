@@ -18,6 +18,7 @@ import { copyCardImage, DOWNLOADED_INSTEAD } from './card/copyCard';
 import { POSTER_SIZE, PosterCard, ScaledPoster } from './card/PosterCard';
 import { publishedOf, saveAuthor, savedAuthor } from '../features/community/published';
 import { publishProject, unpublishProject } from '../features/community/publish';
+import { wakeServer } from '../online/api';
 import { Turnstile, TURNSTILE_ENABLED } from '../features/community/Turnstile';
 import { ONLINE_ENABLED } from '../online/config';
 import { NO_FILTERS, filterProjects, type VaultFilters } from '../features/vault/vaultModel';
@@ -40,6 +41,10 @@ export default function Vault() {
   const jsonInput = useRef<HTMLInputElement>(null);
 
   const refresh = () => setItems(listProjects());
+  // O servidor da galeria dorme sem uso: acorda já, para "Compartilhar" responder rápido.
+  useEffect(() => {
+    if (ONLINE_ENABLED) wakeServer().catch(() => undefined);
+  }, []);
   const characters = data?.game.characters ?? [];
   const characterOf = (name: string) => characters.find((c) => c.name === name);
   const elementOf = (name: string) => characterOf(name)?.element;
@@ -110,7 +115,7 @@ export default function Vault() {
     const current = loadProject(id);
     if (!current || !data) return;
     setError(null);
-    setShareMsg(null);
+    setShareMsg('Publicando… Se o servidor estiver dormindo, pode levar até 1 minuto.');
     try {
       saveAuthor(name);
       const pubId = await publishProject(current, await dataFor(data, current), name, token);
@@ -126,6 +131,7 @@ export default function Vault() {
       setShareMsg(`${copied ? 'Link copiado' : 'Link do time'}: ${link}`);
       if (copied) toast('Link público copiado.');
     } catch (e) {
+      setShareMsg(null);
       setError(e instanceof Error ? e.message : 'Não foi possível atualizar o compartilhamento.');
     }
   };

@@ -38,11 +38,35 @@ export function messageOf(status: number, body: unknown): string {
   return STATUS_TEXT[status] ?? `Erro ${status} ao falar com o servidor.`;
 }
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+/**
+ * O backend roda no plano gratuito do Render: depois de ~15 min sem uso ele dorme e o primeiro pedido espera
+ * ele acordar (30 s a 1 min, às vezes mais). Por isso: leituras (GET) tentam de novo sozinhas até `WAKE_BUDGET_MS`,
+ * e quem escreve (POST/DELETE) acorda o servidor ANTES (`wakeServer`) para não repetir uma publicação.
+ */
+const REQUEST_TIMEOUT_MS = 20_000;
+// Escrita com servidor já acordado: espera mais, porque cortar a espera NÃO cancela no servidor (o time seria
+// publicado sem o navegador guardar o token, e só apareceria depois de um F5).
+const WRITE_TIMEOUT_MS = 45_000;
+const WAKE_BUDGET_MS = 100_000;
+const RETRY_STATUS = new Set([0, 502, 503, 504]); // 0 = sem resposta; 50x = o proxy do Render enquanto o servidor sobe
+const TIMEOUT_MSG = 'O servidor demorou demais para responder. Tente de novo em instantes.';
+
+/** Avisos para a tela ("acordando o servidor…"). */
+type WakeListener = (waking: boolean) => void;
+const listeners = new Set<WakeListener>();
+export const onServerWaking = (fn: WakeListener): (() => void) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+const notify = (waking: boolean) => listeners.forEach((fn) => fn(waking));
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function once<T>(path: string, init: RequestInit, timeoutMs: number): Promise<T> {
   const { headers, ...rest } = init;
   // AbortSignal.timeout não existe no Safari 15. O limite corta a espera se o servidor estiver fora do ar ou dormindo.
   const timeout = new AbortController();
-  const timer = setTimeout(() => timeout.abort(), 20_000);
+  const timer = setTimeout(() => timeout.abort(), timeoutMs);
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, {
@@ -52,7 +76,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     });
   } catch (e) {
     clearTimeout(timer);
-    if (timeout.signal.aborted) throw new ApiError('O servidor demorou demais para responder. Tente de novo em instantes.', 0);
+    if (timeout.signal.aborted) throw new ApiError(TIMEOUT_MSG, 0);
     throw new ApiError('Não consegui falar com o servidor. Verifique a conexão.', 0);
   }
   let body: unknown = null;
@@ -64,6 +88,58 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   clearTimeout(timer);
   if (!res.ok) throw new ApiError(messageOf(res.status, body), res.status);
   return body as T;
+}
+
+/** Tenta de novo enquanto o servidor acorda (só para pedidos que podem se repetir sem efeito colateral). */
+export async function withWakeRetry<T>(run: () => Promise<T>, budgetMs = WAKE_BUDGET_MS, now = () => Date.now(), wait = sleep): Promise<T> {
+  const start = now();
+  let delay = 2_000;
+  let retrying = false;
+  try {
+    for (;;) {
+      try {
+        return await run();
+      } catch (e) {
+        const retry = e instanceof ApiError && RETRY_STATUS.has(e.status) && now() - start + delay < budgetMs;
+        if (!retry) {
+          if (e instanceof ApiError && e.status === 0 && retrying) {
+            throw new ApiError('O servidor não acordou a tempo. Tente de novo em alguns segundos.', 0);
+          }
+          throw e;
+        }
+        if (!retrying) notify((retrying = true));
+        await wait(delay);
+        delay = Math.min(delay * 2, 10_000);
+      }
+    }
+  } finally {
+    if (retrying) notify(false);
+  }
+}
+
+async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const method = (init.method ?? 'GET').toUpperCase();
+  if (method === 'GET') return withWakeRetry(() => once<T>(path, init, REQUEST_TIMEOUT_MS));
+  await wakeServer();
+  return once<T>(path, init, WRITE_TIMEOUT_MS);
+}
+
+let waking: Promise<void> | null = null;
+let awakeAt = 0;
+/**
+ * Acorda o servidor (GET / é leve, não toca no banco). Chamado ao abrir a Comunidade, o Vault e o link público,
+ * e antes de publicar/despublicar. Pedidos ao mesmo tempo partilham a mesma espera.
+ */
+export function wakeServer(): Promise<void> {
+  if (!API_URL || Date.now() - awakeAt < 5 * 60_000) return Promise.resolve();
+  waking ??= withWakeRetry(() => once<unknown>('/', {}, REQUEST_TIMEOUT_MS))
+    .then(() => {
+      awakeAt = Date.now();
+    })
+    .finally(() => {
+      waking = null;
+    });
+  return waking;
 }
 
 /** Time da galeria (sem conta). `resumo` é o `TeamSummary` calculado por quem publicou. */

@@ -13,7 +13,7 @@ import { removeAsAdmin, unpublishPublic, useTeam } from '../features/community/p
 import { ownedPublic, rememberReported, reportedTeams } from '../features/community/published';
 import { validTeams } from '../features/community/teamSummary';
 import { useGameData, type LoadedData } from '../features/rotation/data';
-import { listTeams, reportTeam, type CommunityTeam } from '../online/api';
+import { listTeams, onServerWaking, reportTeam, type CommunityTeam } from '../online/api';
 import { ONLINE_ENABLED } from '../online/config';
 import './comunidade.css';
 
@@ -60,6 +60,9 @@ export default function Comunidade() {
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   const [error, setError] = useState('');
   const [offset, setOffset] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [waking, setWaking] = useState(false);
+  useEffect(() => onServerWaking(setWaking), []);
 
   const navigate = useNavigate();
   const isAdmin = useSettings((st) => st.adminOk);
@@ -134,7 +137,7 @@ export default function Comunidade() {
       cancelled = true;
       clearTimeout(t);
     };
-  }, [q, personagem, versao, offset]);
+  }, [q, personagem, versao, offset, reload]);
 
   const filtered = !!(q || personagem || versao);
 
@@ -161,7 +164,12 @@ export default function Comunidade() {
           {filtered && <button type="button" className="dz-btn" onClick={() => { setQ(''); setPersonagem(''); setVersao(''); }}>Limpar filtros</button>}
         </section>
 
-        {state === 'error' && <p className="dz-error" role="alert">{error || 'Não consegui abrir a galeria.'}</p>}
+        {state === 'error' && (
+          <div className="dz-error" role="alert">
+            <p>{error || 'Não consegui abrir a galeria.'}</p>
+            <button type="button" className="dz-btn" onClick={() => setReload((n) => n + 1)}>Tentar de novo</button>
+          </div>
+        )}
         {state === 'ok' && ONLINE_ENABLED && shown.length === 0 && (
           <div className="dz-panel cm-empty">
             <h2 className="h2">Nenhum time encontrado</h2>
@@ -186,7 +194,11 @@ export default function Comunidade() {
           ))}
         </ul>
 
-        {state === 'loading' && <p className="muted" role="status">Carregando…</p>}
+        {state === 'loading' && (
+          <p className="muted" role="status">
+            {waking ? 'Acordando o servidor da galeria (ele dorme quando fica sem uso). Pode levar até 1 minuto…' : 'Carregando…'}
+          </p>
+        )}
         {state === 'ok' && more && <button type="button" className="dz-btn cm-loadmore" onClick={() => setOffset(items.length)}>Carregar mais</button>}
       </main>
     </div>

@@ -62,14 +62,14 @@ const notify = (waking: boolean) => listeners.forEach((fn) => fn(waking));
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function once<T>(path: string, init: RequestInit, timeoutMs: number): Promise<T> {
+async function once<T>(path: string, init: RequestInit, timeoutMs: number, base = API_URL): Promise<T> {
   const { headers, ...rest } = init;
   // AbortSignal.timeout não existe no Safari 15. O limite corta a espera se o servidor estiver fora do ar ou dormindo.
   const timeout = new AbortController();
   const timer = setTimeout(() => timeout.abort(), timeoutMs);
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    res = await fetch(`${base}${path}`, {
       signal: timeout.signal,
       ...rest,
       // Sem corpo, sem Content-Type: ele faz o navegador mandar um OPTIONS antes de todo GET (uma viagem a mais, e no servidor dormindo, uma espera a mais).
@@ -118,9 +118,9 @@ export async function withWakeRetry<T>(run: () => Promise<T>, budgetMs = WAKE_BU
   }
 }
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function call<T>(path: string, init: RequestInit = {}, base = API_URL): Promise<T> {
   const method = (init.method ?? 'GET').toUpperCase();
-  if (method === 'GET') return withWakeRetry(() => once<T>(path, init, REQUEST_TIMEOUT_MS));
+  if (method === 'GET') return withWakeRetry(() => once<T>(path, init, REQUEST_TIMEOUT_MS, base));
   await wakeServer();
   return once<T>(path, init, WRITE_TIMEOUT_MS);
 }
@@ -159,14 +159,34 @@ export const getPublic = async (id: string): Promise<PublicProject> => {
   return { id: t.id, nome: t.nome, character_name: t.members[0] ?? '', author: t.author, dados: t.dados, atualizado_em: t.criado_em };
 };
 
+const PROD = import.meta.env.PROD;
+const BUST_KEY = 'astralys:lista-t';
+// Guardado no navegador: um F5 logo depois de publicar também precisa furar o cache.
+let listBust = (() => {
+  try {
+    return Number(localStorage.getItem(BUST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+})();
+const fresh = <T,>(r: T): T => {
+  listBust = Date.now();
+  try {
+    localStorage.setItem(BUST_KEY, String(listBust));
+  } catch {
+    /* sem armazenamento: vale só até o F5 */
+  }
+  return r;
+};
+
 export const publishTeam = (body: { nome: string; author: string; version: string; members: string[]; resumo: unknown; dados: unknown; turnstile_token?: string }) =>
-  call<{ id: string; edit_token: string }>('/times', { method: 'POST', body: JSON.stringify(body) });
+  call<{ id: string; edit_token: string }>('/times', { method: 'POST', body: JSON.stringify(body) }).then(fresh);
 
 export const unpublishTeam = (id: string, auth: { editToken?: string; adminToken?: string }) =>
   call<{ mensagem: string }>(`/times/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { 'X-Edit-Token': auth.editToken ?? '', 'X-Admin-Token': auth.adminToken ?? '' },
-  });
+  }).then(fresh);
 
 /** Denuncia um time da galeria; com 3 denúncias de endereços diferentes o servidor o esconde. */
 export const reportTeam = (id: string) => call<{ mensagem: string }>(`/times/${encodeURIComponent(id)}/denunciar`, { method: 'POST' });
@@ -176,7 +196,9 @@ export const listTeams = (f: { q: string; personagem: string; versao: string; of
   if (f.q.trim()) qs.set('q', f.q.trim());
   if (f.personagem) qs.set('personagem', f.personagem);
   if (f.versao) qs.set('versao', f.versao);
-  return call<CommunityTeam[]>(`/times?${qs}`);
+  // Em produção a lista vem de `/api/times` (Vercel, com cache que não dorme); depois de publicar/remover, `t` fura o cache.
+  if (listBust) qs.set('t', String(listBust));
+  return call<CommunityTeam[]>(PROD ? `/api/times?${qs}` : `/times?${qs}`, {}, PROD ? '' : API_URL);
 };
 
 

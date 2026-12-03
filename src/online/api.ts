@@ -72,7 +72,8 @@ async function once<T>(path: string, init: RequestInit, timeoutMs: number): Prom
     res = await fetch(`${API_URL}${path}`, {
       signal: timeout.signal,
       ...rest,
-      headers: { 'Content-Type': 'application/json', ...headers },
+      // Sem corpo, sem Content-Type: ele faz o navegador mandar um OPTIONS antes de todo GET (uma viagem a mais, e no servidor dormindo, uma espera a mais).
+      headers: { ...(rest.body ? { 'Content-Type': 'application/json' } : {}), ...headers },
     });
   } catch (e) {
     clearTimeout(timer);

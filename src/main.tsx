@@ -7,9 +7,13 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import './index.css';
 import { installDeployRecovery } from './app/reloadOnce';
 import { installImageRetry } from './app/retryImages';
+import { wakeServer } from './online/api';
+import { ONLINE_ENABLED } from './online/config';
 
 installDeployRecovery();
 installImageRetry();
+// O servidor da galeria (Render gratuito) dorme sem uso: acorda já na abertura do site, não só ao entrar na Comunidade.
+if (ONLINE_ENABLED) wakeServer().catch(() => undefined);
 // As fontes do index.html entram sem travar a primeira pintura; ligadas aqui porque a CSP não aceita `onload` na página.
 document.getElementById('fontes')?.setAttribute('media', 'all');
 

@@ -1,5 +1,5 @@
 /** Galeria da comunidade (/comunidade): times publicados sem conta, com busca por personagem e a rotação de cada um. */
-import { Component, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../app/AppHeader';
 import { Button } from '../design/Button';
@@ -18,6 +18,24 @@ import { ONLINE_ENABLED } from '../online/config';
 import './comunidade.css';
 
 const PAGE = 24;
+
+// Última primeira página sem filtros: a tela abre com ela na hora e se atualiza quando o servidor responde (ele pode estar acordando).
+const CACHE_KEY = 'astralys:comunidade:v1';
+const readCache = (): CommunityTeam[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(CACHE_KEY) ?? '[]');
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+};
+const writeCache = (v: CommunityTeam[]) => {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(v));
+  } catch {
+    /* sem armazenamento: só perde o atalho */
+  }
+};
 
 /** Um card que quebra ao desenhar some sozinho; o resto da galeria continua. */
 class CardBoundary extends Component<{ id: string; children: ReactNode }, { failed: boolean }> {
@@ -55,9 +73,10 @@ export default function Comunidade() {
   const [q, setQ] = useState('');
   const [personagem, setPersonagem] = useState('');
   const [versao, setVersao] = useState('');
-  const [items, setItems] = useState<CommunityTeam[]>([]);
+  const cached = useRef(readCache());
+  const [items, setItems] = useState<CommunityTeam[]>(cached.current);
   const [more, setMore] = useState(false);
-  const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [state, setState] = useState<'loading' | 'ok' | 'error'>(cached.current.length ? 'ok' : 'loading');
   const [error, setError] = useState('');
   const [offset, setOffset] = useState(0);
   const [reload, setReload] = useState(0);
@@ -117,13 +136,16 @@ export default function Comunidade() {
   useEffect(() => {
     if (!ONLINE_ENABLED) { setState('ok'); return; } // sem servidor configurado: só o aviso, sem ficar carregando
     let cancelled = false;
-    setState('loading');
-    // espera o usuário parar de digitar (só na primeira página)
+    const stale = cached.current.length > 0 && offset === 0 && !q && !personagem && !versao;
+    cached.current = [];
+    if (!stale) setState('loading');
+    // espera o usuário parar de digitar (só quando há texto)
     const t = setTimeout(() => {
       listTeams({ q, personagem, versao, offset, limit: PAGE })
         .then((r) => {
           if (cancelled) return;
           setItems((prev) => (offset === 0 ? r : [...prev, ...r]));
+          if (offset === 0 && !q && !personagem && !versao) writeCache(r);
           setMore(r.length === PAGE);
           setState('ok');
         })
@@ -132,7 +154,7 @@ export default function Comunidade() {
           setError(e.message);
           setState('error');
         });
-    }, offset === 0 ? 300 : 0);
+    }, q ? 300 : 0);
     return () => {
       cancelled = true;
       clearTimeout(t);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestOwned, cacheKey, contextSig, ownershipOf, rankByDps, refineFor, teamsWith, toggleWeapon } from '../../src/features/simular/simularModel';
+import { bestOwned, cacheKey, constellationRows, contextSig, ownershipOf, rankByDps, refineFor, teamsWith, toggleWeapon } from '../../src/features/simular/simularModel';
 import { sampleForApp } from '../../src/features/rotation/persistence';
 
 describe('Simular', () => {
@@ -29,6 +29,15 @@ describe('Simular', () => {
     const parts = { team: 't', character: 'Mavuika', weapon: 'A', refinement: 1, constellation: 0, inventory: 'i', context: 'c' };
     for (const other of [{ weapon: 'B' }, { refinement: 5 }, { constellation: 1 }, { inventory: 'j' }, { context: 'd' }, { team: 'u' }])
       expect(cacheKey({ ...parts, ...other })).not.toBe(cacheKey(parts));
+  });
+
+  it('trocar "Calcular com" invalida só as constelações', () => {
+    const done = new Set(['A|0', 'A|1', 'B|0']);
+    const has = (w: string, c: number) => done.has(`${w}|${c}`);
+    const antes = constellationRows([1, 0], 'A', has, {});
+    expect(antes).toEqual([{ constellation: 0, weapon: 'A', stale: false }, { constellation: 1, weapon: 'A', stale: false }]);
+    // Agora com a B: a C0 dela já existe (é a linha do ranking); a C1 fica apagada com o número da A.
+    expect(constellationRows([0, 1], 'B', has, { 0: 'A', 1: 'A' })).toEqual([{ constellation: 0, weapon: 'B', stale: false }, { constellation: 1, weapon: 'A', stale: true }]);
   });
 
   it('ordena por DPS e acha a melhor que você já tem', () => {

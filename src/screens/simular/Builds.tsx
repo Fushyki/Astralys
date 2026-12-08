@@ -1,5 +1,5 @@
 /** A simulação de um personagem num time: cada arma marcada recebe a melhor build do inventário, na rotação do time. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ButtonLink } from '../../design/Button';
 import { WEAPON_LABEL } from '../../design/CharacterPickerDialog';
 import { elementColor } from '../../design/elements';
@@ -11,7 +11,7 @@ import { loadGood } from '../../features/good/goodStore';
 import { covers, teamNames, type LoadedData } from '../../features/rotation/data';
 import { EngineClient } from '../../features/rotation/engineClient';
 import { weaponsFor } from '../../features/rotation/teamOps';
-import { MAX_WEAPONS, bestOwned, cacheKey, contextSig, hashOf, ownershipOf, rankByDps, refineFor, toggleWeapon } from '../../features/simular/simularModel';
+import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, toggleWeapon } from '../../features/simular/simularModel';
 import { compact, formatDecimal, formatInt } from '../../ui/format';
 import { currentBuild, type SimResult } from './engine';
 import { SIM_CACHE, useQueue, type SimJob } from './useQueue';
@@ -56,11 +56,28 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   };
 
   /** O que o usuário mandou otimizar (null = parado). Desmarcar tira da fila; o que terminou fica no cache. */
-  const [plan, setPlan] = useState<{ weapons: string[] } | null>(null);
+  const [plan, setPlan] = useState<{ weapons: string[]; cons: number[] } | null>(null);
+  const [cons, setCons] = useState<number[]>([]);
+  /** "Calcular com": vazio = a melhor do ranking. */
+  const [calcWith, setCalcWith] = useState('');
   const constellation = ref.constellation ?? 0;
   const jobs = chosen.map((weapon) => ({ weapon, ...jobOf(weapon, constellation) }));
-  const queue = useQueue(plan ? jobs.filter((j) => plan.weapons.includes(j.weapon)) : [], input);
+  const ranked = rankByDps(jobs.flatMap((j) => (SIM_CACHE.has(j.key) ? [{ weapon: j.weapon, ...SIM_CACHE.get(j.key)! }] : [])));
+  const best = ranked[0];
+  const calcOptions = ranked.filter((r) => inventory.has(r.weapon)).map((r) => r.weapon);
+  const calcWeapon = calcOptions.includes(calcWith) ? calcWith : best?.weapon;
+  const conJobs = calcWeapon ? [...cons].sort((a, b) => a - b).map((c) => ({ constellation: c, ...jobOf(calcWeapon, c) })) : [];
+  // Armas primeiro, constelações depois.
+  const queue = useQueue(plan ? [...jobs.filter((j) => plan.weapons.includes(j.weapon)), ...conJobs.filter((j) => plan.cons.includes(j.constellation))] : [], input);
   const { next } = queue;
+
+  const conResult = (weapon: string, c: number) => SIM_CACHE.get(jobOf(weapon, c).key);
+  const shown = useRef<Record<number, string>>({});
+  const conRows = constellationRows(cons, calcWeapon, (w, c) => !!conResult(w, c), shown.current);
+  for (const r of conRows) if (!r.stale && r.weapon) shown.current[r.constellation] = r.weapon;
+  const conTop = Math.max(1, ...conRows.map((r) => (r.weapon ? conResult(r.weapon, r.constellation)?.dps ?? 0 : 0)));
+  const planned = conJobs.filter((j) => plan?.cons.includes(j.constellation));
+  const conRunning = planned.some((j) => j.key === next?.key);
 
   const [current, setCurrent] = useState<SimResult | string | null>(null);
   useEffect(() => {
@@ -77,9 +94,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   }, [input]);
   const now = current && typeof current !== 'string' ? current : null;
 
-  const ranked = rankByDps(jobs.flatMap((j) => (SIM_CACHE.has(j.key) ? [{ weapon: j.weapon, ...SIM_CACHE.get(j.key)! }] : [])));
   const pending = jobs.filter((j) => !SIM_CACHE.has(j.key));
-  const best = ranked[0];
   const owned = bestOwned(ranked, inventory);
   const swaps = (r: SimResult) => {
     if (!r.build || !now?.build) return '';
@@ -87,7 +102,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
     const n = r.build.pieces.filter((p) => !mine.has(artifactSig(p))).length;
     return n ? ` · troca ${n} ${n === 1 ? 'peça' : 'peças'}` : ' · com as peças atuais';
   };
-  const runs = chosen.length;
+  const runs = chosen.length + cons.length;
   const from = team.author ? `time da Comunidade: ${team.name} (por ${team.author})` : team.name;
   // Só para o e2e conferir que os outros membros chegam como o autor publicou.
   const gear = project.members.map((m) => `${m.character}:${m.weapon}:R${m.refinement ?? 1}`).join('|');
@@ -136,7 +151,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
         </Panel>
       ) : (
         <>
-          <Panel bar title="O que otimizar" badge={<span className="dz-badge num">{chosen.length} {chosen.length === 1 ? 'arma' : 'armas'}</span>}>
+          <Panel bar title="O que otimizar" badge={<span className="dz-badge num">{chosen.length} {chosen.length === 1 ? 'arma' : 'armas'} · {cons.length} {cons.length === 1 ? 'constelação' : 'constelações'}</span>}>
             <div className="sm-opt">
               <div className="sm-weapons">
                 <div className="sm-row-head">
@@ -161,14 +176,23 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                   {showing === 'minhas' && !inventory.size && <p className="note">Nenhuma arma deste tipo no inventário. Veja “Todas do jogo”.</p>}
                 </div>
               </div>
+              <div className="sm-side">
+              <span className="sm-lb">Constelações</span>
+              <div className="sm-cons" role="group" aria-label="Constelações a otimizar">
+                {[0, 1, 2, 3, 4, 5, 6].map((c) => (
+                  <button key={c} type="button" aria-pressed={cons.includes(c)} onClick={() => setCons(cons.includes(c) ? cons.filter((x) => x !== c) : [...cons, c])}>C{c}</button>
+                ))}
+              </div>
+              <span className="note">Cada constelação marcada roda o otimizador de novo: as que mudam taxa, dano crítico ou atributos podem trocar a build.</span>
               <div className="sm-go">
                 <b>{runs} {runs === 1 ? 'otimização' : 'otimizações'}</b>
-                <span className="note">Uma por arma. Até {MAX_WEAPONS} armas por vez; as já calculadas ficam guardadas.</span>
+                <span className="note">Uma por arma e uma por constelação. Até {MAX_WEAPONS} armas por vez; as já calculadas ficam guardadas.</span>
                 <span className="sm-warn">Quanto mais armas e constelações, mais demora. Num DPS com inventário grande, cada otimização pode levar perto de um minuto.</span>
                 <div>
                   <Button onClick={() => setPlan(null)} disabled={!next}>Parar</Button>
-                  <Button variant="primary" disabled={!runs || !!next || !input} onClick={() => { queue.clearErrors(); setPlan({ weapons: chosen }); }}>Otimizar {runs} {runs === 1 ? 'build' : 'builds'}</Button>
+                  <Button variant="primary" disabled={!runs || !!next || !input} onClick={() => { queue.clearErrors(); setPlan({ weapons: chosen, cons }); }}>Otimizar {runs} {runs === 1 ? 'build' : 'builds'}</Button>
                 </div>
+              </div>
               </div>
             </div>
           </Panel>
@@ -183,6 +207,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
             {kpi('Melhor que você já tem', owned, owned ? `${buildText(owned)}${swaps(owned)}` : '', '')}
           </section>
 
+          <div className="sm-results">
           <Panel bar title="Ranking de armas" badge={<span className="dz-badge num">{ranked.length} de {jobs.length} calculadas</span>}>
             <div className="sm-scroll">
               <table className="sm-rank">
@@ -224,6 +249,41 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
               {!jobs.length && <p className="note">Marque ao menos uma arma.</p>}
             </div>
           </Panel>
+
+          <Panel bar title="Constelações" badge={conRunning ? <span className="dz-badge num">recalculando {planned.filter((j) => SIM_CACHE.has(j.key)).length + 1} de {planned.length}</span> : undefined}>
+            <label className="dz-field">
+              <span>Calcular com</span>
+              <select value={calcOptions.includes(calcWith) ? calcWith : ''} onChange={(e) => setCalcWith(e.target.value)} aria-label="Calcular com">
+                <option value="">Melhor do ranking{best ? ` · ${best.weapon}` : ''}</option>
+                {calcOptions.map((w) => <option key={w} value={w}>{w} (você tem)</option>)}
+              </select>
+            </label>
+            {conRunning && conRows.some((r) => r.stale) && <p className="sm-moved" role="status">A melhor arma mudou: as constelações estão sendo recalculadas com ela. As antigas ficam apagadas até terminar.</p>}
+            <ul className="sm-conrows">
+              {conRows.map((r) => {
+                const result = r.weapon ? conResult(r.weapon, r.constellation) : undefined;
+                const c0 = r.weapon ? conResult(r.weapon, 0) : undefined;
+                const job = conJobs.find((j) => j.constellation === r.constellation);
+                const gain = r.constellation === 0 ? 'base' : result && c0 ? delta(result.dps, c0.dps).text : result ? 'sem C0' : '';
+                return (
+                  <li key={r.constellation} data-c={r.constellation} data-stale={r.stale}>
+                    <b>C{r.constellation}</b>
+                    {result ? (
+                      <span className="sm-bar" title={`${formatInt(result.dps)} DPS do time · ${buildText(result)}`}><span style={{ width: `${(result.dps / conTop) * 100}%` }} /></span>
+                    ) : (
+                      <small>{job && (queue.errors[job.key] ?? (next?.key === job.key ? `calculando · ${Math.round(queue.percent * 100)}%` : plan?.cons.includes(r.constellation) ? 'na fila' : 'ainda não calculada'))}</small>
+                    )}
+                    <span className="num">{gain}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            {!cons.length && <p className="note">Marque constelações em “O que otimizar”.</p>}
+            {!!cons.length && !calcWeapon && <p className="note">Calcule ao menos uma arma para comparar as constelações.</p>}
+            {!!cons.length && !cons.includes(0) && <p className="note">Marque a C0 para ver o ganho sobre ela.</p>}
+            <p className="note sm-foot">Ganho de DPS do time sobre a C0.</p>
+          </Panel>
+          </div>
         </>
       )}
     </>

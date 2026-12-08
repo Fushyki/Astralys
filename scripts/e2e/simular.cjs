@@ -167,6 +167,26 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   const equippedRow = (await rows()).find((r) => r.equipped === 'true');
   check('a linha da arma equipada tem o DPS da build atual', equippedRow.dps === atual, `${equippedRow.dps} x ${atual}`);
 
+  // ---- Constelações ----
+  await page.click('[aria-label="Constelações a otimizar"] button:text-is("C0")');
+  await page.click('[aria-label="Constelações a otimizar"] button:text-is("C1")');
+  check('o contador soma armas e constelações', /4 otimizações/.test(await page.textContent('.sm-go')), await page.textContent('.sm-go > b'));
+  await page.click('button:has-text("Otimizar 4 builds")');
+  await page.waitForSelector('.sm-conrows li[data-c="1"] .sm-bar', { timeout: 120000 });
+  const gains = await page.$$eval('.sm-conrows li', (l) => l.map((x) => x.querySelector('.num').textContent));
+  check('C0 é a base e a C1 mostra o ganho sobre ela', gains[0] === 'base' && /^[+−][\d.,]+%$/.test(gains[1]), gains.join(' | '));
+  const options = await page.$$eval('select[aria-label="Calcular com"] option', (o) => o.map((x) => x.textContent));
+  check('"Calcular com" começa na melhor do ranking e lista as armas que você tem', /^Melhor do ranking · /.test(options[0]) && options.length === 3, options.join(' | '));
+  const worst = (await rows())[1].weapon;
+  await page.selectOption('select[aria-label="Calcular com"]', worst);
+  await page.waitForFunction(() => document.querySelectorAll('.sm-conrows li[data-stale="false"] .sm-bar').length === 2, null, { timeout: 120000 });
+  check('trocar "Calcular com" recalcula as constelações e não mexe no ranking', (await rows()).length === 2);
+  await page.screenshot({ path: path.join(OUT, 'simular-constelacoes.png'), fullPage: true });
+  for (const width of [1366, 1600]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.screenshot({ path: path.join(OUT, `simular-builds-${width}.png`), fullPage: true });
+  }
+
   await browser.close();
   console.log('\nProblemas de consola:', problems.length ? '\n' + problems.join('\n') : 'nenhum');
   console.log(`\n${results.filter(Boolean).length}/${results.length} verificações OK`);

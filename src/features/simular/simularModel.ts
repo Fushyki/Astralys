@@ -50,3 +50,22 @@ export const ownershipOf = (weapon: string, equipped: string, inventory: Readonl
 /** A melhor linha (já ordenada) cuja arma está no inventário. */
 export const bestOwned = <T extends { weapon: string }>(ranked: readonly T[], inventory: ReadonlySet<string>): T | undefined =>
   ranked.find((r) => inventory.has(r.weapon));
+
+export interface ConstellationRow {
+  constellation: number;
+  /** Arma do resultado mostrado (ausente = nada calculado ainda). */
+  weapon?: string;
+  /** Resultado de uma arma anterior, enquanto o da nova não chega. */
+  stale: boolean;
+}
+
+/** Cada constelação mostra o resultado com a arma de "Calcular com"; sem ele, o último que mostrou, apagado. */
+export const constellationRows = (
+  marked: readonly number[],
+  weapon: string | undefined,
+  has: (weapon: string, constellation: number) => boolean,
+  shown: Readonly<Record<number, string>>,
+): ConstellationRow[] =>
+  [...marked].sort((a, b) => a - b).map((constellation) =>
+    weapon && has(weapon, constellation) ? { constellation, weapon, stale: false } : { constellation, weapon: shown[constellation], stale: !!shown[constellation] },
+  );

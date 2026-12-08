@@ -280,6 +280,17 @@ describe('peças reais no personagem (MemberRef.pieces)', () => {
     expect(sets(rp.team.members[0])).toEqual(sets(top.config));
   });
 
+  it('as peças equipadas não vazam o bônus de set para as builds testadas', () => {
+    const pieces = inventory(6).artifacts.filter((x) => x.setKey === 'ObsidianCodex').slice(0, 4);
+    expect(pieces.length).toBe(4);
+    const vec = new Float64Array(DIMS);
+    const value = (ref: typeof base.ref, primarySet?: string) => createEvaluator({ ...base, ref, objective: { kind: 'team' } }).evaluate(vec, { primarySet });
+    const equipped = { ...base.ref, pieces };
+    expect(value(equipped)).toBe(value(base.ref));
+    expect(value(equipped, "Gladiator's Finale")).toBe(value(base.ref, "Gladiator's Finale"));
+    expect(value(equipped, 'Obsidian Codex')).toBeGreaterThan(value(equipped));
+  });
+
   it('com menos de 5 peças, as posições vazias não contam (sem ATK de pluma nem HP de flor)', () => {
     const good = inventory(2);
     const flower = good.artifacts.find((a) => a.slotKey === 'flower')!;

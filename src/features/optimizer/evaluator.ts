@@ -133,7 +133,8 @@ export function createEvaluator(input: EvaluatorInput): Evaluator {
     const key = configKey(config);
     let hit = cache.get(key);
     if (!hit) {
-      const ref: MemberRef = { ...input.ref, primarySet: config.primarySet, secondarySet: config.secondarySet, fourPiece: config.fourPiece };
+      // Sem as peças equipadas: com elas, `resolveMember` tira o set das peças reais e ignora o set da build testada.
+      const ref: MemberRef = { ...input.ref, pieces: undefined, noArtifacts: undefined, primarySet: config.primarySet, secondarySet: config.secondarySet, fourPiece: config.fourPiece };
       const base = resolved.team.members.map((m, i) => (i === member ? resolveMember(ref, game, effects, resolved.team.config.minRollsPerSubstat, resolved.team.config.characterLevel, !!input.planilha) : m));
       // Só o membro refeito passa pelas regras: os outros já vieram finalizados e rodá-las de novo contaria duas vezes o que escala por nível.
       const done = finalizeMembers(base, !!input.planilha);

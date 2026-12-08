@@ -289,7 +289,7 @@ button.name { background: none; border: 1px solid transparent; border-radius: va
 .dz-settings-group { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .dz-settings .dz-seg { flex-wrap: wrap; }
 
-/* Fundo dos cards (config): Neutro tira a cor do personagem. */
+/* Fundo dos cards (config): "Padrão" (plain) tira a cor do personagem. */
 :root[data-card-bg='plain'] .pe-card,
 :root[data-card-bg='plain'] .dz-panel.rc-card { background: var(--surface); }
 /* Times: a faixa colorida do topo fica sempre; a config só troca o fundo do card (com a cor do personagem principal ou o fundo escuro liso). */

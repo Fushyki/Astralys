@@ -63,7 +63,7 @@ function SettingsMenu() {
           <h2 className="dz-settings-title">Configurações</h2>
           <div className="dz-settings-group">
             <span>Fundo dos cards</span>
-            <Segmented<CardBg> label="Fundo dos cards" value={cardBg} onChange={setCardBg} options={[{ value: 'color', label: 'Cor do personagem' }, { value: 'plain', label: 'Neutro' }]} />
+            <Segmented<CardBg> label="Fundo dos cards" value={cardBg} onChange={setCardBg} options={[{ value: 'plain', label: 'Padrão' }, { value: 'color', label: 'Estilizado' }]} />
           </div>
           <div className="dz-settings-group">
             <span>Cor do título dos cards</span>

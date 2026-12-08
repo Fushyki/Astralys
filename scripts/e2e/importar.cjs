@@ -91,8 +91,27 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.goto(importedUrl, { waitUntil: 'networkidle' });
   check('o projeto importado reabre pelo endereço', (await page.textContent('[data-testid="team-dps"]')) === '152.153');
 
+  // Simular: abas e link antigo
+  await page.goto(`${BASE}/comparar?a=exemplo&b=exemplo`, { waitUntil: 'networkidle' });
+  check('/comparar redireciona para /simular/times com a query', page.url() === `${BASE}/simular/times?a=exemplo&b=exemplo`, page.url());
+  await page.click('.dz-subnav a:has-text("Simular builds")');
+  await page.waitForSelector('h1:has-text("Simular builds")');
+  check('a aba Simular builds abre /simular', page.url() === `${BASE}/simular`, page.url());
+  await page.click('.dz-subnav a:has-text("Comparar times")');
+  await page.waitForSelector('h1:has-text("Comparar times")');
+  check('a aba Comparar times abre /simular/times', page.url() === `${BASE}/simular/times`, page.url());
+  for (const w of [1366, 1600]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    for (const [url, name] of [['/simular', 'simular'], ['/simular/times?a=exemplo&b=exemplo', 'simular-times']]) {
+      await page.goto(`${BASE}${url}`, { waitUntil: 'networkidle' });
+      if (name === 'simular-times') await page.waitForSelector('.pc-cmp', { timeout: 30000 });
+      await page.screenshot({ path: path.join(OUT, `${name}-${w}.png`) });
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
   // Comparar
-  await page.goto(`${BASE}/comparar?a=exemplo`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/simular/times?a=exemplo`, { waitUntil: 'networkidle' });
   check('Comparar sem B pede os dois times', /Escolha o time A e o time B/.test(await page.textContent('.dz-page')));
   const options = await page.$$eval('select[aria-label="Time B"] option', (o) => o.map((x) => x.value).filter(Boolean));
   await page.selectOption('select[aria-label="Time B"]', options.find((v) => v !== 'exemplo')); await settle();

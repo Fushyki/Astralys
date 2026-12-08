@@ -166,3 +166,8 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 ## 89. Redemoinho por elemento (#105, mesclado na main em 01/12)
 
 - Bônus próprios de Redemoinho Hydro (Mona C1, +15%) e Cryo (Diona C6 +40%, Qiqi A4 +50%), somados ao bônus geral de Redemoinho. O texto do jogo restringe ao elemento; o Genshin Optimizer aplica a todo Redemoinho: seguimos o texto.
+
+## 90. Tela Simular (regras do Davi, 07/12)
+
+- "Comparar" virou "Simular", com as abas Simular builds e Comparar times (parte 1, #115).
+- Para as próximas partes: refino fixo (4★ R5, 5★ R1, ignora o do inventário); até 5 armas por vez; time da Comunidade com o equipamento do autor nos outros membros, só no Simular; constelações recalculadas com a arma de "Calcular com"; nome "Comparação N · personagem · arma"; título dos cards na cor do elemento do 1º membro (opcional).

@@ -1,5 +1,5 @@
 /**
- * Navegação nova (Times · Comunidade · Personagens · Inventário · Recarga · Comparar), Inventário e Otimizador de artefatos.
+ * Navegação nova (Times · Comunidade · Personagens · Inventário · Recarga · Simular), Inventário e Otimizador de artefatos.
  *   1) npm run build && npx vite preview --port 4173
  *   2) node scripts/e2e/otimizador.cjs
  */
@@ -29,7 +29,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
 
   // ---- Menu ----
   const nav = await page.$$eval('.dz-header .dz-nav > a', (a) => a.map((x) => x.textContent.trim()));
-  check('o menu é Times · Comunidade · Personagens · Inventário · Recarga · Comparar (otimizar é individual: fica no personagem)', nav.join('|') === 'Times|Comunidade|Personagens|Inventário|Recarga|Comparar', nav.join('|'));
+  check('o menu é Times · Comunidade · Personagens · Inventário · Recarga · Simular (otimizar é individual: fica no personagem)', nav.join('|') === 'Times|Comunidade|Personagens|Inventário|Recarga|Simular', nav.join('|'));
   check('Inventário está marcado', (await page.getAttribute('.dz-nav a:has-text("Inventário")', 'aria-current')) === 'page');
 
   // ---- Inventário ----
@@ -212,7 +212,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   check('"Todos" lista bem mais personagens', (await page.locator('.pe-card').count()) > 50);
   await page.screenshot({ path: path.join(OUT, 'personagens.png') });
 
-  // ---- Recarga e Comparar na barra ----
+  // ---- Recarga e Simular na barra ----
   check('não existe mais o botão Ferramentas', (await page.locator('.dz-navbtn').count()) === 0);
 
   // ---- celular ----

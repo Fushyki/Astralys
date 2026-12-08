@@ -70,7 +70,7 @@ export default function Rotacao() {
           <Button variant="secondary" size="sm" className="rt-more-btn" aria-expanded={more} onClick={() => setMore((x) => !x)}>{more ? 'Menos' : 'Mais'}</Button>
           <div className={`rt-sec${more ? ' open' : ''}`}>
           <Button variant="secondary" size="sm" onClick={() => realign()} disabled={!canTighten}>Apertar a linha</Button>
-          <Link className="dz-btn sm" to={`/comparar?a=${v.id}`}>Comparar A / B</Link>
+          <Link className="dz-btn sm" to={`/simular?time=${v.id}`}>Simular</Link>
           <Button variant="secondary" size="sm" onClick={() => setShare('share')} title="Baixa um arquivo com a rotação (e, se quiser, a equipe) para mandar a amigos">Compartilhar</Button>
           <Button variant="secondary" size="sm" onClick={() => setShare('import')} title="Aplica neste time uma rotação que um amigo compartilhou">Importar</Button>
           <Button variant="secondary" size="sm" onClick={() => setSettings(true)}>Configurações</Button>

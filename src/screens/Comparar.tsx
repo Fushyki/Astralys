@@ -1,5 +1,5 @@
 /**
- * Comparar times (`/comparar?a=ID&b=ID`): um card 16:9 de comparação para printar e mostrar a um amigo.
+ * Comparar times (`/simular/times?a=ID&b=ID`): um card 16:9 de comparação para printar e mostrar a um amigo.
  * Cada time é calculado com a própria equipe, build e rotação; a tela personaliza o que aparece no card.
  */
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';

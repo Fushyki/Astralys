@@ -1,5 +1,5 @@
 /**
- * Barra superior fixa, igual em todas as telas: Times · Personagens · Inventário · Recarga · Comparar (e, dentro de um time, Armas e Card).
+ * Barra superior fixa, igual em todas as telas: Times · Personagens · Inventário · Recarga · Simular (e, dentro de um time, Armas e Card).
  * Dentro de um time aparece uma faixa com as 3 telas dele: Equipe, Personagens e Rotação e buffs.
  */
 import { useEffect, useState } from 'react';
@@ -97,7 +97,7 @@ export function AppHeader({ projectId, memberName, projectName, onRename, favori
     { to: '/personagens', label: 'Personagens', on: pathname.startsWith('/personagens') },
     { to: '/inventario', label: 'Inventário', on: pathname.startsWith('/inventario') },
     { to: projectId ? `${base}/recarga` : '/recarga', label: 'Recarga', on: pathname.endsWith('/recarga') },
-    { to: projectId ? `/comparar?a=${projectId}` : '/comparar', label: 'Comparar', on: pathname.startsWith('/comparar') },
+    { to: projectId ? `/simular?time=${projectId}` : '/simular', label: 'Simular', on: pathname.startsWith('/simular') },
     ...(projectId
       ? [
           { to: `${base}/armas`, label: 'Armas', on: pathname.startsWith(`${base}/armas`) },
@@ -128,6 +128,14 @@ export function AppHeader({ projectId, memberName, projectName, onRename, favori
         </nav>
         <SettingsMenu />
       </header>
+      {pathname.startsWith('/simular') && (
+        <div className="dz-subnav">
+          <nav aria-label="Telas de Simular">
+            <Link to="/simular" aria-current={pathname === '/simular' ? 'page' : undefined}>Simular builds</Link>
+            <Link to="/simular/times" aria-current={pathname === '/simular/times' ? 'page' : undefined}>Comparar times</Link>
+          </nav>
+        </div>
+      )}
       {projectId && (
         <div className="dz-subnav" aria-label="Telas do time">
           <ButtonLink variant="ghost" size="sm" to="/vault">‹ Times</ButtonLink>

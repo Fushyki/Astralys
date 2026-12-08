@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from './app/Toaster';
 import { PlanilhaGate } from './app/PlanilhaGate';
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import './index.css';
 import { installDeployRecovery } from './app/reloadOnce';
 import { installImageRetry } from './app/retryImages';
@@ -27,6 +27,7 @@ const Recarga = lazy(() => import('./screens/Recarga'));
 const RecargaLivre = lazy(() => import('./screens/RecargaLivre'));
 const Vault = lazy(() => import('./screens/Vault'));
 const Comparar = lazy(() => import('./screens/Comparar'));
+const Simular = lazy(() => import('./screens/Simular'));
 const Inicio = lazy(() => import('./screens/Inicio'));
 const Card = lazy(() => import('./screens/Card'));
 const NovoTime = lazy(() => import('./screens/NovoTime'));
@@ -42,6 +43,9 @@ const To = ({ to }: { to: (id: string) => string }) => {
   const { id = 'exemplo' } = useParams();
   return <Navigate to={to(id)} replace />;
 };
+
+/** Links antigos `/comparar?a=&b=` seguem valendo: a query vai junto. */
+const OldCompare = () => <Navigate to={`/simular/times${useLocation().search}`} replace />;
 
 const queryClient = new QueryClient();
 const rootElement = document.getElementById('root');
@@ -60,7 +64,9 @@ ReactDOM.createRoot(rootElement).render(
           <Route path="/rotacao/:id" element={<To to={(id) => `/projeto/${id}/rotacao`} />} />
           <Route path="/rotacao/:id/card" element={<To to={(id) => `/card/${id}`} />} />
           <Route path="/rotacao/:id/recarga" element={<To to={(id) => `/projeto/${id}/recarga`} />} />
-          <Route path="/comparar" element={<Suspense fallback={null}><Comparar /></Suspense>} />
+          <Route path="/comparar" element={<OldCompare />} />
+          <Route path="/simular" element={<Suspense fallback={null}><Simular /></Suspense>} />
+          <Route path="/simular/times" element={<Suspense fallback={null}><Comparar /></Suspense>} />
           <Route
             path="/projeto/:id"
             element={

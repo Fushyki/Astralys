@@ -29,7 +29,7 @@ export default function Simular() {
         {(timeId || communityId) && !team && !error ? (
           <p className="muted" role="status">Abrindo o time…</p>
         ) : team && member >= 0 ? (
-          <Builds team={team} member={member} data={data} onChange={() => setParams({})} />
+          <Builds key={`${team.key}:${character}`} team={team} member={member} data={data} onChange={() => setParams({})} />
         ) : (
           <Entrada
             characters={data?.game.characters ?? []}

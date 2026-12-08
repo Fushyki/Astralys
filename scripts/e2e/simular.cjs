@@ -102,6 +102,71 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.waitForSelector('.sm-team');
   check('celular sem rolagem horizontal', !(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)));
 
+  // ---- Ranking de armas, com o inventário de teste ----
+  const FIXTURE = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'otimizador.good.json'), 'utf8'));
+  const weapons = ['AThousandBlazingSuns', 'SerpentSpine'].map((key) => ({ key, level: 90, ascension: 6, refinement: 3, location: '' }));
+  const SIM = `${BASE}/simular?personagem=Mavuika&time=exemplo`;
+  const clear = async () => {
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: 'networkidle' });
+  };
+  const importGood = async (good) => {
+    await page.goto(`${BASE}/inventario`, { waitUntil: 'networkidle' });
+    await clear();
+    await page.setInputFiles('input[type=file]', { name: 'inv.good.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(good)) });
+    await page.click('.inv-preview .dz-btn.gold');
+    await page.waitForSelector('.inv-grid .inv-art');
+  };
+  const weapon = (name) => page.click(`.sm-weapon:has(b:text-is("${name}"))`);
+  const currentDps = async () => {
+    await page.waitForFunction(() => /\d/.test(document.querySelector('[data-testid="sim-atual"] b')?.textContent ?? ''));
+    return (await page.textContent('[data-testid="sim-atual"] b')).replace('DPS do time', '').trim();
+  };
+  const rows = () => page.$$eval('.sm-rank tr[data-weapon]', (r) => r.map((x) => ({ weapon: x.dataset.weapon, equipped: x.dataset.equipped, dps: x.querySelector('td.dps').textContent, text: x.textContent })));
+  const run = async (n) => {
+    await page.click(`button:has-text("Otimizar ${n} build")`);
+    await page.waitForFunction((k) => document.querySelectorAll('.sm-rank tr[data-weapon]').length === k, n, { timeout: 120000 });
+  };
+
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto(SIM, { waitUntil: 'networkidle' });
+  await clear();
+  await page.waitForSelector('.sm-who .note');
+  check('sem inventário, avisa e leva ao Inventário', (await page.locator('a:has-text("Importar o inventário")').count()) === 1 && (await page.locator('.sm-weapon').count()) === 0);
+
+  await importGood({ ...FIXTURE, weapons });
+  await page.goto(SIM, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.sm-weapon');
+  check('"Minhas armas" lista só as do inventário', (await page.locator('.sm-weapon').count()) === 2);
+  await page.click('[aria-label="Lista de armas"] button:has-text("Todas do jogo")');
+  check('"Todas do jogo" lista as 4★ e 5★ do tipo', (await page.locator('.sm-weapon').count()) > 20);
+  for (const name of ['Serpent Spine', "Wolf's Gravestone", 'Redhorn Stonethresher', 'The Unforged']) await weapon(name);
+  check('com 5 marcadas, as outras ficam desligadas', (await page.locator('.sm-weapon[aria-pressed="true"]').count()) === 5 && (await page.locator('.sm-weapon[aria-pressed="false"]:not([disabled])').count()) === 0);
+  for (const name of ["Wolf's Gravestone", 'Redhorn Stonethresher', 'The Unforged']) await weapon(name);
+  await run(2);
+  let list = await rows();
+  const n = (t) => Number(t.replace(/\D/g, ''));
+  check('o ranking ordena por DPS do time', n(list[0].dps) >= n(list[1].dps), list.map((r) => `${r.weapon} ${r.dps}`).join(' | '));
+  check('refino fixo e posse em cada linha', list.some((r) => /4★ · R5 · você tem/.test(r.text)) && list.some((r) => /5★ · R1 · equipada/.test(r.text)), list.map((r) => r.text).join(' || '));
+  await page.screenshot({ path: path.join(OUT, 'simular-builds-1366.png'), fullPage: true });
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.screenshot({ path: path.join(OUT, 'simular-builds-1600.png'), fullPage: true });
+  await weapon('Serpent Spine');
+  check('desmarcar só esconde a linha', (await rows()).length === 1);
+  await weapon('Serpent Spine');
+  check('remarcar usa o resultado guardado', (await rows()).length === 2);
+
+  // Só 5 peças, todas na Mavuika: a build ótima é a equipada.
+  const five = ['flower', 'plume', 'sands', 'goblet', 'circlet'].map((slot) => ({ ...FIXTURE.artifacts.find((a) => a.slotKey === slot), location: 'Mavuika' }));
+  await importGood({ ...FIXTURE, weapons, artifacts: five });
+  await page.goto(SIM, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.sm-weapon');
+  const atual = await currentDps();
+  await weapon('Serpent Spine');
+  await run(2);
+  const equippedRow = (await rows()).find((r) => r.equipped === 'true');
+  check('a linha da arma equipada tem o DPS da build atual', equippedRow.dps === atual, `${equippedRow.dps} x ${atual}`);
+
   await browser.close();
   console.log('\nProblemas de consola:', problems.length ? '\n' + problems.join('\n') : 'nenhum');
   console.log(`\n${results.filter(Boolean).length}/${results.length} verificações OK`);

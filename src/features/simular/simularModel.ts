@@ -1,5 +1,52 @@
 /** Regras puras da tela Simular (`/simular`). */
+import type { RotationProject } from '../../engine';
 
 /** Só os times que têm o personagem. */
 export const teamsWith = <T extends { members: string[] }>(teams: readonly T[], character: string): T[] =>
   teams.filter((t) => t.members.includes(character));
+
+export const MAX_WEAPONS = 5;
+
+/** Regra do Davi: arma 4★ sempre R5, 5★ sempre R1 (o refino do inventário não conta). */
+export const refineFor = (rarity: number): number => (rarity >= 5 ? 1 : 5);
+
+/** Marca ou desmarca uma arma; com o limite cheio, só desmarca. */
+export const toggleWeapon = (marked: readonly string[], name: string): string[] =>
+  marked.includes(name) ? marked.filter((x) => x !== name) : marked.length >= MAX_WEAPONS ? [...marked] : [...marked, name];
+
+/** Resumo curto e estável de um valor (djb2), para as chaves do cache. */
+export function hashOf(value: unknown): string {
+  const text = JSON.stringify(value);
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = (h * 33) ^ text.charCodeAt(i);
+  return `${(h >>> 0).toString(36)}.${text.length}`;
+}
+
+/** O time sem o que a simulação troca no membro simulado (arma, refino, constelação e peças). */
+export const contextSig = (project: RotationProject, member: number): string =>
+  hashOf({
+    ...project,
+    id: '', name: '', meta: undefined,
+    members: project.members.map((m, i) => (i === member ? { ...m, weapon: '', refinement: undefined, constellation: undefined, pieces: undefined } : m)),
+  });
+
+export interface CacheParts {
+  team: string;
+  character: string;
+  weapon: string;
+  refinement: number;
+  constellation: number;
+  inventory: string;
+  context: string;
+}
+export const cacheKey = (p: CacheParts): string => JSON.stringify([p.team, p.character, p.weapon, p.refinement, p.constellation, p.inventory, p.context]);
+
+export const rankByDps = <T extends { dps: number }>(rows: readonly T[]): T[] => [...rows].sort((a, b) => b.dps - a.dps);
+
+export type Ownership = 'equipada' | 'você tem' | 'não tem';
+export const ownershipOf = (weapon: string, equipped: string, inventory: ReadonlySet<string>): Ownership =>
+  weapon === equipped ? 'equipada' : inventory.has(weapon) ? 'você tem' : 'não tem';
+
+/** A melhor linha (já ordenada) cuja arma está no inventário. */
+export const bestOwned = <T extends { weapon: string }>(ranked: readonly T[], inventory: ReadonlySet<string>): T | undefined =>
+  ranked.find((r) => inventory.has(r.weapon));

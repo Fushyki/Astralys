@@ -1,17 +1,104 @@
-/** A simulação de um personagem num time. */
-import { Button } from '../../design/Button';
+/** A simulação de um personagem num time: cada arma marcada recebe a melhor build do inventário, na rotação do time. */
+import { useEffect, useMemo, useState } from 'react';
+import { Button, ButtonLink } from '../../design/Button';
 import { WEAPON_LABEL } from '../../design/CharacterPickerDialog';
 import { elementColor } from '../../design/elements';
-import { CharacterAvatar } from '../../design/primitives';
-import type { LoadedData } from '../../features/rotation/data';
+import { STAT_TAG } from '../../design/filtros';
+import { weaponIconUrl } from '../../design/images';
+import { CharacterAvatar, Panel } from '../../design/primitives';
+import { artifactSig, norm, type GoodArtifact } from '../../features/good/goodImport';
+import { loadGood } from '../../features/good/goodStore';
+import { covers, teamNames, type LoadedData } from '../../features/rotation/data';
+import { EngineClient } from '../../features/rotation/engineClient';
+import { weaponsFor } from '../../features/rotation/teamOps';
+import { MAX_WEAPONS, bestOwned, cacheKey, contextSig, hashOf, ownershipOf, rankByDps, refineFor, toggleWeapon } from '../../features/simular/simularModel';
+import { compact, formatDecimal, formatInt } from '../../ui/format';
+import { currentBuild, type SimResult } from './engine';
+import { SIM_CACHE, useQueue, type SimJob } from './useQueue';
 import type { SimTeam } from './useSimTeam';
 
+const mainsOf = (pieces: readonly GoodArtifact[]) =>
+  (['sands', 'goblet', 'circlet'] as const).map((slot) => STAT_TAG[pieces.find((p) => p.slotKey === slot)?.mainStatKey ?? ''] ?? '—').join(' / ');
+const buildText = (r: SimResult) => (r.build ? `${r.build.setLabel} · ${mainsOf(r.build.pieces)}` : 'Build genérico, sem peças reais');
+const delta = (value: number, base: number) => {
+  const d = (value / base - 1) * 100;
+  return { text: `${d >= 0 ? '+' : '−'}${formatDecimal(Math.abs(d), 1)}%`, tone: d >= 0 ? 'good' : 'bad' };
+};
+
+function WeaponIcon({ icon, rarity, size }: { icon?: string; rarity: number; size: number }) {
+  return (
+    <span className="sm-icon" data-rarity={rarity} style={{ width: size, height: size }}>
+      {icon ? <img src={weaponIconUrl(icon)} width={256} height={256} alt="" loading="lazy" decoding="async" crossOrigin="anonymous" /> : `${rarity}★`}
+    </span>
+  );
+}
+
 export function Builds({ team, member, data, onChange }: { team: SimTeam; member: number; data: LoadedData | undefined; onChange: () => void }) {
-  const ref = team.project.members[member];
+  const { project } = team;
+  const ref = project.members[member];
   const character = data?.game.characters.find((c) => c.name === ref.character);
+  const ready = data && covers(data, teamNames(project)) ? data : undefined;
+  const [good] = useState(() => loadGood());
+  const input = useMemo(() => (ready && good ? { project, member, data: ready, good } : null), [project, member, ready, good]);
+
+  const weapons = useMemo(() => (character && data ? weaponsFor(character, data.game.weapons).filter((w) => w.rarity >= 4) : []), [character, data]);
+  const inventory = useMemo(() => new Set(weapons.filter((w) => good?.weapons.some((g) => norm(g.key) === norm(w.name))).map((w) => w.name)), [weapons, good]);
+  const [marked, setMarked] = useState<string[]>([ref.weapon]);
+  const [list, setList] = useState<'minhas' | 'todas' | null>(null);
+  const showing = list ?? (inventory.size ? 'minhas' : 'todas');
+  const weaponOf = (name: string) => weapons.find((w) => w.name === name);
+  const chosen = marked.filter((n) => weaponOf(n));
+
+  const signature = useMemo(() => ({ team: team.key, character: ref.character, inventory: hashOf(good?.artifacts ?? []), context: contextSig(project, member) }), [team.key, ref.character, good, project, member]);
+  const jobOf = (weapon: string, constellation: number): SimJob => {
+    const refinement = refineFor(weaponOf(weapon)?.rarity ?? 5);
+    return { key: cacheKey({ ...signature, weapon, refinement, constellation }), patch: { weapon, refinement, constellation: constellation || undefined, noArtifacts: undefined } };
+  };
+
+  /** O que o usuário mandou otimizar (null = parado). Desmarcar tira da fila; o que terminou fica no cache. */
+  const [plan, setPlan] = useState<{ weapons: string[] } | null>(null);
+  const constellation = ref.constellation ?? 0;
+  const jobs = chosen.map((weapon) => ({ weapon, ...jobOf(weapon, constellation) }));
+  const queue = useQueue(plan ? jobs.filter((j) => plan.weapons.includes(j.weapon)) : [], input);
+  const { next } = queue;
+
+  const [current, setCurrent] = useState<SimResult | string | null>(null);
+  useEffect(() => {
+    if (!input) return;
+    let cancelled = false;
+    const client = new EngineClient();
+    currentBuild(client, input)
+      .then((r) => !cancelled && setCurrent(r))
+      .catch((e) => !cancelled && setCurrent(e instanceof Error ? e.message : String(e)))
+      .finally(() => client.dispose());
+    return () => {
+      cancelled = true;
+    };
+  }, [input]);
+  const now = current && typeof current !== 'string' ? current : null;
+
+  const ranked = rankByDps(jobs.flatMap((j) => (SIM_CACHE.has(j.key) ? [{ weapon: j.weapon, ...SIM_CACHE.get(j.key)! }] : [])));
+  const pending = jobs.filter((j) => !SIM_CACHE.has(j.key));
+  const best = ranked[0];
+  const owned = bestOwned(ranked, inventory);
+  const swaps = (r: SimResult) => {
+    if (!r.build || !now?.build) return '';
+    const mine = new Set(now.build.pieces.map(artifactSig));
+    const n = r.build.pieces.filter((p) => !mine.has(artifactSig(p))).length;
+    return n ? ` · troca ${n} ${n === 1 ? 'peça' : 'peças'}` : ' · com as peças atuais';
+  };
+  const runs = chosen.length;
   const from = team.author ? `time da Comunidade: ${team.name} (por ${team.author})` : team.name;
   // Só para o e2e conferir que os outros membros chegam como o autor publicou.
-  const gear = team.project.members.map((m) => `${m.character}:${m.weapon}:R${m.refinement ?? 1}`).join('|');
+  const gear = project.members.map((m) => `${m.character}:${m.weapon}:R${m.refinement ?? 1}`).join('|');
+
+  const kpi = (title: string, r: (SimResult & { weapon: string }) | undefined, extra: string, className: string) => (
+    <div className={`dz-panel sm-kpi ${className}`}>
+      <span className="sm-lb">{title}</span>
+      <b className="num">{r ? formatInt(r.dps) : '—'} {r && now && <small data-tone={delta(r.dps, now.dps).tone}>{delta(r.dps, now.dps).text}</small>}</b>
+      <span className="note">{r ? `${r.weapon} · ${extra}` : 'Otimize para ver.'}</span>
+    </div>
+  );
 
   return (
     <>
@@ -19,6 +106,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
         <div className="titles">
           <span className="sm-lb">Simular › {ref.character} › {from}</span>
           <h1 className="h1">Qual a build mais forte de {ref.character}?</h1>
+          <span className="muted">Cada arma recebe a melhor build feita com os seus artefatos, calculada na rotação deste time.</span>
         </div>
         <div className="actions"><Button onClick={onChange}>Trocar personagem ou time</Button></div>
       </section>
@@ -27,9 +115,117 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
         <CharacterAvatar name={ref.character} icon={character?.icon} color={elementColor(character?.element)} size={56} />
         <div>
           <b>{ref.character}</b>
-          {character && <span className="note">{character.element} · {WEAPON_LABEL[character.weapon] ?? character.weapon} · C{ref.constellation ?? 0} · Nv {ref.level ?? team.project.config.characterLevel}</span>}
+          {character && <span className="note">{character.element} · {WEAPON_LABEL[character.weapon] ?? character.weapon} · C{constellation} · Nv {ref.level ?? project.config.characterLevel}</span>}
         </div>
+        <div>
+          <span className="sm-lb">Refino</span>
+          <span className="dz-badge">4★ no R5 · 5★ no R1 (fixo)</span>
+        </div>
+        {good && (
+          <div>
+            <span className="sm-lb">Artefatos</span>
+            <span className="dz-badge">Inventário · {good.artifacts.length} peças · sem as de outros personagens</span>
+          </div>
+        )}
       </section>
+
+      {!good ? (
+        <Panel title="Inventário">
+          <p className="note">Importe o inventário (arquivo do Genshin Optimizer ou UID) para simular as builds.</p>
+          <ButtonLink variant="primary" to="/inventario">Importar o inventário</ButtonLink>
+        </Panel>
+      ) : (
+        <>
+          <Panel bar title="O que otimizar" badge={<span className="dz-badge num">{chosen.length} {chosen.length === 1 ? 'arma' : 'armas'}</span>}>
+            <div className="sm-opt">
+              <div className="sm-weapons">
+                <div className="sm-row-head">
+                  <span className="sm-lb">Armas · toque para marcar · <span className="num" data-full={chosen.length >= MAX_WEAPONS}>{chosen.length} de {MAX_WEAPONS}</span></span>
+                  <div className="dz-seg" role="group" aria-label="Lista de armas">
+                    <button type="button" aria-pressed={showing === 'minhas'} onClick={() => setList('minhas')}>Minhas armas</button>
+                    <button type="button" aria-pressed={showing === 'todas'} onClick={() => setList('todas')}>Todas do jogo</button>
+                  </div>
+                </div>
+                <div className="sm-grid">
+                  {weapons.filter((w) => showing === 'todas' || inventory.has(w.name)).map((w) => {
+                    const on = chosen.includes(w.name);
+                    const own = ownershipOf(w.name, ref.weapon, inventory);
+                    return (
+                      <button key={w.id} type="button" className="sm-weapon" aria-pressed={on} disabled={!on && chosen.length >= MAX_WEAPONS} onClick={() => setMarked(toggleWeapon(chosen, w.name))}>
+                        <WeaponIcon icon={w.icon} rarity={w.rarity} size={36} />
+                        <span><b>{w.name}</b><small data-own={own}>{w.rarity}★ · {own}</small></span>
+                        <i aria-hidden="true">{on ? '✓' : ''}</i>
+                      </button>
+                    );
+                  })}
+                  {showing === 'minhas' && !inventory.size && <p className="note">Nenhuma arma deste tipo no inventário. Veja “Todas do jogo”.</p>}
+                </div>
+              </div>
+              <div className="sm-go">
+                <b>{runs} {runs === 1 ? 'otimização' : 'otimizações'}</b>
+                <span className="note">Uma por arma. Até {MAX_WEAPONS} armas por vez; as já calculadas ficam guardadas.</span>
+                <span className="sm-warn">Quanto mais armas e constelações, mais demora. Num DPS com inventário grande, cada otimização pode levar perto de um minuto.</span>
+                <div>
+                  <Button onClick={() => setPlan(null)} disabled={!next}>Parar</Button>
+                  <Button variant="primary" disabled={!runs || !!next || !input} onClick={() => { queue.clearErrors(); setPlan({ weapons: chosen }); }}>Otimizar {runs} {runs === 1 ? 'build' : 'builds'}</Button>
+                </div>
+              </div>
+            </div>
+          </Panel>
+
+          <section className="sm-kpis">
+            <div className="dz-panel sm-kpi" data-testid="sim-atual">
+              <span className="sm-lb">Build atual</span>
+              <b className="num">{now ? formatInt(now.dps) : '…'} <small>DPS do time</small></b>
+              <span className="note">{typeof current === 'string' ? current : now ? `${ref.weapon} R${ref.refinement ?? 1} · ${buildText(now)}` : 'Calculando'}</span>
+            </div>
+            {kpi('Melhor encontrada', best, best ? buildText(best) : '', 'gold')}
+            {kpi('Melhor que você já tem', owned, owned ? `${buildText(owned)}${swaps(owned)}` : '', '')}
+          </section>
+
+          <Panel bar title="Ranking de armas" badge={<span className="dz-badge num">{ranked.length} de {jobs.length} calculadas</span>}>
+            <div className="sm-scroll">
+              <table className="sm-rank">
+                <thead>
+                  <tr><th>#</th><th>Arma</th><th>Melhor build (seus artefatos)</th><th>Dano de {ref.character}</th><th>DPS do time</th><th>vs atual</th><th aria-label="Em relação à 1ª" /></tr>
+                </thead>
+                <tbody>
+                  {ranked.map((r, i) => {
+                    const w = weaponOf(r.weapon)!;
+                    const own = ownershipOf(r.weapon, ref.weapon, inventory);
+                    const d = now ? delta(r.dps, now.dps) : null;
+                    return (
+                      <tr key={r.weapon} data-weapon={r.weapon} data-equipped={own === 'equipada'}>
+                        <td className="num">{i + 1}</td>
+                        <td>
+                          <div className="sm-name">
+                            <WeaponIcon icon={w.icon} rarity={w.rarity} size={40} />
+                            <span><b>{r.weapon}</b><small data-own={own}>{w.rarity}★ · R{refineFor(w.rarity)} · {own}</small></span>
+                          </div>
+                        </td>
+                        <td>{buildText(r)}</td>
+                        <td className="num">{compact(r.damage)}</td>
+                        <td className="num dps">{formatInt(r.dps)}</td>
+                        <td className="num" data-tone={d?.tone}>{d?.text ?? '…'}</td>
+                        <td><span className="sm-bar" data-first={i === 0}><span style={{ width: `${(r.dps / best.dps) * 100}%` }} /></span></td>
+                      </tr>
+                    );
+                  })}
+                  {pending.map((j) => (
+                    <tr key={j.weapon} className="wait">
+                      <td>—</td>
+                      <td>{j.weapon}</td>
+                      <td colSpan={4} role="status">{queue.errors[j.key] ?? (next?.key === j.key ? `calculando · ${Math.round(queue.percent * 100)}%` : plan?.weapons.includes(j.weapon) ? 'na fila' : 'marcada, ainda não calculada')}</td>
+                      <td>{next?.key === j.key && <span className="sm-bar"><span style={{ width: `${queue.percent * 100}%` }} /></span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!jobs.length && <p className="note">Marque ao menos uma arma.</p>}
+            </div>
+          </Panel>
+        </>
+      )}
     </>
   );
 }

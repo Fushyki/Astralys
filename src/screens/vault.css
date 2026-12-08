@@ -88,3 +88,6 @@
 /* Telas muito grandes: mais cards por linha (o 16:9 continua em 2, 3 e 4 colunas, por ser largo). */
 @media (min-width: 1900px) { .dz-grid.c3:not(.vt-two) { grid-template-columns: repeat(5, minmax(0, 1fr)); } .dz-grid.c3.vt-two { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 2400px) { .dz-grid.c3:not(.vt-two) { grid-template-columns: repeat(6, minmax(0, 1fr)); } .dz-grid.c3.vt-two { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Título na cor do elemento do 1º membro (Configurações > Estilizado). Só aqui: o card exportado não muda. */
+.vt-card[data-title='estilizado'] .pc h1 { color: var(--title); }

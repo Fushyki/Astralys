@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AppHeader } from '../app/AppHeader';
 import '../design/design.css';
-import { elementColor } from '../design/elements';
+import { elementColor, titleColor } from '../design/elements';
 import { CharacterAvatar } from '../design/primitives';
 import { formatInt } from '../ui/format';
 import { dataFor, teamNames, useGameData } from '../features/rotation/data';
@@ -73,6 +73,7 @@ export default function Vault() {
   };
   const toggleFavorite = (id: string) => edit(id, (p) => ({ ...p, meta: { ...p.meta, favorite: !p.meta.favorite, updatedAt: new Date().toISOString() } }));
   const cardFormat = useSettings((s) => s.cardFormat);
+  const cardTitle = useSettings((s) => s.cardTitle);
   /** Copia a imagem do card do time (no formato escolhido) para a área de transferência. */
   const copyCard = async (id: string, name: string) => {
     const el = document.querySelector<HTMLElement>(`.vt-card[data-id="${id}"] .pc`);
@@ -260,8 +261,9 @@ export default function Vault() {
             {visible.map((p) => {
               const model = cards[p.id];
               const lead = p.members[0] ? elementColor(elementOf(p.members[0])) : '#e9c46a';
+              const title = titleColor(cardTitle, p.members[0] ? elementOf(p.members[0]) : undefined);
               return (
-                <li key={p.id} className={menuId === p.id ? 'vt-card menu-open' : 'vt-card'} data-id={p.id} data-name={p.name} style={{ ['--c' as string]: lead }}>
+                <li key={p.id} className={menuId === p.id ? 'vt-card menu-open' : 'vt-card'} data-id={p.id} data-name={p.name} data-title={title ? 'estilizado' : undefined} style={{ ['--c' as string]: lead, ['--title' as string]: title }}>
                   <Link className="vt-poster" to={`/projeto/${p.id}`} aria-label={`Abrir ${p.name}`}>
                     {model && model !== 'error' ? (
                       <ScaledPoster format={cardFormat}><PosterCard model={model} format={cardFormat} /></ScaledPoster>

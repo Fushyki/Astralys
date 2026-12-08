@@ -7,6 +7,7 @@ import { toast } from './toast';
 import { modoLeveLigado, type ModoLeve } from './modoLeve';
 import { loadVaultCardFormat, saveVaultCardFormat } from '../features/rotation/persistence';
 import type { PosterFormat } from '../screens/card/PosterCard';
+import type { CardTitle } from '../design/elements';
 
 export type CardBg = 'color' | 'plain';
 const BG_KEY = 'astralys:config:cardbg';
@@ -31,6 +32,15 @@ const loadShow = (k: CardShow): boolean => {
   }
 };
 
+const TITLE_KEY = 'astralys:config:cardtitle';
+const loadTitle = (): CardTitle => {
+  try {
+    return localStorage.getItem(TITLE_KEY) === 'estilizado' ? 'estilizado' : 'padrao';
+  } catch {
+    return 'padrao';
+  }
+};
+
 const LEVE_KEY = 'astralys:config:modoleve';
 const loadLeve = (): ModoLeve => {
   try {
@@ -50,6 +60,9 @@ const applyLeve = (v: ModoLeve) => {
 interface Settings {
   modoLeve: ModoLeve;
   setModoLeve: (v: ModoLeve) => void;
+  /** Cor do título dos times (Times e cabeçalho do time; não muda o card exportado). */
+  cardTitle: CardTitle;
+  setCardTitle: (v: CardTitle) => void;
   cardWeapon: boolean;
   cardGear: boolean;
   setCardShow: (k: CardShow, v: boolean) => void;
@@ -76,6 +89,11 @@ export const useSettings = create<Settings>((set) => ({
     set({ modoLeve: v });
   },
   cardBg: loadBg(),
+  cardTitle: loadTitle(),
+  setCardTitle: (v) => {
+    try { localStorage.setItem(TITLE_KEY, v); } catch { /* sem armazenamento: vale até recarregar */ }
+    set({ cardTitle: v });
+  },
   cardWeapon: loadShow('cardWeapon'),
   cardGear: loadShow('cardGear'),
   setCardShow: (k, v) => {

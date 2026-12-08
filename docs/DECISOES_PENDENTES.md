@@ -171,3 +171,13 @@ Lunar e Estelar não são elemento: usam outra fórmula. Em toda lista de golpes
 
 - "Comparar" virou "Simular", com as abas Simular builds e Comparar times (parte 1, #115).
 - Para as próximas partes: refino fixo (4★ R5, 5★ R1, ignora o do inventário); até 5 armas por vez; time da Comunidade com o equipamento do autor nos outros membros, só no Simular; constelações recalculadas com a arma de "Calcular com"; nome "Comparação N · personagem · arma"; título dos cards na cor do elemento do 1º membro (opcional).
+
+## 91. Tela Simular: o que ficou decidido na implementação (#116 a #120)
+
+Pelo texto do pedido, sem mudar o motor. Vale conferir:
+
+- O alvo do otimizador é o dano do time (a aba Otimizar abre em "só o personagem").
+- Filtros padrão: peças equipadas em outros personagens ficam de fora. O mockup dizia "com peças de outros"; segui o texto.
+- A arma equipada já vem marcada. Sem a C0 calculada, a constelação mostra "sem C0".
+- Como na aba Otimizar, a simulação conta a passiva da arma e o bônus de set como ligados. Num time em que esses efeitos estão desligados, o DPS do time salvo aparece menor que o do ranking.
+- Cópia salva de um time da Comunidade: os outros membros ficam marcados para o site não trocar o equipamento do autor pelo do seu inventário.

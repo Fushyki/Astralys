@@ -5,7 +5,8 @@
 import { useEffect, useMemo } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
 import '../design/design.css';
-import { memberColors } from '../design/elements';
+import { memberColors, titleColor } from '../design/elements';
+import { useSettings } from './settings';
 import { StateCard } from '../design/primitives';
 import { databaseOfProject, loadGood } from '../features/good/goodStore';
 import { withInventoryPieces } from '../features/good/inventoryPieces';
@@ -33,6 +34,7 @@ export default function ProjectLayout() {
   const open = useRotationStore((s) => s.open);
   const markSaved = useRotationStore((s) => s.markSaved);
   const setFavorite = useRotationStore((s) => s.setFavorite);
+  const cardTitle = useSettings((s) => s.cardTitle);
 
   const base = databaseOfProject(id);
   // Abre o projeto da rota (só quando o id muda; trocar de aba não reabre).
@@ -149,7 +151,7 @@ export default function ProjectLayout() {
 
   return (
     <div className="dz">
-      <AppHeader projectId={id} memberName={headerMember} projectName={current.name} onRename={(name) => useRotationStore.getState().rename(name)} favorite={!!current.meta.favorite} onToggleFavorite={() => toggleFavorite(current)} />
+      <AppHeader projectId={id} memberName={headerMember} projectName={current.name} nameColor={titleColor(cardTitle, data.game.characters.find((c) => c.name === current.members[0]?.character)?.element)} onRename={(name) => useRotationStore.getState().rename(name)} favorite={!!current.meta.favorite} onToggleFavorite={() => toggleFavorite(current)} />
       <ProjectProvider value={{ id, project: current, data, bundle: ready.bundle, resolved: ready.resolved, stale, inSync, summary, colors }}>
         <div className={stale ? 'dz-busy' : undefined}>
           <Outlet />

@@ -32,3 +32,28 @@ export function memberColors(elements: (string | null | undefined)[]): string[] 
     return n === 0 ? elementColor(el) : DARK[key] ?? elementColor(el);
   });
 }
+
+export type CardTitle = 'padrao' | 'estilizado';
+
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = (hex: string) => {
+  const [r, g, b] = channels(hex).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+export const contrast = (a: string, b: string): number => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+/** Clareia a cor até ter 4,5:1 sobre o fundo (que é escuro). */
+export function readableOn(color: string, background: string): string {
+  let out = color;
+  while (contrast(out, background) < 4.5 && out !== '#ffffff') {
+    out = `#${channels(out).map((v) => Math.min(255, Math.ceil(v + (255 - v) * 0.2)).toString(16).padStart(2, '0')).join('')}`;
+  }
+  return out;
+}
+
+/** Cor do título de um time: no "Estilizado", a do elemento do 1º membro; no padrão, nenhuma (fica o branco de hoje). */
+export const titleColor = (style: CardTitle, element: string | null | undefined, background = '#111733'): string | undefined =>
+  style === 'estilizado' && element ? readableOn(elementColor(element), background) : undefined;

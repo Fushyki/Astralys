@@ -9,6 +9,7 @@ import { ONLINE_ENABLED } from '../online/config';
 import { ButtonLink } from '../design/Button';
 import { Menu } from '../design/Menu';
 import { Segmented } from '../design/primitives';
+import type { CardTitle } from '../design/elements';
 import { POSTER_LABEL, type PosterFormat } from '../screens/card/PosterCard';
 import { useSettings, type CardBg } from './settings';
 import type { ModoLeve } from './modoLeve';
@@ -32,6 +33,8 @@ export interface AppHeaderProps {
   memberName?: string;
   /** Nome do time, para a faixa. */
   projectName?: string;
+  /** Cor do nome do time (opção "Estilizado" das Configurações). */
+  nameColor?: string;
   /** Com ele, o nome na faixa vira editável com um clique. */
   onRename?: (name: string) => void;
   favorite?: boolean;
@@ -49,7 +52,7 @@ function GearIcon() {
 
 /** Engrenagem no cabeçalho: reúne as escolhas de visual para não ocupar espaço nas telas. */
 function SettingsMenu() {
-  const { modoLeve, setModoLeve, cardBg, setCardBg, cardFormat, setCardFormat, cardWeapon, cardGear, setCardShow, adminCode, setAdminCode } = useSettings();
+  const { modoLeve, setModoLeve, cardTitle, setCardTitle, cardBg, setCardBg, cardFormat, setCardFormat, cardWeapon, cardGear, setCardShow, adminCode, setAdminCode } = useSettings();
   const adminOk = useSettings((s) => s.adminOk);
   return (
     <>
@@ -61,6 +64,10 @@ function SettingsMenu() {
           <div className="dz-settings-group">
             <span>Fundo dos cards</span>
             <Segmented<CardBg> label="Fundo dos cards" value={cardBg} onChange={setCardBg} options={[{ value: 'color', label: 'Cor do personagem' }, { value: 'plain', label: 'Neutro' }]} />
+          </div>
+          <div className="dz-settings-group">
+            <span>Cor do título dos cards</span>
+            <Segmented<CardTitle> label="Cor do título dos cards" value={cardTitle} onChange={setCardTitle} options={[{ value: 'padrao', label: 'Padrão' }, { value: 'estilizado', label: 'Estilizado' }]} />
           </div>
           <div className="dz-settings-group">
             <span>Card dos times</span>
@@ -86,7 +93,7 @@ function SettingsMenu() {
   );
 }
 
-export function AppHeader({ projectId, memberName, projectName, onRename, favorite, onToggleFavorite }: AppHeaderProps) {
+export function AppHeader({ projectId, memberName, projectName, nameColor, onRename, favorite, onToggleFavorite }: AppHeaderProps) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
@@ -139,7 +146,7 @@ export function AppHeader({ projectId, memberName, projectName, onRename, favori
       {projectId && (
         <div className="dz-subnav" aria-label="Telas do time">
           <ButtonLink variant="ghost" size="sm" to="/vault">‹ Times</ButtonLink>
-          {onRename && projectName ? <TeamName key={projectId} name={projectName} onRename={onRename} /> : <span className="name" title={projectName}>{projectName}</span>}
+          {onRename && projectName ? <TeamName key={projectId} name={projectName} color={nameColor} onRename={onRename} /> : <span className="name" title={projectName} style={{ color: nameColor }}>{projectName}</span>}
           <nav aria-label="Telas do time">
             {tabs.map((t, i) => (
               <Link key={t.label} to={t.to} aria-current={t.on ? 'page' : undefined}>

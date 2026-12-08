@@ -197,6 +197,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.waitForSelector(`.vt-card[data-name="${saved}"]`, { timeout: 30000 });
   check('o time salvo aparece nos Times e o original continua', (await page.locator('.vt-card[data-id="exemplo"]').count()) === 1);
 
+  // ---- Cor do título dos cards ----
+  const titleOf = () => page.$eval('.vt-card[data-id="exemplo"] .pc h1', (e) => getComputedStyle(e).color);
+  await page.waitForSelector('.vt-card[data-id="exemplo"] .pc h1', { timeout: 30000 });
+  const white = await titleOf();
+  await page.click('button[aria-label="Configurações"]');
+  await page.click('[aria-label="Cor do título dos cards"] button:has-text("Estilizado")');
+  check('"Estilizado" pinta o título com a cor do elemento do 1º membro', (await titleOf()) === 'rgb(240, 138, 93)', `${white} -> ${await titleOf()}`);
+  await page.goto(`${BASE}/projeto/exemplo`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.dz-subnav button.name');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.dz-subnav button.name')).color === 'rgb(240, 138, 93)');
+  check('o cabeçalho do time usa a mesma cor', true);
+
   await browser.close();
   console.log('\nProblemas de consola:', problems.length ? '\n' + problems.join('\n') : 'nenhum');
   console.log(`\n${results.filter(Boolean).length}/${results.length} verificações OK`);

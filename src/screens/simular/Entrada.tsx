@@ -6,7 +6,7 @@ import { ButtonLink } from '../../design/Button';
 import { elementColor } from '../../design/elements';
 import { CharacterAvatar, Panel } from '../../design/primitives';
 import { validTeams } from '../../features/community/teamSummary';
-import { listProjects } from '../../features/rotation/persistence';
+import { listProjects, loadProject } from '../../features/rotation/persistence';
 import { teamsWith } from '../../features/simular/simularModel';
 import { listTeams, onServerWaking, type CommunityTeam } from '../../online/api';
 import { ONLINE_ENABLED } from '../../online/config';
@@ -16,7 +16,7 @@ const PAGE = 24;
 
 interface Props {
   characters: Character[];
-  /** Personagem já escolhido (mostra o passo "Em qual time?"). */
+  /** Personagem já escolhido (o painel da direita vira "Em qual time?"). */
   picked: string;
   /** Time já aberto por `?time=` ou `?comunidade=`, sem personagem. */
   open: { name: string; members: string[] } | null;
@@ -27,7 +27,6 @@ interface Props {
 
 export function Entrada({ characters, picked, open, go, openParams }: Props) {
   const [query, setQuery] = useState('');
-  const [source, setSource] = useState<'meus' | 'comunidade'>('meus');
   const of = (name: string) => characters.find((c) => c.name === name);
   const face = (name: string, size: number) => <CharacterAvatar name={name} icon={of(name)?.icon} color={elementColor(of(name)?.element)} size={size} />;
 
@@ -36,14 +35,15 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
     .filter((c) => !q || c.name.toLowerCase().includes(q) || c.namePt.toLowerCase().includes(q))
     .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
   const mine = picked ? teamsWith(listProjects(), picked) : [];
-  const community = useCommunity(source === 'comunidade' ? picked : '');
+  const community = useCommunity(picked);
 
+  const day = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
   const card = (key: string, name: string, sub: string, members: string[], params: Record<string, string>) => (
     <li key={key}>
       <button type="button" className="sm-team" onClick={() => go({ personagem: picked, ...params })}>
+        <b>{name}</b>
+        <small>{sub}</small>
         <span className="faces">{members.map((m) => <span key={m} title={m}>{face(m, 32)}</span>)}</span>
-        <span className="t"><b>{name}</b><small>{sub}</small></span>
-        <span className="go" aria-hidden="true">Abrir ›</span>
       </button>
     </li>
   );
@@ -73,40 +73,35 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
             ))}
             {characters.length > 0 && list.length === 0 && <p className="note">Nenhum personagem encontrado.</p>}
           </div>
+        </Panel>
 
-          {picked && (
+        <Panel bar title={picked ? 'Em qual time?' : 'Pelo time'}>
+          {picked ? (
             <>
               <div className="sm-step">
                 <span className="n" aria-hidden="true">2</span>
-                <b>Em qual time? <i>Só times com {picked}</i></b>
-                <div className="dz-seg" role="group" aria-label="De onde vem o time">
-                  <button type="button" aria-pressed={source === 'meus'} onClick={() => setSource('meus')}>Meus times ({mine.length})</button>
-                  <button type="button" aria-pressed={source === 'comunidade'} disabled={!ONLINE_ENABLED} onClick={() => setSource('comunidade')}>Comunidade</button>
-                </div>
+                <b>Escolha o time <i>Só times com {picked}</i></b>
               </div>
-              {!ONLINE_ENABLED && <p className="note">A galeria precisa do servidor do Astralys, que não está configurado neste site.</p>}
-              {source === 'meus' ? (
+              <div className="sm-source">
+                <h3 className="sm-lb">Meus times ({mine.length})</h3>
                 <ul className="sm-teams" aria-label="Meus times">
-                  {mine.map((p) => card(p.id, p.name, p.updatedAt ? `editado em ${new Date(p.updatedAt).toLocaleDateString('pt-BR')}` : p.members.join(' · '), p.members, { time: p.id }))}
+                  {mine.map((p) => card(p.id, p.name, [`por ${loadProject(p.id)?.meta.author || 'você'}`, p.updatedAt && `editado em ${day(p.updatedAt)}`].filter(Boolean).join(' · '), p.members, { time: p.id }))}
                   {mine.length === 0 && <li className="note">Nenhum time seu tem {picked}. <Link to="/novo">Monte um time</Link>.</li>}
                 </ul>
-              ) : (
-                <>
-                  <ul className="sm-teams" aria-label="Times da Comunidade">
-                    {community.teams.map((t) => card(t.id, t.nome, [`por ${t.author || 'anônimo'}`, `DPS ${compact(t.resumo.dps)}`, t.version].filter(Boolean).join(' · '), t.members, { comunidade: t.id }))}
-                  </ul>
-                  {community.loading && <p className="note" role="status">{community.waking ? 'Acordando o servidor da galeria (ele dorme quando fica sem uso). Pode levar até 1 minuto…' : 'Carregando…'}</p>}
-                  {community.error && <p className="dz-error" role="alert">{community.error}</p>}
-                  {!community.loading && !community.error && community.teams.length === 0 && <p className="note">Nenhum time publicado tem {picked}.</p>}
-                  {community.more && <button type="button" className="dz-btn" onClick={community.loadMore}>Carregar mais</button>}
-                </>
-              )}
+              </div>
+              <div className="sm-source other">
+                <h3 className="sm-lb">Times da Comunidade</h3>
+                {!ONLINE_ENABLED && <p className="note">A galeria precisa do servidor do Astralys, que não está configurado neste site.</p>}
+                <ul className="sm-teams" aria-label="Times da Comunidade">
+                  {community.teams.map((t) => card(t.id, t.nome, [`por ${t.author || 'anônimo'}`, t.criado_em && `publicado em ${day(t.criado_em)}`, `DPS ${compact(t.resumo.dps)}`, t.version].filter(Boolean).join(' · '), t.members, { comunidade: t.id }))}
+                </ul>
+                {community.loading && <p className="note" role="status">{community.waking ? 'Acordando o servidor da galeria (ele dorme quando fica sem uso). Pode levar até 1 minuto…' : 'Carregando…'}</p>}
+                {community.error && <p className="dz-error" role="alert">{community.error}</p>}
+                {ONLINE_ENABLED && !community.loading && !community.error && community.teams.length === 0 && <p className="note">Nenhum time publicado tem {picked}.</p>}
+                {community.more && <button type="button" className="dz-btn" onClick={community.loadMore}>Carregar mais</button>}
+              </div>
             </>
-          )}
-        </Panel>
-
-        <Panel bar title="Pelo time">
-          {open ? (
+          ) : open ? (
             <div className="sm-open">
               <span className="sm-lb">Time aberto</span>
               <b>{open.name}</b>
@@ -134,7 +129,7 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
   );
 }
 
-/** Times publicados com o personagem (vazio enquanto a aba Comunidade não for aberta). */
+/** Times publicados com o personagem (vazio sem personagem escolhido). */
 function useCommunity(character: string) {
   const [state, setState] = useState<{ of: string; items: CommunityTeam[]; more: boolean; error: string; loading: boolean }>({ of: '', items: [], more: false, error: '', loading: false });
   const [page, setPage] = useState({ of: '', offset: 0 });

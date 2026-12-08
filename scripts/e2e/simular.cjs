@@ -70,17 +70,18 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   check('tocar num membro escolhe o personagem', /personagem=Citlali&time=exemplo/.test(page.url()), page.url());
 
   await page.goto(`${BASE}/simular?personagem=Mavuika`, { waitUntil: 'networkidle' });
-  await page.waitForSelector('[aria-label="De onde vem o time"]');
-  const tab = page.locator('[aria-label="De onde vem o time"] button:has-text("Comunidade")');
-  if (await tab.isDisabled()) {
-    check('sem servidor, a aba Comunidade fica desligada e avisa', /precisa do servidor do Astralys/.test(await page.textContent('.dz-page')));
+  await page.waitForSelector('ul[aria-label="Meus times"] .sm-team');
+  check('o painel da direita traz os meus times antes dos da Comunidade', (await page.$$eval('.sm-source h3', (h) => h.map((x) => x.textContent.split(' (')[0]).join())) === 'Meus times,Times da Comunidade');
+  check('o bloco do meu time mostra criador e data', /^por .+ · editado em [0-9/]{10}$/.test(await page.textContent('ul[aria-label="Meus times"] small')), await page.textContent('ul[aria-label="Meus times"] small'));
+  await shot('simular-escolher-time');
+  if (/precisa do servidor do Astralys/.test(await page.textContent('.dz-page'))) {
+    check('sem servidor, a Comunidade avisa e não lista nada', (await page.locator('ul[aria-label="Times da Comunidade"] .sm-team').count()) === 0);
   } else {
-    await tab.click();
     await page.waitForSelector('ul[aria-label="Times da Comunidade"] .sm-team');
     const com = await teamNames('Times da Comunidade');
     check('Comunidade lista só times com o personagem', com.join() === 'Time publicado', com.join(' | '));
     const sub = await page.textContent('ul[aria-label="Times da Comunidade"] small');
-    check('o cartão mostra autor, DPS e versão', /por kaito/.test(sub) && /DPS/.test(sub) && /7\.2/.test(sub), sub);
+    check('o cartão mostra autor, data, DPS e versão', /por kaito · publicado em/.test(sub) && /DPS/.test(sub) && /7\.2/.test(sub), sub);
     const before = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('astralys:projeto:')).length);
     await page.click('ul[aria-label="Times da Comunidade"] .sm-team');
     await page.waitForSelector('.sm-who');

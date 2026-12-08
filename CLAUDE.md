@@ -111,9 +111,10 @@ Plano completo: `C:\Users\dabiv\.claude\plans\hashed-nibbling-island.md`. Strix 
 - Teste: `scripts/e2e/otimizar.cjs` (34 verificações, screenshots em 1600/1366/390 px).
 
 ## Tela Simular
-- Menu "Simular" com duas abas (faixa em `app/AppHeader.tsx`): **Simular builds** (`/simular?time=<id>`, `screens/Simular.tsx`, em construção) e **Comparar times** (`/simular/times?a=&b=`, a antiga `screens/Comparar.tsx`). `/comparar` redireciona preservando a query.
-- Regras do Davi para as próximas partes: refino fixo (4★ R5, 5★ R1); no máximo 5 armas marcadas; time da Comunidade com o equipamento do autor só no Simular (em `/p/:id` e na galeria segue `withoutGear`); constelações recalculadas com a arma de "Calcular com"; salvar como "Comparação N · personagem · arma"; título do time na cor do elemento do 1º membro (opção "Estilizado").
-- Mockups pedidos: `reference/design/SimularEntrada.dc.html` e `SimularBuilds.dc.html` (ainda não estão no repositório).
+- Menu "Simular" com duas abas (faixa em `app/AppHeader.tsx`): **Simular builds** (`/simular?time=<id>`, `screens/Simular.tsx` + `screens/simular/`, regras puras em `features/simular/`) e **Comparar times** (`/simular/times?a=&b=`, a antiga `screens/Comparar.tsx`). `/comparar` redireciona preservando a query.
+- Entrada (#116): por personagem (Meus times / Comunidade) ou por time (`?time=`); a URL guarda `personagem` + `time` ou `comunidade`. Time salvo abre como na tela do time (`withInventoryPieces`, sem gravar). e2e `scripts/e2e/simular.cjs` (a parte da Comunidade só roda no build com `VITE_API_URL`, como o `uid.cjs`).
+- Regras do Davi: refino fixo (4★ R5, 5★ R1); no máximo 5 armas marcadas; time da Comunidade com o equipamento do autor só no Simular (em `/p/:id` e na galeria segue `withoutGear`); constelações recalculadas com a arma de "Calcular com"; salvar como "Comparação N · personagem · arma"; título do time na cor do elemento do 1º membro (opção "Estilizado").
+- Mockups: `reference/design/SimularEntrada.dc.html` e `SimularBuilds.dc.html` (especificação, não código).
 
 ## Mais detalhes
 - Histórico das fases e atualizações: `docs/ESTADO_DAS_FASES.md`, `docs/ATUALIZACOES.md`. Otimizador: `src/features/optimizer/CLAUDE.md`. Bases GOOD: `src/features/good/CLAUDE.md` (carregam ao trabalhar nessas pastas).

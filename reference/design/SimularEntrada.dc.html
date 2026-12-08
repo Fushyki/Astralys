@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Astralys · Comparar, escolher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060914}
+.d{font-family:'Saira Condensed',sans-serif}
+.lb{font-family:'Saira Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A94C2}
+.pn{background:#0C1128;border:1px solid #232D5C;border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-bottom:1px solid #18204A;background:#0F1532}
+.pt{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#EEF1FF;margin:0;flex:1}
+.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:22px;border:2px solid #2A356A;background:#121A3A;color:#C3CAEA;cursor:pointer;padding:0}
+.tm{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #232D5C;border-radius:10px;background:#0E1430;color:#EEF1FF;text-decoration:none;min-height:44px}
+.st{width:28px;height:28px;border-radius:50%;background:#F1C96B;color:#1A1405;display:inline-flex;align-items:center;justify-content:center;font-family:'Saira Condensed',sans-serif;font-weight:700}
+</style>
+</helmet>
+<div style="width:1440px;height:980px;box-sizing:border-box;padding:32px;background:#060914;color:#EEF1FF;font-family:'IBM Plex Sans',sans-serif;font-size:14px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 class="d" style="margin:0;font-size:40px;font-weight:700">Simular builds</h1>
+<span style="color:#A7B0D6">Escolha quem você quer simular e em qual time. O dano depende do time e da rotação.</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;flex:1;min-height:0">
+<section class="pn">
+<div class="ph"><h2 class="pt">Pelo personagem</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:10px"><span class="st">1</span><b class="d" style="font-size:18px">Escolha o personagem</b><span style="flex:1"></span><input aria-label="Buscar personagem" placeholder="Buscar…" style="height:40px;width:220px;border-radius:8px;border:1px solid #2A356A;background:#0E1430;color:#EEF1FF;padding:0 12px;font:inherit"></div>
+<div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;justify-items:center">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="18">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:72px">
+<button type="button" class="av" aria-pressed="{{c.on}}" aria-label="{{c.n}}" onClick="{{c.pick}}" style="border-color:{{c.bd}};background:{{c.bg}};color:{{c.fg}}">{{c.i}}</button>
+<span style="font-size:12px;color:#A7B0D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px">{{c.n}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="st">2</span><b class="d" style="font-size:18px;flex:1">Em qual time? <span style="color:#A7B0D6;font-weight:500">Só times com {{sel}}</span></b>
+<div style="display:inline-flex;border:1px solid #2A356A;border-radius:8px;overflow:hidden" role="group" aria-label="De onde vem o time">
+<button type="button" aria-pressed="{{mineOn}}" onClick="{{showMine}}" class="d" style="min-height:40px;padding:0 14px;border:0;border-right:1px solid #2A356A;font-size:14px;font-weight:600;cursor:pointer;background:{{mineBg}};color:{{mineFg}}">Meus times (4)</button>
+<button type="button" aria-pressed="{{comOn}}" onClick="{{showCom}}" class="d" style="min-height:40px;padding:0 14px;border:0;font-size:14px;font-weight:600;cursor:pointer;background:{{comBg}};color:{{comFg}}">Comunidade (23)</button>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{teams}}" as="t" hint-placeholder-count="4">
+<a href="SimularBuilds.dc.html" class="tm">
+<div style="display:flex;gap:4px"><sc-for list="{{t.m}}" as="m" hint-placeholder-count="4"><span class="d" style="width:32px;height:32px;border-radius:50%;background:#121A3A;border:1px solid {{m.c}};display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:{{m.c}}">{{m.i}}</span></sc-for></div>
+<div style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-weight:600">{{t.name}}</b><span style="font-size:12px;color:#A7B0D6">{{t.sub}}</span></div>
+<span class="d" style="color:#F1C96B;font-weight:600;letter-spacing:.06em">ABRIR ›</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="pn">
+<div class="ph"><h2 class="pt">Pelo time</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<span style="color:#A7B0D6;line-height:1.5">Dentro de um time, o atalho Simular já abre com o time escolhido. Falta só dizer quem.</span>
+<div class="tm" style="flex-direction:column;align-items:stretch;gap:12px">
+<span class="lb">Time aberto</span>
+<b class="d" style="font-size:20px">Varesa · Iansan · Xilonen · Chevreuse</b>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{teamPick}}" as="m" hint-placeholder-count="4">
+<a href="SimularBuilds.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;border:1px solid {{m.bd}};background:{{m.bg}};text-decoration:none;color:#EEF1FF;min-height:44px">
+<span class="d" style="width:48px;height:48px;border-radius:50%;background:#121A3A;border:2px solid {{m.c}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:{{m.c}}">{{m.i}}</span>
+<span style="font-size:13px">{{m.n}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+<div style="border-top:1px solid #18204A;padding-top:14px;display:flex;flex-direction:column;gap:8px">
+<span class="lb">Dois times inteiros lado a lado</span>
+<span style="color:#A7B0D6;line-height:1.5">Fica na aba Comparar times, dentro de Simular.</span>
+<a href="#" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #2A356A;background:#121A3A;color:#EEF1FF;text-decoration:none" class="d">COMPARAR TIMES</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={sel:'Varesa',src:'com'};}
+  renderVals(){
+    const E={py:'#FF8A5C',hy:'#5CB8FF',el:'#B98BFF',cr:'#9EE3F2',an:'#6FE0C0',ge:'#F2C14E',de:'#8FD45B'};
+    const C=[['Varesa','el'],['Mavuika','py'],['Citlali','cr'],['Iansan','el'],['Xilonen','ge'],['Chevreuse','py'],['Furina','hy'],['Nahida','de'],['Kazuha','an'],['Raiden','el'],['Neuvillette','hy'],['Bennett','py'],['Columbina','hy'],['Flins','el'],['Skirk','cr'],['Escoffier','cr'],['Navia','ge'],['Arlecchino','py']];
+    const s=this.state.sel;
+    const chars=C.map(([n,e])=>({n,i:n[0],on:n===s?'true':'false',bd:n===s?'#F1C96B':E[e],bg:n===s?'#2A2312':'#121A3A',fg:E[e],pick:()=>this.setState({sel:n})}));
+    const mk=(arr)=>arr.map(([n,e])=>({i:n[0],c:E[e]}));
+    const mine=[
+      {name:'Varesa · Iansan · Xilonen · Chevreuse',sub:'Sobrecarga · editado ontem',m:mk([['Varesa','el'],['Iansan','el'],['Xilonen','ge'],['Chevreuse','py']])},
+      {name:'Varesa · Furina · Iansan · Xilonen',sub:'Eletrocarregado · 3 dias',m:mk([['Varesa','el'],['Furina','hy'],['Iansan','el'],['Xilonen','ge']])},
+      {name:'Varesa · Kazuha · Bennett · Iansan',sub:'Redemoinho · 1 semana',m:mk([['Varesa','el'],['Kazuha','an'],['Bennett','py'],['Iansan','el']])},
+      {name:'Varesa · Nahida · Furina · Iansan',sub:'Intensificar · 2 semanas',m:mk([['Varesa','el'],['Nahida','de'],['Furina','hy'],['Iansan','el']])}
+    ];
+    const com=[
+      {name:'Varesa Overload sem Bennett',sub:'Comunidade · por kaito · DPS 51,2k · 7.2',m:mk([['Varesa','el'],['Iansan','el'],['Chevreuse','py'],['Xilonen','ge']])},
+      {name:'Varesa Hyperbloom budget',sub:'Comunidade · por lunae · DPS 44,8k · 7.2',m:mk([['Varesa','el'],['Nahida','de'],['Furina','hy'],['Iansan','el']])},
+      {name:'Varesa + Furina Lunar',sub:'Comunidade · anônimo · DPS 49,0k · 7.1',m:mk([['Varesa','el'],['Furina','hy'],['Iansan','el'],['Kazuha','an']])},
+      {name:'Varesa Mono Electro',sub:'Comunidade · por fushyki · DPS 46,3k · 7.1',m:mk([['Varesa','el'],['Iansan','el'],['Raiden','el'],['Flins','el']])}
+    ];
+    const isCom=this.state.src==='com';
+    const teams=isCom?com:mine;
+    const teamPick=[['Varesa','el'],['Iansan','el'],['Xilonen','ge'],['Chevreuse','py']].map(([n,e],i)=>({n,i:n[0],c:E[e],bd:i===0?'#F1C96B':'#232D5C',bg:i===0?'#2A2312':'#0C1128'}));
+    return{chars,sel:s,teams,teamPick,mineOn:isCom?'false':'true',comOn:isCom?'true':'false',mineBg:isCom?'#0C1128':'#F1C96B',mineFg:isCom?'#A7B0D6':'#1A1405',comBg:isCom?'#F1C96B':'#0C1128',comFg:isCom?'#1A1405':'#A7B0D6',showMine:()=>this.setState({src:'mine'}),showCom:()=>this.setState({src:'com'})};
+  }
+}
+</script>
+</body>
+</html>

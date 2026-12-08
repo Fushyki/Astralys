@@ -6,7 +6,7 @@ import { elementColor } from './elements';
 import './design.css';
 
 const ELEMENTS: Element[] = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
-const WEAPON_LABEL: Record<string, string> = { Sword: 'Espada', Claymore: 'Montante', Polearm: 'Lança', Catalyst: 'Catalisador', Bow: 'Arco' };
+export const WEAPON_LABEL: Record<string, string> = { Sword: 'Espada', Claymore: 'Montante', Polearm: 'Lança', Catalyst: 'Catalisador', Bow: 'Arco' };
 
 export function CharacterPickerDialog({
   title,

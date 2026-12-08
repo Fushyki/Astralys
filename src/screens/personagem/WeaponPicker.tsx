@@ -11,6 +11,38 @@ const substatText = (w: Weapon): string => {
   return `${w.substat.stat} ${v}`;
 };
 
+/** Busca e raridade das armas: o mesmo filtro no "Trocar arma" e no Simular (abre em 5★ e 4★). */
+export function useWeaponFilter(weapons: Weapon[]) {
+  const [query, setQuery] = useState('');
+  const [stars, setStars] = useState<Set<number>>(() => new Set([5, 4]));
+  const rarities = useMemo(() => [...new Set(weapons.map((w) => w.rarity))].sort((a, b) => b - a), [weapons]);
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return weapons.filter((w) => stars.has(w.rarity) && (!q || w.name.toLowerCase().includes(q) || w.namePt.toLowerCase().includes(q)));
+  }, [weapons, stars, query]);
+  // sempre sobra uma raridade ligada
+  const toggle = (r: number) => setStars((s) => {
+    const next = new Set(s);
+    if (next.has(r)) next.delete(r);
+    else next.add(r);
+    return next.size ? next : s;
+  });
+  return { query, setQuery, stars, toggle, rarities, list };
+}
+
+export function RarityFilter({ rarities, stars, toggle }: { rarities: number[]; stars: Set<number>; toggle: (r: number) => void }) {
+  return (
+    <div className="dz-seg" role="group" aria-label="Raridade">
+      {rarities.map((r) => (
+        <button key={r} type="button" aria-pressed={stars.has(r)} onClick={() => toggle(r)}>{r}★</button>
+      ))}
+    </div>
+  );
+}
+
+/** Selo curto para arma cujo efeito não entra inteiro no cálculo (vazio = completo). */
+export const statusTag = (status: EffectStatus): string => (status === 'full' ? '' : status === 'none' ? 'só energia/cura' : status === 'partial' ? 'parcial' : 'sem efeito');
+
 function Icon({ w }: { w: Weapon }) {
   const [failed, setFailed] = useState(false);
   return w.icon && !failed ? <img src={weaponIconUrl(w.icon)} decoding="async" width={256} height={256} alt="" loading="lazy" crossOrigin="anonymous" onError={() => setFailed(true)} /> : <b className="ph" aria-hidden="true" />;
@@ -30,8 +62,8 @@ export function WeaponPickerDialog({
   onPick: (name: string) => void;
   onClose: () => void;
 }) {
-  const [query, setQuery] = useState('');
-  const [stars, setStars] = useState<Set<number>>(() => new Set([5, 4]));
+  const filter = useWeaponFilter(weapons);
+  const { query, setQuery, list } = filter;
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -40,19 +72,6 @@ export function WeaponPickerDialog({
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
-
-  const rarities = useMemo(() => [...new Set(weapons.map((w) => w.rarity))].sort((a, b) => b - a), [weapons]);
-  const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return weapons.filter((w) => stars.has(w.rarity) && (!q || w.name.toLowerCase().includes(q) || w.namePt.toLowerCase().includes(q)));
-  }, [weapons, stars, query]);
-
-  const toggle = (r: number) => setStars((s) => {
-    const next = new Set(s);
-    if (next.has(r)) next.delete(r);
-    else next.add(r);
-    return next.size ? next : s;
-  });
 
   return (
     <div className="dz-modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -64,11 +83,7 @@ export function WeaponPickerDialog({
         <div className="tools">
           <input ref={searchRef} className="dz-input" type="search" placeholder="Nome da arma" aria-label="Buscar arma" value={query} onChange={(e) => setQuery(e.target.value)} />
           <div className="tools-row">
-            <div className="dz-seg" role="group" aria-label="Raridade">
-              {rarities.map((r) => (
-                <button key={r} type="button" aria-pressed={stars.has(r)} onClick={() => toggle(r)}>{r}★</button>
-              ))}
-            </div>
+            <RarityFilter {...filter} />
             <span className="muted small">Mostrando {list.length} de {weapons.length} armas</span>
           </div>
         </div>
@@ -81,7 +96,7 @@ export function WeaponPickerDialog({
               <span className="num sub">ATK {formatInt(w.baseAtk)}{w.substat ? ` · ${substatText(w)}` : ''}</span>
               <span className="tags">
                 {w.name === current && <span className="dz-chip ok">Equipada</span>}
-                {status(w.name) !== 'full' && <span className={`dz-chip ${status(w.name) === 'none' ? '' : 'warn'}`} title={EFFECT_STATUS_LABEL[status(w.name)]}>{status(w.name) === 'none' ? 'só energia/cura' : status(w.name) === 'partial' ? 'parcial' : 'sem efeito'}</span>}
+                {status(w.name) !== 'full' && <span className={`dz-chip ${status(w.name) === 'none' ? '' : 'warn'}`} title={EFFECT_STATUS_LABEL[status(w.name)]}>{statusTag(status(w.name))}</span>}
               </span>
             </button>
           ))}

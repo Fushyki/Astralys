@@ -41,6 +41,8 @@
 .sm-weapons { flex: 999 1 640px; display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
 .sm-row-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3); }
 .sm-lb [data-full='true'] { color: var(--gold); }
+.sm-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.sm-find .dz-input { flex: 1 1 220px; max-width: 320px; }
 .sm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-2); max-height: 340px; overflow-y: auto; padding: 2px; align-content: start; }
 .sm-weapon { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 4px 10px 4px 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-header); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .sm-weapon:hover { border-color: var(--border-ctl-hi); }

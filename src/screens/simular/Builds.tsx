@@ -10,11 +10,13 @@ import { CharacterAvatar, Panel } from '../../design/primitives';
 import { artifactSig, norm, type GoodArtifact } from '../../features/good/goodImport';
 import { loadGood } from '../../features/good/goodStore';
 import { covers, teamNames, type LoadedData } from '../../features/rotation/data';
+import { effectStatus } from '../../features/rotation/teamInfo';
 import { EngineClient } from '../../features/rotation/engineClient';
 import { listStoredProjects, saveProject } from '../../features/rotation/persistence';
 import { weaponsFor } from '../../features/rotation/teamOps';
 import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, savedCopy, toggleWeapon } from '../../features/simular/simularModel';
 import { compact, formatDecimal, formatInt } from '../../ui/format';
+import { RarityFilter, statusTag, useWeaponFilter } from '../personagem/WeaponPicker';
 import { currentBuild, type SimResult } from './engine';
 import { SIM_CACHE, useQueue, type SimJob } from './useQueue';
 import type { SimTeam } from './useSimTeam';
@@ -43,11 +45,12 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   const [good] = useState(() => loadGood());
   const input = useMemo(() => (ready && good ? { project, member, data: ready, good } : null), [project, member, ready, good]);
 
-  const weapons = useMemo(() => (character && data ? weaponsFor(character, data.game.weapons).filter((w) => w.rarity >= 4) : []), [character, data]);
+  const weapons = useMemo(() => (character && data ? weaponsFor(character, data.game.weapons) : []), [character, data]);
   const inventory = useMemo(() => new Set(weapons.filter((w) => good?.weapons.some((g) => norm(g.key) === norm(w.name))).map((w) => w.name)), [weapons, good]);
   const [marked, setMarked] = useState<string[]>([ref.weapon]);
-  const [list, setList] = useState<'minhas' | 'todas' | null>(null);
-  const showing = list ?? (inventory.size ? 'minhas' : 'todas');
+  const [showing, setShowing] = useState<'minhas' | 'todas'>('todas');
+  const filter = useWeaponFilter(weapons);
+  const visible = filter.list.filter((w) => showing === 'todas' || inventory.has(w.name));
   const weaponOf = (name: string) => weapons.find((w) => w.name === name);
   const chosen = marked.filter((n) => weaponOf(n));
 
@@ -142,7 +145,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
         </div>
         <div>
           <span className="sm-lb">Refino</span>
-          <span className="dz-badge">4★ no R5 · 5★ no R1 (fixo)</span>
+          <span className="dz-badge">Até 4★ no R5 · 5★ no R1 (fixo)</span>
         </div>
         {good && (
           <div>
@@ -165,23 +168,29 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                 <div className="sm-row-head">
                   <span className="sm-lb">Armas · toque para marcar · <span className="num" data-full={chosen.length >= MAX_WEAPONS}>{chosen.length} de {MAX_WEAPONS}</span></span>
                   <div className="dz-seg" role="group" aria-label="Lista de armas">
-                    <button type="button" aria-pressed={showing === 'minhas'} onClick={() => setList('minhas')}>Minhas armas</button>
-                    <button type="button" aria-pressed={showing === 'todas'} onClick={() => setList('todas')}>Todas do jogo</button>
+                    <button type="button" aria-pressed={showing === 'minhas'} onClick={() => setShowing('minhas')}>Minhas armas</button>
+                    <button type="button" aria-pressed={showing === 'todas'} onClick={() => setShowing('todas')}>Todas do jogo</button>
                   </div>
                 </div>
+                <div className="sm-find">
+                  <input className="dz-input sm" type="search" placeholder="Nome da arma" aria-label="Buscar arma" value={filter.query} onChange={(e) => filter.setQuery(e.target.value)} />
+                  <RarityFilter {...filter} />
+                  <span className="note num">Mostrando {visible.length} de {weapons.length} armas</span>
+                </div>
                 <div className="sm-grid">
-                  {weapons.filter((w) => showing === 'todas' || inventory.has(w.name)).map((w) => {
+                  {visible.map((w) => {
                     const on = chosen.includes(w.name);
                     const own = ownershipOf(w.name, ref.weapon, inventory);
+                    const tag = data ? statusTag(effectStatus(data.effects.weapons.find((e) => e.weapon === w.name))) : '';
                     return (
                       <button key={w.id} type="button" className="sm-weapon" aria-pressed={on} disabled={!on && chosen.length >= MAX_WEAPONS} onClick={() => setMarked(toggleWeapon(chosen, w.name))}>
                         <WeaponIcon icon={w.icon} rarity={w.rarity} size={36} />
-                        <span><b>{w.name}</b><small data-own={own}>{w.rarity}★ · {own}</small></span>
+                        <span><b>{w.name}</b><small data-own={own}>{w.rarity}★ · {own}{tag && ` · ${tag}`}</small></span>
                         <i aria-hidden="true">{on ? '✓' : ''}</i>
                       </button>
                     );
                   })}
-                  {showing === 'minhas' && !inventory.size && <p className="note">Nenhuma arma deste tipo no inventário. Veja “Todas do jogo”.</p>}
+                  {!visible.length && <p className="note">{showing === 'minhas' && !inventory.size ? 'Nenhuma arma deste tipo no inventário. Veja “Todas do jogo”.' : 'Nenhuma arma encontrada.'}</p>}
                 </div>
               </div>
               <div className="sm-side">

@@ -143,9 +143,10 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await importGood({ ...FIXTURE, weapons });
   await page.goto(SIM, { waitUntil: 'networkidle' });
   await page.waitForSelector('.sm-weapon');
+  check('abre com todas as armas do tipo, em 5★ e 4★', (await page.locator('.sm-weapon').count()) > 20 && (await page.$$eval('[aria-label="Raridade"] button[aria-pressed="true"]', (b) => b.map((x) => x.textContent).join())) === '5★,4★');
+  await page.click('[aria-label="Lista de armas"] button:has-text("Minhas armas")');
   check('"Minhas armas" lista só as do inventário', (await page.locator('.sm-weapon').count()) === 2);
   await page.click('[aria-label="Lista de armas"] button:has-text("Todas do jogo")');
-  check('"Todas do jogo" lista as 4★ e 5★ do tipo', (await page.locator('.sm-weapon').count()) > 20);
   for (const name of ['Serpent Spine', "Wolf's Gravestone", 'Redhorn Stonethresher', 'The Unforged']) await weapon(name);
   check('com 5 marcadas, as outras ficam desligadas', (await page.locator('.sm-weapon[aria-pressed="true"]').count()) === 5 && (await page.locator('.sm-weapon[aria-pressed="false"]:not([disabled])').count()) === 0);
   for (const name of ["Wolf's Gravestone", 'Redhorn Stonethresher', 'The Unforged']) await weapon(name);
@@ -161,6 +162,13 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   check('desmarcar só esconde a linha', (await rows()).length === 1);
   await weapon('Serpent Spine');
   check('remarcar usa o resultado guardado', (await rows()).length === 2);
+
+  await page.click('[aria-label="Raridade"] button:text-is("2★")');
+  await page.fill('input[aria-label="Buscar arma"]', 'Waster');
+  await weapon('Waster Greatsword');
+  await run(3);
+  check('o filtro de raridade libera as armas fracas, que também são calculadas', (await rows()).some((r) => r.weapon === 'Waster Greatsword' && /2★ · R5/.test(r.text)));
+  await page.fill('input[aria-label="Buscar arma"]', '');
 
   // Só 5 peças, todas na Mavuika: a build ótima é a equipada.
   const five = ['flower', 'plume', 'sands', 'goblet', 'circlet'].map((slot) => ({ ...FIXTURE.artifacts.find((a) => a.slotKey === slot), location: 'Mavuika' }));

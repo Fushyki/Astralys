@@ -13,11 +13,12 @@ import { covers, teamNames, type LoadedData } from '../../features/rotation/data
 import { effectStatus } from '../../features/rotation/teamInfo';
 import { EngineClient } from '../../features/rotation/engineClient';
 import { listStoredProjects, saveProject } from '../../features/rotation/persistence';
-import { weaponsFor } from '../../features/rotation/teamOps';
-import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, savedCopy, toggleWeapon } from '../../features/simular/simularModel';
+import { updateMember, weaponsFor } from '../../features/rotation/teamOps';
+import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, savedCopy, simRotation, toggleWeapon, type ExtraHits } from '../../features/simular/simularModel';
 import { compact, formatDecimal, formatInt } from '../../ui/format';
 import { RarityFilter, statusTag, useWeaponFilter } from '../personagem/WeaponPicker';
 import { currentBuild, type SimResult } from './engine';
+import { ExtraHitsPanel } from './ExtraHitsPanel';
 import { SIM_CACHE, useQueue, type SimJob } from './useQueue';
 import type { SimTeam } from './useSimTeam';
 
@@ -43,7 +44,10 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   const character = data?.game.characters.find((c) => c.name === ref.character);
   const ready = data && covers(data, teamNames(project)) ? data : undefined;
   const [good] = useState(() => loadGood());
-  const input = useMemo(() => (ready && good ? { project, member, data: ready, good } : null), [project, member, ready, good]);
+  const [extra, setExtra] = useState<ExtraHits>({ counts: {} });
+  const effect = data?.effects.characters.find((c) => c.character === ref.character);
+  const rotated = (p: typeof project) => simRotation(p, member, effect, data?.effects.weapons.find((w) => w.weapon === p.members[member].weapon), extra);
+  const input = useMemo(() => (ready && good ? { project: rotated(project), member, data: ready, good } : null), [project, member, ready, good, extra]);
 
   const weapons = useMemo(() => (character && data ? weaponsFor(character, data.game.weapons) : []), [character, data]);
   const inventory = useMemo(() => new Set(weapons.filter((w) => good?.weapons.some((g) => norm(g.key) === norm(w.name))).map((w) => w.name)), [weapons, good]);
@@ -54,10 +58,12 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   const weaponOf = (name: string) => weapons.find((w) => w.name === name);
   const chosen = marked.filter((n) => weaponOf(n));
 
-  const signature = useMemo(() => ({ team: team.key, character: ref.character, inventory: hashOf(good?.artifacts ?? []), context: contextSig(project, member) }), [team.key, ref.character, good, project, member]);
+  const signature = useMemo(() => ({ team: team.key, character: ref.character, inventory: hashOf(good?.artifacts ?? []) }), [team.key, ref.character, good]);
   const jobOf = (weapon: string, constellation: number): SimJob => {
     const refinement = refineFor(weaponOf(weapon)?.rarity ?? 5);
-    return { key: cacheKey({ ...signature, weapon, refinement, constellation }), patch: { weapon, refinement, constellation: constellation || undefined, noArtifacts: undefined } };
+    const next = rotated(updateMember(project, member, { weapon, refinement, constellation: constellation || undefined, noArtifacts: undefined }));
+    // A rotação entra na chave: mudar um dano extra da C6 não descarta o que já foi calculado nas outras.
+    return { key: cacheKey({ ...signature, weapon, refinement, constellation, context: contextSig(next, member) }), project: next };
   };
 
   /** O que o usuário mandou otimizar (null = parado). Desmarcar tira da fila; o que terminou fica no cache. */
@@ -201,6 +207,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                 ))}
               </div>
               <span className="note">Cada constelação marcada roda o otimizador de novo: as que mudam taxa, dano crítico ou atributos podem trocar a build.</span>
+              <ExtraHitsPanel project={project} member={member} effect={effect} upTo={Math.max(constellation, ...cons)} extra={extra} onChange={setExtra} />
               <div className="sm-go">
                 <b>{runs} {runs === 1 ? 'otimização' : 'otimizações'}</b>
                 <span className="note">Uma por arma e uma por constelação. Até {MAX_WEAPONS} armas por vez; as já calculadas ficam guardadas.</span>

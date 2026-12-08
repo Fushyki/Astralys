@@ -5,14 +5,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { startOptimizerJob, type OptimizerJob } from '../../features/optimizer/client';
 import { EngineClient } from '../../features/rotation/engineClient';
-import type { MemberRef } from '../../engine';
+import type { RotationProject } from '../../engine';
 import { prepare, resultOf, type SimInput, type SimResult } from './engine';
 
 export const SIM_CACHE = new Map<string, SimResult>();
 
 export interface SimJob {
   key: string;
-  patch: Partial<MemberRef>;
+  /** O time com o membro e a rotação desta simulação. */
+  project: RotationProject;
 }
 
 export function useQueue(wanted: readonly SimJob[], input: SimInput | null) {
@@ -31,7 +32,7 @@ export function useQueue(wanted: readonly SimJob[], input: SimInput | null) {
     const client = new EngineClient();
     setPercent(0);
     (async () => {
-      const { run } = await prepare(client, input, next.patch);
+      const { run } = await prepare(client, input, next.project);
       if (cancelled) return;
       job = startOptimizerJob(run, (p) => !cancelled && setPercent(p.patterns ? p.patternsDone / p.patterns : 0));
       const result = await job.promise;

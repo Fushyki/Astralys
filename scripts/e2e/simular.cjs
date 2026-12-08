@@ -201,6 +201,24 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
     await page.screenshot({ path: path.join(OUT, `simular-builds-${width}.png`), fullPage: true });
   }
 
+  // ---- Danos extras de constelação ----
+  await page.click('[aria-label="Constelações a otimizar"] button:text-is("C6")');
+  const warns = () => page.locator('.sm-extra .sm-warn').allTextContents();
+  check('com a C6 marcada, cada golpe fora da rotação avisa', (await warns()).length === 2 && /^Adicione a nova instância de dano para a C6 contar por inteiro/.test((await warns())[0]), (await warns()).join(' | '));
+  const c6 = '.sm-conrows li[data-c="6"]';
+  const runC6 = async () => {
+    await page.click('button:has-text("Otimizar 5 builds")');
+    await page.waitForSelector(`${c6} .sm-bar`, { timeout: 120000 });
+    return n(await page.textContent(`${c6} .num`));
+  };
+  const semGolpe = await runC6();
+  await page.click('[data-extra="char:c6b"] button[aria-label^="Mais"]');
+  check('o dano adicionado tira o aviso e pede o lugar na rotação', (await warns()).length === 1 && (await page.locator('.sm-extra select').count()) === 1);
+  check('mudar o dano da C6 não descarta a C0', (await page.locator(`${c6} .sm-bar`).count()) === 0 && (await page.textContent('.sm-conrows li[data-c="0"] .num')) === 'base');
+  const comGolpe = await runC6();
+  check('a C6 com o dano extra ganha mais', comGolpe > semGolpe, `${semGolpe} -> ${comGolpe}`);
+  await page.screenshot({ path: path.join(OUT, 'simular-danos-extras.png'), fullPage: true });
+
   // ---- Salvar como novo time ----
   const top = (await rows())[0].weapon;
   await page.click(`button[aria-label="Salvar como novo time: ${top}"]`);

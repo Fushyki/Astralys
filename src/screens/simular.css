@@ -107,3 +107,14 @@ small[data-own='você tem'] { color: var(--el-anemo); }
 .sm-conrows .num { text-align: right; font-weight: 600; }
 .sm-moved { margin: 0; padding: 8px 10px; border: 1px solid var(--border-ctl-hi); border-radius: 8px; font-size: 13px; color: var(--text-2); }
 .sm-foot { margin-top: auto; }
+
+.sm-extra { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sm-extra ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sm-extra li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line-3); border-radius: 8px; }
+.sm-extra li > span:first-child { display: flex; flex-direction: column; }
+.sm-extra small { color: var(--text-2); }
+.sm-extra .sm-warn { grid-column: 1 / -1; margin: 0; }
+.sm-count { display: flex; align-items: center; gap: 6px; }
+.sm-count button { width: 28px; height: 28px; border: 1px solid var(--line-3); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.sm-count button:disabled { opacity: .4; cursor: default; }
+.sm-count output { min-width: 28px; text-align: center; }

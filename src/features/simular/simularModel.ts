@@ -1,5 +1,8 @@
 /** Regras puras da tela Simular (`/simular`). */
-import type { MemberRef, RotationProject } from '../../engine';
+import type { ActionRef, MemberRef, RotationProject } from '../../engine';
+import type { CharacterEffect, WeaponEffect } from '../../effects/schema';
+import { weaponStatsAt } from '../../effects/schema';
+import { addAction } from '../rotation/projectOps';
 import { cloneProject } from '../rotation/persistence';
 import { updateMember } from '../rotation/teamOps';
 
@@ -98,4 +101,50 @@ export function savedCopy(
     name,
   );
   return { ...copy, meta: { ...copy.meta, tags: [...new Set([...copy.meta.tags, SIM_TAG])], favorite: false, shared: false } };
+}
+
+export interface ExtraHits {
+  /** Execuções escolhidas por golpe extra (`char:<id>`) só para esta simulação; ausente = como está na rotação. */
+  counts: Readonly<Record<string, number>>;
+  /** Golpe junto do qual entra um dano extra que a rotação não tinha (id da ação). */
+  anchor?: string;
+}
+
+/** Quantas vezes o golpe extra aparece na rotação do membro. */
+export const usesOf = (project: RotationProject, member: number, key: string): number =>
+  project.actions.reduce((s, a) => (a.member === member && a.move.talent === 'proc' && a.move.label === key ? s + a.executions : s), 0);
+
+/** Onde um dano extra novo entra: o golpe escolhido ou, sem escolha, o do meio da rotação do membro. */
+export function anchorOf(project: RotationProject, member: number, id?: string): ActionRef | undefined {
+  const mine = project.actions.filter((a) => a.member === member && a.move.talent !== 'proc' && a.move.talent !== 'reaction').sort((a, b) => a.time - b.time);
+  return mine.find((a) => a.id === id) ?? mine[Math.floor(mine.length / 2)];
+}
+
+/**
+ * A rotação desta simulação (o time salvo não muda). Aplica as execuções escolhidas e TIRA os golpes extras que o membro
+ * não tem com esta constelação e arma: no motor eles valem escala 0, mas ainda pegam dano fixo de aliado e reação aditiva.
+ */
+export function simRotation(project: RotationProject, member: number, effect: CharacterEffect | undefined, weapon: WeaponEffect | undefined, extra: ExtraHits): RotationProject {
+  const ref = project.members[member];
+  const has = new Set([
+    ...(effect?.procs ?? []).filter((p) => p.minConstellation <= (ref.constellation ?? 0)).map((p) => `char:${p.id}`),
+    ...(weapon ? weaponStatsAt(weapon, ref.refinement).procs.map((p) => `arma:${p.id}`) : []),
+  ]);
+  const gone = (a: ActionRef) => a.member === member && a.move.talent === 'proc' && !a.move.label.startsWith('set:') && !has.has(a.move.label);
+  let next = { ...project, actions: project.actions.filter((a) => !gone(a)) };
+  for (const [key, count] of Object.entries(extra.counts)) {
+    if (!has.has(key) || count === usesOf(project, member, key)) continue;
+    const of = (a: ActionRef) => a.member === member && a.move.talent === 'proc' && a.move.label === key;
+    const old = next.actions.find(of);
+    next = { ...next, actions: next.actions.filter((a) => !of(a)) };
+    if (!count) continue;
+    if (old) next = { ...next, actions: [...next.actions, { ...old, executions: count }] };
+    else {
+      const at = anchorOf(project, member, extra.anchor);
+      const added = addAction(next, { member, move: { character: ref.character, talent: 'proc', label: key, variant: 0 }, time: at?.time ?? 0, executions: count, activeTags: at?.activeTags });
+      // Os mesmos buffs do golpe âncora, venham eles das janelas ou marcados nele.
+      next = { ...added, meta: project.meta, actions: added.actions.map((a, i) => (i === added.actions.length - 1 ? { ...a, tagSource: at?.tagSource ?? a.tagSource } : a)) };
+    }
+  }
+  return next;
 }

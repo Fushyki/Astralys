@@ -1,10 +1,9 @@
 /** Liga o Simular ao motor e ao otimizador, do mesmo jeito que a aba Otimizar. Nada aqui calcula dano. */
-import { resolveProject, type AnalysisBundle, type RotationProject, type MemberRef } from '../../engine';
+import { resolveProject, type AnalysisBundle, type RotationProject } from '../../engine';
 import { norm, type Good, type GoodArtifact } from '../../features/good/goodImport';
 import { DEFAULT_CONFIG, evaluateEquipped, type OptimizedBuild } from '../../features/optimizer/run';
 import type { LoadedData } from '../../features/rotation/data';
 import type { EngineClient } from '../../features/rotation/engineClient';
-import { updateMember } from '../../features/rotation/teamOps';
 
 export interface SimResult {
   dps: number;
@@ -23,9 +22,8 @@ export interface SimInput {
   good: Good;
 }
 
-/** O time com o membro trocado por `patch`, avaliando arma e set como ligados (o que o usuário desligou continua desligado). */
-export async function prepare(client: EngineClient, { project, member, data, good }: SimInput, patch: Partial<MemberRef>) {
-  const next = Object.keys(patch).length ? updateMember(project, member, patch) : project;
+/** `next` é o time já com o membro e a rotação desta simulação. Arma e set avaliados como ligados (o que o usuário desligou continua desligado). */
+export async function prepare(client: EngineClient, { member, data, good }: SimInput, next: RotationProject) {
   const resolved = resolveProject(next, data.game, data.effects);
   const team = {
     ...resolved.team,
@@ -52,7 +50,7 @@ export async function prepare(client: EngineClient, { project, member, data, goo
 
 /** Build atual do membro, pelo mesmo avaliador da busca. Sem peças reais, vale o build que o time calcula (genérico). */
 export async function currentBuild(client: EngineClient, input: SimInput): Promise<SimResult> {
-  const { run, ref, analyze } = await prepare(client, input, {});
+  const { run, ref, analyze } = await prepare(client, input, input.project);
   const own = ref.pieces?.length ? evaluateEquipped(run, ref.pieces as GoodArtifact[]) : null;
   if (own) return resultOf(own);
   const { result } = (await analyze()).optimization;

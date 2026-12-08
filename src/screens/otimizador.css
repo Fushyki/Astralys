@@ -288,7 +288,7 @@ button.ot-ch[aria-pressed='true'] b { color: var(--gold-hi); }
 /* Sets: opções no topo e a grade ocupa a altura que sobra, só com linhas inteiras */
 /* A lista rola dentro do painel e não aumenta a altura dele: o espaço vem do que sobra ao lado (mín. 120 px). */
 .ot-sets-wrap { position: relative; flex: 1 1 0; min-height: 120px; }
-.ot-sets-wrap > .ot-sets { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 2px; scrollbar-width: thin; }
+.ot-sets-wrap > .ot-sets { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 2px; }
 .ot-sets { align-content: start; }
 .ot-more-sets { align-self: stretch; min-height: 36px; border-radius: var(--r-ctl); border: 1px solid var(--border-ctl-hi); background: var(--surface-2); color: var(--text); font: 600 var(--fs-2) var(--font-display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 

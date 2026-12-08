@@ -330,3 +330,13 @@ button.name { background: none; border: 1px solid transparent; border-radius: va
 .dz-ask { width: min(440px, 100%); height: auto; }
 .dz-ask-body { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
 .dz-ask-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--border); }
+
+/* Barras de rolagem da página, listas e diálogos nas cores do site. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--line-3); border: 3px solid var(--bg-deep); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+/* Firefox. Fora do @supports, o Chrome 121+ trocaria as regras acima por esta. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-color: var(--line-3) var(--bg-deep); }
+}

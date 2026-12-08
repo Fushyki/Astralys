@@ -75,7 +75,7 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
           </div>
         </Panel>
 
-        <Panel bar title={picked ? 'Em qual time?' : 'Pelo time'}>
+        <Panel bar title={open ? 'Pelo time' : 'Em qual time?'}>
           {picked ? (
             <>
               <div className="sm-step">
@@ -116,7 +116,13 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
               </div>
             </div>
           ) : (
-            <p className="note">Dentro de um time, o atalho Simular já abre com o time escolhido. Falta só dizer quem.</p>
+            <>
+              <div className="sm-step">
+                <span className="n" aria-hidden="true">2</span>
+                <b>Escolha o time</b>
+              </div>
+              <p className="note">Escolha um personagem no passo 1 para ver os times com ele.</p>
+            </>
           )}
           <div className="sm-other">
             <span className="sm-lb">Dois times inteiros lado a lado</span>

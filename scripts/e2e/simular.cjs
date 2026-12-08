@@ -47,7 +47,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   }, SAMPLE);
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.sm-chars .sm-char');
-  check('sem nada escolhido, abre no passo "Pelo personagem"', (await page.locator('.sm-step').count()) === 1 && (await page.locator('.sm-members').count()) === 0);
+  check('sem nada escolhido, mostra os passos 1 e 2', (await page.locator('.sm-step .n').allTextContents()).join() === '1,2' && (await page.locator('.sm-members').count()) === 0);
 
   await page.fill('input[aria-label="Buscar personagem"]', 'mavu');
   await page.click('.sm-chars button[aria-label="Mavuika"]');

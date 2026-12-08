@@ -49,7 +49,12 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await page.waitForSelector('.sm-chars .sm-char');
   check('sem nada escolhido, mostra os passos 1 e 2', (await page.locator('.sm-step .n').allTextContents()).join() === '1,2' && (await page.locator('.sm-members').count()) === 0);
 
+  const total = await page.locator('.sm-chars .sm-char').count();
+  await page.click('[aria-label="Elemento"] button:has-text("Pyro")');
+  const pyro = await page.locator('.sm-chars .sm-char').count();
+  check('o filtro de elemento reduz a lista', pyro > 0 && pyro < total && (await page.locator('.sm-chars button[aria-label="Citlali"]').count()) === 0, `${pyro} de ${total}`);
   await page.fill('input[aria-label="Buscar personagem"]', 'mavu');
+  check('a busca soma ao elemento', (await page.locator('.sm-chars .sm-char').count()) === 1);
   await page.click('.sm-chars button[aria-label="Mavuika"]');
   const mine = await teamNames('Meus times');
   check('Meus times lista só os times com o personagem', mine.length === 1 && /Exemplo/.test(mine[0]), mine.join(' | '));

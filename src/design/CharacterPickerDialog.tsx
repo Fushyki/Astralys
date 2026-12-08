@@ -8,6 +8,25 @@ import './design.css';
 const ELEMENTS: Element[] = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
 export const WEAPON_LABEL: Record<string, string> = { Sword: 'Espada', Claymore: 'Montante', Polearm: 'Lança', Catalyst: 'Catalisador', Bow: 'Arco' };
 
+/** Busca por nome (inglês ou português) e elemento; 5★ primeiro. A mesma no diálogo e no Simular. */
+export function searchCharacters(characters: Character[], query: string, element: Element | null, exclude: string[] = []): Character[] {
+  const q = query.trim().toLowerCase();
+  return characters
+    .filter((c) => !exclude.includes(c.name) && (!element || c.element === element) && (!q || c.name.toLowerCase().includes(q) || c.namePt.toLowerCase().includes(q)))
+    .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
+}
+
+export function ElementFilter({ value, onChange }: { value: Element | null; onChange: (element: Element | null) => void }) {
+  return (
+    <div className="dz-seg" role="group" aria-label="Elemento">
+      <button type="button" aria-pressed={value === null} onClick={() => onChange(null)}>Todos</button>
+      {ELEMENTS.map((el) => (
+        <button key={el} type="button" aria-pressed={value === el} onClick={() => onChange(value === el ? null : el)}>{el}</button>
+      ))}
+    </div>
+  );
+}
+
 export function CharacterPickerDialog({
   title,
   note,
@@ -39,12 +58,7 @@ export function CharacterPickerDialog({
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return characters
-      .filter((c) => !exclude.includes(c.name) && (!element || c.element === element) && (!q || c.name.toLowerCase().includes(q) || c.namePt.toLowerCase().includes(q)))
-      .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
-  }, [characters, exclude, element, query]);
+  const list = useMemo(() => searchCharacters(characters, query, element, exclude), [characters, exclude, element, query]);
 
   return (
     <div className="dz-modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -56,12 +70,7 @@ export function CharacterPickerDialog({
         {note && <p className="note">{note}</p>}
         <div className="tools">
           <input ref={searchRef} className="dz-input" type="search" placeholder="Buscar personagem" aria-label="Buscar personagem" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <div className="dz-seg" role="group" aria-label="Elemento">
-            <button type="button" aria-pressed={element === null} onClick={() => setElement(null)}>Todos</button>
-            {ELEMENTS.map((el) => (
-              <button key={el} type="button" aria-pressed={element === el} onClick={() => setElement(element === el ? null : el)}>{el}</button>
-            ))}
-          </div>
+          <ElementFilter value={element} onChange={setElement} />
           {onClear && <button type="button" className="dz-btn sm" onClick={onClear}>{clearLabel}</button>}
         </div>
         <div className="grid">

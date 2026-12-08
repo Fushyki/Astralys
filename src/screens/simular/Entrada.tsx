@@ -1,7 +1,8 @@
 /** Entrada do Simular: pelo personagem (e então um time com ele) ou pelo time (e então um dos 4). */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Character } from '../../data/schema';
+import type { Character, Element } from '../../data/schema';
+import { ElementFilter, searchCharacters } from '../../design/CharacterPickerDialog';
 import { ButtonLink } from '../../design/Button';
 import { elementColor } from '../../design/elements';
 import { CharacterAvatar, Panel } from '../../design/primitives';
@@ -27,13 +28,11 @@ interface Props {
 
 export function Entrada({ characters, picked, open, go, openParams }: Props) {
   const [query, setQuery] = useState('');
+  const [element, setElement] = useState<Element | null>(null);
   const of = (name: string) => characters.find((c) => c.name === name);
   const face = (name: string, size: number) => <CharacterAvatar name={name} icon={of(name)?.icon} color={elementColor(of(name)?.element)} size={size} />;
 
-  const q = query.trim().toLowerCase();
-  const list = characters
-    .filter((c) => !q || c.name.toLowerCase().includes(q) || c.namePt.toLowerCase().includes(q))
-    .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
+  const list = searchCharacters(characters, query, element);
   const mine = picked ? teamsWith(listProjects(), picked) : [];
   const community = useCommunity(picked);
 
@@ -62,8 +61,9 @@ export function Entrada({ characters, picked, open, go, openParams }: Props) {
           <div className="sm-step">
             <span className="n" aria-hidden="true">1</span>
             <b>Escolha o personagem</b>
-            <input className="dz-input sm" type="search" aria-label="Buscar personagem" placeholder="Buscar…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input className="dz-input sm" type="search" aria-label="Buscar personagem" placeholder="Buscar personagem" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
+          <ElementFilter value={element} onChange={setElement} />
           <div className="sm-chars">
             {list.map((c) => (
               <button key={c.id} type="button" className="sm-char" aria-pressed={picked === c.name} aria-label={c.name} onClick={() => go({ personagem: c.name })}>

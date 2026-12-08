@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DIM, DIMS } from '../../src/features/optimizer/vector';
-import { allPatterns, bruteForce, configOfPieces, pruneDominated, solve, type Evaluate, type Piece, type SetConfig } from '../../src/features/optimizer/solver';
+import { allPatterns, bruteForce, configOfPieces, fastSteps, pruneDominated, solve, type Evaluate, type Piece, type SetConfig } from '../../src/features/optimizer/solver';
 
 /** Gerador pseudo-aleatório com semente (mulberry32). */
 function rng(seed: number) {
@@ -126,5 +126,23 @@ describe('solver exato', () => {
     const slots = inventory(51, 8, ['A', 'B', 'C']);
     const r = solve({ slots, evaluate: toy(1.1), topN: 5 });
     expect(r.stats.evaluations).toBeLessThan(32768 * 3);
+  });
+});
+
+describe('busca rápida', () => {
+  const fast = (slots: Piece[][], partition?: { index: number; count: number }) => {
+    const g = fastSteps({ slots, evaluate: toy(0), partition });
+    let r = g.next();
+    while (!r.done) r = g.next();
+    return r.value.builds;
+  };
+  it('chega a pelo menos 99% do melhor da força bruta, inclusive dividida em 3 partes', () => {
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const slots = inventory(seed, 7, ['A', 'B', 'C', 'D']);
+      const exact = bruteForce(slots, toy(0), 1)[0].value;
+      expect(fast(slots)[0].value, `semente ${seed}`).toBeGreaterThanOrEqual(exact * 0.99);
+      const split = [0, 1, 2].flatMap((index) => fast(slots, { index, count: 3 }));
+      expect(Math.max(...values(split)), `semente ${seed}, 3 partes`).toBeGreaterThanOrEqual(exact * 0.99);
+    }
   });
 });

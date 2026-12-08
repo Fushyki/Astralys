@@ -6,7 +6,7 @@ import { GoodSchema, artifactSig, loadoutFromPieces, norm, type Good, type GoodA
 import type { Element } from '../../data/schema';
 import type { GameData } from '../../engine';
 import { createEvaluator, elementOf, type BuildReport, type Constraints, type EvaluatorInput, type Objective } from './evaluator';
-import { allPatterns, patternLabel, solveSteps, type Build, type Piece, type SetConfig, type SolveOptions, type SolveStats } from './solver';
+import { allPatterns, fastSteps, patternLabel, solveSteps, type Build, type Piece, type SetConfig, type SolveOptions, type SolveStats } from './solver';
 import { addInto, pieceLevel, pieceVector, DIM, DIMS, SLOT_ORDER, type SlotKey } from './vector';
 
 export { GoodSchema };
@@ -29,6 +29,8 @@ export interface OptimizerConfig {
   borrowFrom: 'none' | 'all' | string[];
   /** Artefatos que o usuário tirou da otimização (assinaturas de `artifactSig`). */
   blocked?: string[];
+  /** Busca rápida (`fastSteps`): só o Simular usa. A aba Otimizar fica na exata. */
+  fast?: boolean;
   /** Quantos builds devolver. */
   topN: number;
   /** Tolerância da busca (0 = exata). */
@@ -223,7 +225,7 @@ export function startOptimizer(input: RunInput, control: RunControl = {}): RunHa
       return false;
     });
 
-  const gen = solveSteps({
+  const gen = (input.config.fast ? fastSteps : solveSteps)({
     epsilon: input.config.epsilon,
     relevantDims,
     seeds,

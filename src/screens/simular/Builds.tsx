@@ -59,11 +59,13 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   const chosen = marked.filter((n) => weaponOf(n));
 
   const signature = useMemo(() => ({ team: team.key, character: ref.character, inventory: hashOf(good?.artifacts ?? []) }), [team.key, ref.character, good]);
+  const [full, setFull] = useState(false);
   const jobOf = (weapon: string, constellation: number): SimJob => {
     const refinement = refineFor(weaponOf(weapon)?.rarity ?? 5);
     const next = rotated(updateMember(project, member, { weapon, refinement, constellation: constellation || undefined, noArtifacts: undefined }));
     // A rotação entra na chave: mudar um dano extra da C6 não descarta o que já foi calculado nas outras.
-    return { key: cacheKey({ ...signature, weapon, refinement, constellation, context: contextSig(next, member) }), project: next };
+    // Cada tipo de busca guarda o seu resultado.
+    return { key: cacheKey({ ...signature, weapon, refinement, constellation, context: `${contextSig(next, member)}${full ? '|completa' : ''}` }), project: next, full };
   };
 
   /** O que o usuário mandou otimizar (null = parado). Desmarcar tira da fila; o que terminou fica no cache. */
@@ -105,6 +107,8 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
   }, [input]);
   const now = current && typeof current !== 'string' ? current : null;
 
+  // A rápida tem poucas etapas: a porcentagem ficaria parada em 0%.
+  const running = full ? `calculando · ${Math.round(queue.percent * 100)}%` : 'calculando…';
   const pending = jobs.filter((j) => !SIM_CACHE.has(j.key));
   const owned = bestOwned(ranked, inventory);
   const swaps = (r: SimResult) => {
@@ -211,7 +215,11 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
               <div className="sm-go">
                 <b>{runs} {runs === 1 ? 'otimização' : 'otimizações'}</b>
                 <span className="note">Uma por arma e uma por constelação. Até {MAX_WEAPONS} armas por vez; as já calculadas ficam guardadas.</span>
-                <span className="sm-warn">Quanto mais armas e constelações, mais demora. Num DPS com inventário grande, cada otimização pode levar perto de um minuto.</span>
+                <div className="dz-seg" role="group" aria-label="Tipo de busca">
+                  <button type="button" aria-pressed={!full} onClick={() => setFull(false)}>Busca rápida</button>
+                  <button type="button" aria-pressed={full} onClick={() => setFull(true)}>Busca completa</button>
+                </div>
+                <span className="sm-warn">{full ? 'Confere todas as combinações. Num DPS com inventário grande, pode levar muitos minutos por otimização.' : 'Leva segundos por otimização, mas não garante a melhor build possível.'}</span>
                 <div>
                   <Button onClick={() => setPlan(null)} disabled={!next}>Parar</Button>
                   <Button variant="primary" disabled={!runs || !!next || !input} onClick={() => { queue.clearErrors(); setPlan({ weapons: chosen, cons }); }}>Otimizar {runs} {runs === 1 ? 'build' : 'builds'}</Button>
@@ -265,8 +273,8 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                     <tr key={j.weapon} className="wait">
                       <td>—</td>
                       <td>{j.weapon}</td>
-                      <td colSpan={4} role="status">{queue.errors[j.key] ?? (next?.key === j.key ? `calculando · ${Math.round(queue.percent * 100)}%` : plan?.weapons.includes(j.weapon) ? 'na fila' : 'marcada, ainda não calculada')}</td>
-                      <td>{next?.key === j.key && <span className="sm-bar"><span style={{ width: `${queue.percent * 100}%` }} /></span>}</td>
+                      <td colSpan={4} role="status">{queue.errors[j.key] ?? (next?.key === j.key ? running : plan?.weapons.includes(j.weapon) ? 'na fila' : 'marcada, ainda não calculada')}</td>
+                      <td>{full && next?.key === j.key && <span className="sm-bar"><span style={{ width: `${queue.percent * 100}%` }} /></span>}</td>
                       <td />
                     </tr>
                   ))}
@@ -297,7 +305,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                     {result ? (
                       <span className="sm-bar" title={`${formatInt(result.dps)} DPS do time · ${buildText(result)}`}><span style={{ width: `${(result.dps / conTop) * 100}%` }} /></span>
                     ) : (
-                      <small>{job && (queue.errors[job.key] ?? (next?.key === job.key ? `calculando · ${Math.round(queue.percent * 100)}%` : plan?.cons.includes(r.constellation) ? 'na fila' : 'ainda não calculada'))}</small>
+                      <small>{job && (queue.errors[job.key] ?? (next?.key === job.key ? running : plan?.cons.includes(r.constellation) ? 'na fila' : 'ainda não calculada'))}</small>
                     )}
                     <span className="num">{gain}</span>
                   </li>

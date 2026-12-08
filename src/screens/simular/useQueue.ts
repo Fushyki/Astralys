@@ -14,6 +14,8 @@ export interface SimJob {
   key: string;
   /** O time com o membro e a rotação desta simulação. */
   project: RotationProject;
+  /** Busca completa (exata e demorada) no lugar da rápida. */
+  full: boolean;
 }
 
 export function useQueue(wanted: readonly SimJob[], input: SimInput | null) {
@@ -34,7 +36,7 @@ export function useQueue(wanted: readonly SimJob[], input: SimInput | null) {
     (async () => {
       const { run } = await prepare(client, input, next.project);
       if (cancelled) return;
-      job = startOptimizerJob(run, (p) => !cancelled && setPercent(p.patterns ? p.patternsDone / p.patterns : 0));
+      job = startOptimizerJob({ ...run, config: { ...run.config, fast: !next.full } }, (p) => !cancelled && setPercent(p.patterns ? p.patternsDone / p.patterns : 0));
       const result = await job.promise;
       if (cancelled) return;
       if (!result.builds[0]) throw new Error('Nenhuma build completa encontrada.');

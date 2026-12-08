@@ -163,6 +163,14 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   await weapon('Serpent Spine');
   check('remarcar usa o resultado guardado', (await rows()).length === 2);
 
+  const fastTop = (await rows())[0].dps;
+  await page.click('[aria-label="Tipo de busca"] button:text-is("Busca completa")');
+  check('a busca completa guarda os seus próprios resultados', (await rows()).length === 0);
+  await run(2);
+  check('no inventário de teste, a rápida acha o mesmo que a completa', (await rows())[0].dps === fastTop, `${fastTop} x ${(await rows())[0].dps}`);
+  await page.click('[aria-label="Tipo de busca"] button:text-is("Busca rápida")');
+  check('voltar à rápida mostra o que já tinha', (await rows()).length === 2);
+
   await page.click('[aria-label="Raridade"] button:text-is("2★")');
   await page.fill('input[aria-label="Buscar arma"]', 'Waster');
   await weapon('Waster Greatsword');

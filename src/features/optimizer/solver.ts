@@ -267,6 +267,145 @@ function variantsOf(pattern: Pattern, slots: readonly Piece[][], topN: number): 
   return out;
 }
 
+/**
+ * Busca RÁPIDA (usada pelo Simular): parte de builds boas e troca uma ou duas peças enquanto o valor subir, a partir de
+ * vários sets. Leva segundos onde a exata leva minutos, mas NÃO garante o melhor conjunto.
+ * shortcut: devolve só a melhor build e não trata sets marcados nem mínimos de stats; para isso use `solveSteps`.
+ */
+export function* fastSteps(options: Pick<SolveOptions, 'slots' | 'evaluate' | 'seeds' | 'partition' | 'onProgress' | 'shouldStop'>): Generator<void, { builds: Build[]; stats: SolveStats }, void> {
+  const { evaluate } = options;
+  // Peça pior em tudo que outra do mesmo set e posição nunca está na melhor build.
+  const { slots } = pruneDominated(options.slots, 1);
+  const stats: SolveStats = { evaluations: 0, dominated: 0, patterns: 0, patternsDone: 0, stopped: false };
+  const known = new Map<string, number>();
+  let best: Build | undefined;
+  const sumOf = (vecs: Vec[]) => {
+    const sum = new Float64Array(DIMS);
+    for (const v of vecs) for (let i = 0; i < DIMS; i++) sum[i] += v[i];
+    return sum;
+  };
+  const value = (pieces: Piece[]) => {
+    const key = keyOf(pieces);
+    let v = known.get(key);
+    if (v === undefined) {
+      const config = configOfPieces(pieces);
+      v = evaluate(sumOf(pieces.map((p) => p.vec)), config);
+      stats.evaluations++;
+      known.set(key, v);
+      if (!best || v > best.value) best = { pieces, config, value: v };
+    }
+    return v;
+  };
+  let sinceYield = 0;
+  function* tick(): Generator<void, void, void> {
+    if (++sinceYield < 50) return;
+    sinceYield = 0;
+    options.onProgress?.(stats, best?.value ?? -Infinity);
+    if (options.shouldStop?.()) stats.stopped = true;
+    yield;
+  }
+
+  // Nota de cada peça: quanto o time rende com ela no lugar da peça média da posição.
+  const mean = slots.map((l) => sumOf(l.map((p) => p.vec)).map((x) => x / l.length));
+  const ranked: Piece[][] = [];
+  for (let s = 0; s < 5; s++) {
+    const scored: { p: Piece; v: number }[] = [];
+    for (const p of slots[s]) {
+      scored.push({ p, v: evaluate(sumOf(mean.map((m, i) => (i === s ? p.vec : m))), {}) });
+      stats.evaluations++;
+      yield* tick();
+    }
+    ranked.push(scored.sort((a, b) => b.v - a.v).map((x) => x.p));
+  }
+
+  // Pontos de partida: as melhores peças soltas, 4 peças de cada set e os 2+2 dos sets que mais rendem em dupla.
+  /** O melhor jeito de pôr uma peça de cada set de `need` em posições diferentes, com a melhor peça solta nas outras. */
+  function* withSets(need: string[]): Generator<void, Piece[] | undefined, void> {
+    let top: Piece[] | undefined;
+    const tried = new Set<string>();
+    const pieces = ranked.map((l) => l[0]);
+    const used = [false, false, false, false, false];
+    function* place(n: number): Generator<void, void, void> {
+      if (n === need.length) {
+        const key = keyOf(pieces);
+        if (tried.has(key)) return;
+        tried.add(key);
+        if (!top || value(pieces) > value(top)) top = pieces.slice();
+        yield* tick();
+        return;
+      }
+      for (let s = 0; s < 5; s++) {
+        const own = used[s] ? undefined : ranked[s].find((p) => p.set === need[n]);
+        if (!own) continue;
+        used[s] = true;
+        pieces[s] = own;
+        yield* place(n + 1);
+        used[s] = false;
+        pieces[s] = ranked[s][0];
+      }
+    }
+    yield* place(0);
+    return top;
+  }
+  const big: Piece[][] = [ranked.map((l) => l[0])];
+  const pairs: { set: string; v: number }[] = [];
+  for (const set of new Set(slots.flat().map((p) => p.set))) {
+    const four = yield* withSets([set, set, set, set]);
+    if (four) big.push(four);
+    const two = yield* withSets([set, set]);
+    if (two) pairs.push({ set, v: value(two) });
+  }
+  const strong = pairs.sort((a, b) => b.v - a.v).slice(0, 6).map((x) => x.set);
+  const mixed: Piece[][] = [];
+  for (let i = 0; i < strong.length; i++) {
+    for (let j = i + 1; j < strong.length; j++) {
+      const both = yield* withSets([strong[i], strong[i], strong[j], strong[j]]);
+      if (both) mixed.push(both);
+    }
+  }
+  const top = (list: Piece[][], n: number) => list.sort((a, b) => value(b) - value(a)).slice(0, n);
+  const chosen = [...(options.seeds ?? []).map((b) => b.pieces), ...top(big, 4), ...top(mixed, 2)];
+  const { index, count } = options.partition ?? { index: 0, count: 1 };
+  const mine = chosen.filter((_, i) => i % count === index);
+  stats.patterns = mine.length;
+
+  for (const start of mine) {
+    let current = start;
+    const attempt = (a: number, p: Piece, b = a, q = p) => {
+      const next = current.slice();
+      next[a] = p;
+      next[b] = q;
+      if (value(next) <= value(current)) return false;
+      current = next;
+      return true;
+    };
+    for (let moved = true; moved && !stats.stopped; ) {
+      moved = false;
+      for (let s = 0; s < 5; s++) {
+        for (const p of slots[s]) {
+          if (attempt(s, p)) moved = true;
+          yield* tick();
+        }
+      }
+      if (moved) continue;
+      // Trocas em dupla (entre as 10 melhores de cada posição): é como se entra ou sai de um bônus de set.
+      for (let a = 0; a < 5; a++) {
+        for (let b = a + 1; b < 5; b++) {
+          for (const p of ranked[a].slice(0, 10)) {
+            for (const q of ranked[b].slice(0, 10)) {
+              if (attempt(a, p, b, q)) moved = true;
+              yield* tick();
+            }
+          }
+        }
+      }
+    }
+    stats.patternsDone++;
+    if (stats.stopped) break;
+  }
+  return { builds: mine.length && best ? [best] : [], stats };
+}
+
 /** Roda o solver até o fim, sem ceder o controle (testes e uso síncrono). */
 export function solve(options: SolveOptions): { builds: Build[]; stats: SolveStats } {
   const g = solveSteps(options);

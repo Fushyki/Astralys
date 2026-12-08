@@ -1,5 +1,6 @@
 /** A simulação de um personagem num time: cada arma marcada recebe a melhor build do inventário, na rotação do time. */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from '../../app/toast';
 import { Button, ButtonLink } from '../../design/Button';
 import { WEAPON_LABEL } from '../../design/CharacterPickerDialog';
 import { elementColor } from '../../design/elements';
@@ -10,8 +11,9 @@ import { artifactSig, norm, type GoodArtifact } from '../../features/good/goodIm
 import { loadGood } from '../../features/good/goodStore';
 import { covers, teamNames, type LoadedData } from '../../features/rotation/data';
 import { EngineClient } from '../../features/rotation/engineClient';
+import { listStoredProjects, saveProject } from '../../features/rotation/persistence';
 import { weaponsFor } from '../../features/rotation/teamOps';
-import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, toggleWeapon } from '../../features/simular/simularModel';
+import { MAX_WEAPONS, bestOwned, cacheKey, constellationRows, contextSig, hashOf, ownershipOf, rankByDps, refineFor, savedCopy, toggleWeapon } from '../../features/simular/simularModel';
 import { compact, formatDecimal, formatInt } from '../../ui/format';
 import { currentBuild, type SimResult } from './engine';
 import { SIM_CACHE, useQueue, type SimJob } from './useQueue';
@@ -101,6 +103,12 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
     const mine = new Set(now.build.pieces.map(artifactSig));
     const n = r.build.pieces.filter((p) => !mine.has(artifactSig(p))).length;
     return n ? ` · troca ${n} ${n === 1 ? 'peça' : 'peças'}` : ' · com as peças atuais';
+  };
+  const save = (r: SimResult & { weapon: string }) => {
+    if (!r.build) return;
+    const copy = savedCopy(project, member, { weapon: r.weapon, refinement: refineFor(weaponOf(r.weapon)!.rarity), pieces: r.build.pieces }, listStoredProjects().map((p) => p.name), !!team.author);
+    if (saveProject(copy)) toast(`Time salvo: ${copy.name}`, 'ok', { to: `/projeto/${copy.id}`, label: 'Abrir' });
+    else toast('Não foi possível salvar o time neste navegador.', 'error');
   };
   const runs = chosen.length + cons.length;
   const from = team.author ? `time da Comunidade: ${team.name} (por ${team.author})` : team.name;
@@ -212,7 +220,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
             <div className="sm-scroll">
               <table className="sm-rank">
                 <thead>
-                  <tr><th>#</th><th>Arma</th><th>Melhor build (seus artefatos)</th><th>Dano de {ref.character}</th><th>DPS do time</th><th>vs atual</th><th aria-label="Em relação à 1ª" /></tr>
+                  <tr><th>#</th><th>Arma</th><th>Melhor build (seus artefatos)</th><th>Dano de {ref.character}</th><th>DPS do time</th><th>vs atual</th><th aria-label="Em relação à 1ª" /><th aria-label="Salvar" /></tr>
                 </thead>
                 <tbody>
                   {ranked.map((r, i) => {
@@ -233,6 +241,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                         <td className="num dps">{formatInt(r.dps)}</td>
                         <td className="num" data-tone={d?.tone}>{d?.text ?? '…'}</td>
                         <td><span className="sm-bar" data-first={i === 0}><span style={{ width: `${(r.dps / best.dps) * 100}%` }} /></span></td>
+                        <td><Button size="sm" onClick={() => save(r)} aria-label={`Salvar como novo time: ${r.weapon}`} title="Salvar como novo time">Salvar</Button></td>
                       </tr>
                     );
                   })}
@@ -242,6 +251,7 @@ export function Builds({ team, member, data, onChange }: { team: SimTeam; member
                       <td>{j.weapon}</td>
                       <td colSpan={4} role="status">{queue.errors[j.key] ?? (next?.key === j.key ? `calculando · ${Math.round(queue.percent * 100)}%` : plan?.weapons.includes(j.weapon) ? 'na fila' : 'marcada, ainda não calculada')}</td>
                       <td>{next?.key === j.key && <span className="sm-bar"><span style={{ width: `${queue.percent * 100}%` }} /></span>}</td>
+                      <td />
                     </tr>
                   ))}
                 </tbody>

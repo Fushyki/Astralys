@@ -1,5 +1,7 @@
 /** Regras puras da tela Simular (`/simular`). */
-import type { RotationProject } from '../../engine';
+import type { MemberRef, RotationProject } from '../../engine';
+import { cloneProject } from '../rotation/persistence';
+import { updateMember } from '../rotation/teamOps';
 
 /** Só os times que têm o personagem. */
 export const teamsWith = <T extends { members: string[] }>(teams: readonly T[], character: string): T[] =>
@@ -69,3 +71,31 @@ export const constellationRows = (
   [...marked].sort((a, b) => a - b).map((constellation) =>
     weapon && has(weapon, constellation) ? { constellation, weapon, stale: false } : { constellation, weapon: shown[constellation], stale: !!shown[constellation] },
   );
+
+export const SIM_TAG = 'simulacao';
+
+/** N de "Comparação N": o maior já usado, mais um. */
+export const nextComparisonNumber = (names: readonly string[]): number =>
+  1 + Math.max(0, ...names.map((n) => Number(/^Comparação (\d+)/.exec(n)?.[1] ?? 0)));
+
+/**
+ * Cópia do time com a arma, o refino e as peças da build no membro simulado. Numa cópia da Comunidade os outros membros
+ * ficam marcados para o site não trocar o equipamento do autor pelo do seu inventário ao abrir (`withInventoryPieces`).
+ */
+export function savedCopy(
+  project: RotationProject,
+  member: number,
+  build: { weapon: string; refinement: number; pieces: NonNullable<MemberRef['pieces']> },
+  names: readonly string[],
+  community: boolean,
+): RotationProject {
+  const name = `Comparação ${nextComparisonNumber(names)} · ${project.members[member].character} · ${build.weapon}`;
+  const base = community
+    ? { ...project, members: project.members.map((m, i) => (i === member ? m : { ...m, piecesChoice: 'generic' as const })) }
+    : project;
+  const copy = cloneProject(
+    updateMember(base, member, { weapon: build.weapon, refinement: build.refinement, pieces: build.pieces.map((p) => ({ ...p })), noArtifacts: undefined, piecesChoice: undefined }),
+    name,
+  );
+  return { ...copy, meta: { ...copy.meta, tags: [...new Set([...copy.meta.tags, SIM_TAG])], favorite: false, shared: false } };
+}

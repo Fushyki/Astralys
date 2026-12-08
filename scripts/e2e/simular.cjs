@@ -187,6 +187,16 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
     await page.screenshot({ path: path.join(OUT, `simular-builds-${width}.png`), fullPage: true });
   }
 
+  // ---- Salvar como novo time ----
+  const top = (await rows())[0].weapon;
+  await page.click(`button[aria-label="Salvar como novo time: ${top}"]`);
+  const saved = `Comparação 1 · Mavuika · ${top}`;
+  await page.waitForSelector('.dz-toast');
+  check('o aviso diz o nome do time salvo e oferece abrir', (await page.textContent('.dz-toast')).includes(`Time salvo: ${saved}`) && (await page.locator('.dz-toast a:has-text("Abrir")').count()) === 1, await page.textContent('.dz-toast'));
+  await page.goto(`${BASE}/vault`, { waitUntil: 'networkidle' });
+  await page.waitForSelector(`.vt-card[data-name="${saved}"]`, { timeout: 30000 });
+  check('o time salvo aparece nos Times e o original continua', (await page.locator('.vt-card[data-id="exemplo"]').count()) === 1);
+
   await browser.close();
   console.log('\nProblemas de consola:', problems.length ? '\n' + problems.join('\n') : 'nenhum');
   console.log(`\n${results.filter(Boolean).length}/${results.length} verificações OK`);

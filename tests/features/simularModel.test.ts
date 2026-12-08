@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestOwned, cacheKey, constellationRows, contextSig, ownershipOf, rankByDps, refineFor, teamsWith, toggleWeapon } from '../../src/features/simular/simularModel';
+import { bestOwned, cacheKey, constellationRows, contextSig, nextComparisonNumber, ownershipOf, rankByDps, refineFor, savedCopy, teamsWith, toggleWeapon } from '../../src/features/simular/simularModel';
 import { sampleForApp } from '../../src/features/rotation/persistence';
 
 describe('Simular', () => {
@@ -38,6 +38,28 @@ describe('Simular', () => {
     expect(antes).toEqual([{ constellation: 0, weapon: 'A', stale: false }, { constellation: 1, weapon: 'A', stale: false }]);
     // Agora com a B: a C0 dela já existe (é a linha do ranking); a C1 fica apagada com o número da A.
     expect(constellationRows([0, 1], 'B', has, { 0: 'A', 1: 'A' })).toEqual([{ constellation: 0, weapon: 'B', stale: false }, { constellation: 1, weapon: 'A', stale: true }]);
+  });
+
+  it('"Comparação N" usa o maior número já usado, mais um', () => {
+    expect(nextComparisonNumber([])).toBe(1);
+    expect(nextComparisonNumber(['Comparação 2 · A · B', 'Meu time', 'Comparação 7 · C · D'])).toBe(8);
+  });
+
+  it('salvar copia o time com a build no membro e não mexe no original', () => {
+    const p = sampleForApp();
+    const before = JSON.stringify(p);
+    const pieces = [{ setKey: 'GoldenTroupe', slotKey: 'sands' as const, rarity: 5, level: 20, mainStatKey: 'eleMas', substats: [], location: '' }];
+    const copy = savedCopy(p, 0, { weapon: 'Serpent Spine', refinement: 5, pieces }, ['Comparação 1 · x · y'], false);
+    expect(JSON.stringify(p)).toBe(before);
+    expect(copy.id).not.toBe(p.id);
+    expect(copy.name).toBe('Comparação 2 · Mavuika · Serpent Spine');
+    expect(copy.members[0]).toMatchObject({ weapon: 'Serpent Spine', refinement: 5, pieces });
+    expect(copy.members.slice(1)).toEqual(p.members.slice(1));
+    expect(copy.meta.tags).toContain('simulacao');
+    // Da Comunidade: o equipamento do autor nos outros não pode ser trocado ao abrir.
+    const shared = savedCopy(p, 0, { weapon: 'Serpent Spine', refinement: 5, pieces }, [], true);
+    expect(shared.members.slice(1).map((m) => [m.weapon, m.piecesChoice])).toEqual(p.members.slice(1).map((m) => [m.weapon, 'generic']));
+    expect(shared.members[0].piecesChoice).toBeUndefined();
   });
 
   it('ordena por DPS e acha a melhor que você já tem', () => {

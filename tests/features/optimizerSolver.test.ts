@@ -134,6 +134,12 @@ describe('busca rápida', () => {
     const g = fastSteps({ slots, evaluate: toy(0), partition });
     let r = g.next();
     while (!r.done) r = g.next();
+    // As peças devolvidas têm de ser as que deram o valor (a busca já entregou outras).
+    for (const b of r.value.builds) {
+      const sum = new Float64Array(DIMS);
+      for (const p of b.pieces) p.vec.forEach((x, i) => (sum[i] += x));
+      expect(toy(0)(sum, configOfPieces(b.pieces))).toBeCloseTo(b.value, 6);
+    }
     return r.value.builds;
   };
   it('chega a pelo menos 99% do melhor da força bruta, inclusive dividida em 3 partes', () => {

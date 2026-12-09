@@ -292,7 +292,7 @@ export function* fastSteps(options: Pick<SolveOptions, 'slots' | 'evaluate' | 's
       v = evaluate(sumOf(pieces.map((p) => p.vec)), config);
       stats.evaluations++;
       known.set(key, v);
-      if (!best || v > best.value) best = { pieces, config, value: v };
+      if (!best || v > best.value) best = { pieces: pieces.slice(), config, value: v };
     }
     return v;
   };

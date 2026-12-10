@@ -2,8 +2,11 @@
 import { embeddedFontCss } from '../../features/card/fontCss';
 import { POSTER_SIZE, type PosterFormat } from './PosterCard';
 
-async function cardPng(el: HTMLElement, format: PosterFormat): Promise<string> {
-  const { w, h } = POSTER_SIZE[format];
+/** Formato do pôster, ou o tamanho exato (Faixa e Ranking). */
+type CardSize = PosterFormat | { w: number; h: number };
+
+async function cardPng(el: HTMLElement, format: CardSize): Promise<string> {
+  const { w, h } = typeof format === 'string' ? POSTER_SIZE[format] : format;
   const [{ toPng }, fontEmbedCSS] = await Promise.all([import('html-to-image'), embeddedFontCss()]);
   return toPng(el, { width: w, height: h, pixelRatio: 1, cacheBust: true, fontEmbedCSS, style: { transform: 'none', margin: '0' } });
 }
@@ -21,7 +24,7 @@ const download = async (png: string, name: string) => {
 export const DOWNLOADED_INSTEAD = 'Este navegador não deixou copiar a imagem; ela foi baixada.';
 
 /** Devolve false quando não deu para copiar (sem `ClipboardItem` ou sem permissão) e a imagem foi baixada. */
-export async function copyCardImage(el: HTMLElement, format: PosterFormat, name = 'astralys-card'): Promise<boolean> {
+export async function copyCardImage(el: HTMLElement, format: CardSize, name = 'astralys-card'): Promise<boolean> {
   const png = await cardPng(el, format);
   try {
     const blob = await (await fetch(png)).blob();
@@ -33,6 +36,6 @@ export async function copyCardImage(el: HTMLElement, format: PosterFormat, name 
   }
 }
 
-export async function saveCardImage(el: HTMLElement, format: PosterFormat, name: string): Promise<void> {
+export async function saveCardImage(el: HTMLElement, format: CardSize, name: string): Promise<void> {
   await download(await cardPng(el, format), name);
 }

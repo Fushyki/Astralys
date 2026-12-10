@@ -28,6 +28,9 @@ export interface CardMember {
   weaponIcon?: string;
   /** Refinamento da arma, de 1 a 5. */
   refinement: number;
+  /** Estrelas do personagem e da arma (molduras da Faixa). */
+  rarity?: number;
+  weaponRarity?: number;
   sets: string[];
   /** Sets em uso com a contagem de peças (4 peças, ou 2 + 2); vem das peças reais do inventário quando o personagem as usa. */
   gear: CardSet[];
@@ -83,6 +86,8 @@ export interface CardModel {
   reaction: { name: string; fraction: number } | null;
   /** Uma faixa por personagem, na ordem do time. */
   lanes: CardLane[];
+  /** Opções da Faixa salvas no projeto. */
+  band?: NonNullable<RotationProject['meta']['card']>;
 }
 
 export const DEFAULT_BADGE = 'Theorycraft';
@@ -196,6 +201,8 @@ export function buildCardModel(
       avg: totals?.avg ?? 0,
       weapon: m.weapon,
       weaponIcon: weapons.find((w) => norm(w.name) === norm(m.weapon))?.icon,
+      rarity: c?.rarity,
+      weaponRarity: weapons.find((w) => norm(w.name) === norm(m.weapon))?.rarity,
       refinement: m.refinement ?? 1,
       sets: [m.primarySet, m.secondarySet].filter((s): s is string => !!s),
       gear: gearOf(m, artifacts),
@@ -226,8 +233,13 @@ export function buildCardModel(
     characterLevel: project.config.characterLevel,
     reaction: mainReaction(bundle),
     lanes,
+    band: card,
   };
 }
+
+/** O destaque da Faixa: o escolhido, ou quem dá mais dano. */
+export const bandLead = (model: Pick<CardModel, 'members' | 'band'>): CardMember | undefined =>
+  model.members.find((m) => m.name === model.band?.lead) ?? [...model.members].sort((a, b) => b.share - a.share)[0];
 
 /** Tipo de golpe de cada ação do projeto, buscado nas ações já resolvidas (que conhecem o golpe do jogo). */
 export function hitTypeLookup(resolved: ResolvedProject): (a: RotationProject['actions'][number]) => keyof typeof HIT_LETTER {

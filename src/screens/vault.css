@@ -91,3 +91,8 @@
 
 /* Título na cor do elemento do 1º membro (Configurações > Estilizado). Só aqui: o card exportado não muda. */
 .vt-card[data-title='estilizado'] .pc h1 { color: var(--title); }
+
+/* Ranking: uma faixa por linha, com o nome do time e os botões acima dela. */
+.vt-list.vt-rank { grid-template-columns: minmax(0, 1000px); justify-content: center; }
+.vt-rank .vt-card { padding-top: 52px; }
+.vt-name { position: absolute; top: 16px; left: 16px; right: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-4); color: var(--title, var(--text)); }

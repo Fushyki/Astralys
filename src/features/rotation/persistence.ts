@@ -64,14 +64,14 @@ export function loadProject(id: string): RotationProject | null {
 
 // ---------- Cofre (lista de projetos salvos) ----------
 
-export type VaultCardFormat = 'portrait' | 'wide' | 'tall';
+export type VaultCardFormat = 'portrait' | 'wide' | 'tall' | 'ranking';
 const VAULT_CARD_KEY = 'astralys:times:card';
 
 /** Formato do card que a tela Times mostra em TODOS os times (preferência do navegador; padrão 4:5). */
 export function loadVaultCardFormat(): VaultCardFormat {
   try {
     const v = localStorage.getItem(VAULT_CARD_KEY);
-    return v === 'wide' || v === 'tall' ? v : 'portrait';
+    return v === 'wide' || v === 'tall' || v === 'ranking' ? v : 'portrait';
   } catch {
     return 'portrait';
   }

@@ -14,6 +14,7 @@ import { useProjectCards } from '../features/rotation/useProjectCards';
 import { Menu } from '../design/Menu';
 import { useSettings } from '../app/settings';
 import { toast } from '../app/toast';
+import { BandCard, STRIP_SIZE } from './card/BandCard';
 import { copyCardImage, DOWNLOADED_INSTEAD } from './card/copyCard';
 import { POSTER_SIZE, PosterCard, ScaledPoster } from './card/PosterCard';
 import { publishedOf, saveAuthor, savedAuthor } from '../features/community/published';
@@ -74,12 +75,17 @@ export default function Vault() {
   const toggleFavorite = (id: string) => edit(id, (p) => ({ ...p, meta: { ...p.meta, favorite: !p.meta.favorite, updatedAt: new Date().toISOString() } }));
   const cardFormat = useSettings((s) => s.cardFormat);
   const cardTitle = useSettings((s) => s.cardTitle);
+  const ranking = cardFormat === 'ranking';
+  const size = ranking ? STRIP_SIZE : POSTER_SIZE[cardFormat];
+  /** No Ranking, do maior DPS para o menor (quem ainda calcula vai para o fim). */
+  const dpsOf = (id: string) => { const m = cards[id]; return m && m !== 'error' ? m.dps : -1; };
+  const shown = ranking ? [...visible].sort((a, b) => dpsOf(b.id) - dpsOf(a.id)) : visible;
   /** Copia a imagem do card do time (no formato escolhido) para a área de transferência. */
   const copyCard = async (id: string, name: string) => {
-    const el = document.querySelector<HTMLElement>(`.vt-card[data-id="${id}"] .pc`);
+    const el = document.querySelector<HTMLElement>(`.vt-card[data-id="${id}"] ${ranking ? '.bd' : '.pc'}`);
     try {
       if (!el) throw new Error('o card ainda está sendo calculado');
-      toast((await copyCardImage(el, cardFormat, name)) ? `Card de “${name}” copiado.` : DOWNLOADED_INSTEAD);
+      toast((await copyCardImage(el, ranking ? STRIP_SIZE : cardFormat, name)) ? `Card de “${name}” copiado.` : DOWNLOADED_INSTEAD);
     } catch (e) {
       toast(`Não foi possível copiar o card: ${e instanceof Error ? e.message : String(e)}`, 'error');
     }
@@ -257,18 +263,23 @@ export default function Vault() {
           </div>
         )}
         {(
-          <ul className={`dz-grid c3 vt-list${cardFormat === 'wide' ? ' vt-two' : ''}`}>
-            {visible.map((p) => {
+          <ul className={`dz-grid c3 vt-list${cardFormat === 'wide' ? ' vt-two' : ''}${ranking ? ' vt-rank' : ''}`}>
+            {shown.map((p, i) => {
               const model = cards[p.id];
               const lead = p.members[0] ? elementColor(elementOf(p.members[0])) : '#e9c46a';
               const title = titleColor(cardTitle, p.members[0] ? elementOf(p.members[0]) : undefined);
               return (
                 <li key={p.id} className={menuId === p.id ? 'vt-card menu-open' : 'vt-card'} data-id={p.id} data-name={p.name} data-title={title ? 'estilizado' : undefined} style={{ ['--c' as string]: lead, ['--title' as string]: title }}>
+                  {ranking && <span className="vt-name" title={p.name}>{p.name}</span>}
                   <Link className="vt-poster" to={`/projeto/${p.id}`} aria-label={`Abrir ${p.name}`}>
                     {model && model !== 'error' ? (
-                      <ScaledPoster format={cardFormat}><PosterCard model={model} format={cardFormat} /></ScaledPoster>
+                      cardFormat === 'ranking' ? (
+                        <ScaledPoster format="wide" size={STRIP_SIZE}><BandCard model={model} pos={i + 1} /></ScaledPoster>
+                      ) : (
+                        <ScaledPoster format={cardFormat}><PosterCard model={model} format={cardFormat} /></ScaledPoster>
+                      )
                     ) : (
-                      <div className="vt-wait" style={{ aspectRatio: `${POSTER_SIZE[cardFormat].w} / ${POSTER_SIZE[cardFormat].h}` }}>
+                      <div className="vt-wait" style={{ aspectRatio: `${size.w} / ${size.h}` }}>
                         <div className="vt-faces" aria-hidden="true">
                           {p.members.map((n) => <CharacterAvatar key={n} name={n} icon={characterOf(n)?.icon} color={elementColor(elementOf(n))} size={48} />)}
                         </div>
@@ -324,7 +335,7 @@ export default function Vault() {
             })}
             {!filtered && (
               <li className="vt-new" aria-label="Novo time">
-                <div className="vt-new-body" style={{ aspectRatio: `${POSTER_SIZE[cardFormat].w} / ${POSTER_SIZE[cardFormat].h}` }}>
+                <div className="vt-new-body" style={{ aspectRatio: `${size.w} / ${size.h}` }}>
                   {newOpen ? (
                     <div className="vt-opts">
                       <button type="button" className="vt-opt gold" onClick={createNew}>

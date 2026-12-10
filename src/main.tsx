@@ -30,6 +30,7 @@ const Comparar = lazy(() => import('./screens/Comparar'));
 const Simular = lazy(() => import('./screens/Simular'));
 const Inicio = lazy(() => import('./screens/Inicio'));
 const Card = lazy(() => import('./screens/Card'));
+const CardRanking = lazy(() => import('./screens/CardRanking'));
 const NovoTime = lazy(() => import('./screens/NovoTime'));
 const Publico = lazy(() => import('./screens/Publico'));
 const Otimizador = lazy(() => import('./screens/Otimizador'));
@@ -83,6 +84,7 @@ ReactDOM.createRoot(rootElement).render(
             <Route path="time" element={<Navigate to="../rotacao" replace />} />
             <Route path="otimizador/:nome?" element={<Suspense fallback={null}><Otimizador /></Suspense>} />
           </Route>
+          <Route path="/card/ranking" element={<Suspense fallback={null}><CardRanking /></Suspense>} />
           <Route path="/card/:id" element={<Suspense fallback={null}><Card /></Suspense>} />
           <Route path="/p/:id" element={<Suspense fallback={null}><Publico /></Suspense>} />
           <Route path="/novo" element={<Suspense fallback={null}><NovoTime /></Suspense>} />

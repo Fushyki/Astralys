@@ -60,7 +60,7 @@ export function Donut({ parts, size }: { parts: { share: number; color: string }
 }
 
 /** Imagem de arma ou set; some se não carregar. */
-function Icon({ src }: { src: string }) {
+export function Icon({ src }: { src: string }) {
   const [failed, setFailed] = useState(false);
   return failed ? null : <img src={src} loading="lazy" decoding="async" width={256} height={256} alt="" crossOrigin="anonymous" onError={() => setFailed(true)} />;
 }

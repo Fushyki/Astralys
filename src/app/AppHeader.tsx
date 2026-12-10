@@ -12,6 +12,7 @@ import { Segmented } from '../design/primitives';
 import type { CardTitle } from '../design/elements';
 import { POSTER_LABEL, type PosterFormat } from '../screens/card/PosterCard';
 import { useSettings, type CardBg } from './settings';
+import type { VaultCardFormat } from '../features/rotation/persistence';
 import type { ModoLeve } from './modoLeve';
 import { TeamName } from './TeamName';
 
@@ -71,7 +72,7 @@ function SettingsMenu() {
           </div>
           <div className="dz-settings-group">
             <span>Card dos times</span>
-            <Segmented<PosterFormat> label="Card dos times" value={cardFormat} onChange={setCardFormat} options={(Object.keys(POSTER_LABEL) as PosterFormat[]).map((f) => ({ value: f, label: POSTER_LABEL[f] }))} />
+            <Segmented<VaultCardFormat> label="Card dos times" value={cardFormat} onChange={setCardFormat} options={[...(Object.keys(POSTER_LABEL) as PosterFormat[]).map((f) => ({ value: f, label: POSTER_LABEL[f] })), { value: 'ranking', label: 'Ranking' }]} />
           </div>
           <div className="dz-settings-group" role="group" aria-label="Retratos dos cards">
             <span>Retratos dos cards</span>

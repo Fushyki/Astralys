@@ -8,6 +8,26 @@
 .cd-acts { display: flex; flex-wrap: wrap; gap: 10px; }
 .cd-view { min-width: 0; display: flex; justify-content: center; }
 .cd-view .pc-box { max-width: 720px; }
+/* A coluna do campo não cresce com o texto (nome de time comprido). */
+.cd-form .dz-field { grid-template-columns: minmax(0, 1fr); }
+.cd-form .cd-seg .dz-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.cd-form .cd-seg .dz-seg button { padding-inline: var(--sp-1); }
+.cd-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-4); letter-spacing: .08em; text-transform: uppercase; }
+.cd-leads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.cd-leads button { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-width: 0; padding: var(--sp-2) var(--sp-1); background: var(--zebra); border: 1px solid var(--line-2); border-radius: var(--r-inner); color: var(--text); font: inherit; font-size: var(--fs-1); cursor: pointer; }
+.cd-leads button > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-leads button[aria-pressed="true"] { border-color: var(--gold); }
+.cd-pos { display: flex; align-items: center; gap: var(--sp-3); padding-left: 26px; color: var(--text-2); }
+.cd-form .cd-pos .dz-input { width: 80px; }
+.cd-teams { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--ctl-md); padding: 0 var(--sp-3); background: var(--zebra); border: 1px solid var(--line-2); border-radius: var(--r-ctl); color: var(--text); cursor: pointer; }
+.dz-field .cd-teams input { width: 18px; min-width: 18px; height: 18px; min-height: 18px; accent-color: var(--gold); }
+.cd-teams span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-teams b { font-family: var(--font-display); font-size: var(--fs-4); color: var(--text-mid); }
+.cd-view.cd-band, .cd-view.cd-rank { display: block; }
+.cd-view.cd-band .pc-box { max-width: 1080px; }
+.cd-view.cd-rank .pc-box { max-width: 648px; }
+.cd-previewhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); font-family: var(--font-display); font-size: var(--fs-3); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cd-previewhead small { font-family: var(--font-body); font-size: var(--fs-1); letter-spacing: 0; text-transform: none; }
 @media (max-width: 1000px) { .cd-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Telas grandes: o card 16:9 cresce até o tamanho real (1600 px); os verticais ficam ao lado do formulário, não soltos no meio. */

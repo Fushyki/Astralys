@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const BASE = args.find((a) => !a.startsWith('--')) || 'http://localhost:5173';
 const OUT = path.join(__dirname, 'out');
 const SIZES = [[320, 640], [360, 740], [414, 860], [600, 900], [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1536, 864], [1920, 1080], [2560, 1300], [3440, 1440]];
-const ROUTES = ['/', '/vault', '/novo', '/personagens', '/inventario', '/recarga', '/simular', '/simular/times?a=exemplo&b=exemplo', '/projeto/exemplo', '/projeto/exemplo/personagem/Mavuika', '/projeto/exemplo/personagem/Mavuika?aba=otimizar', '/projeto/exemplo/rotacao', '/projeto/exemplo/armas', '/projeto/exemplo/recarga', '/card/exemplo'];
+const ROUTES = ['/', '/vault', '/novo', '/personagens', '/inventario', '/recarga', '/simular', '/simular/times?a=exemplo&b=exemplo', '/projeto/exemplo', '/projeto/exemplo/personagem/Mavuika', '/projeto/exemplo/personagem/Mavuika?aba=otimizar', '/projeto/exemplo/rotacao', '/projeto/exemplo/armas', '/projeto/exemplo/recarga', '/card/exemplo', '/card/ranking'];
 
 /** Tela e o botão principal dela. */
 const NOTEBOOK = [

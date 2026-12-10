@@ -36,6 +36,9 @@
   --el-geo: #e7b75c;
   --el-dendro: #a5cf5a;
   --el-physical: #c9cfea;
+  /* fundo escuro de cada elemento (Faixa) */
+  --el-pyro-bg: #2a1612; --el-cryo-bg: #122433; --el-electro-bg: #1f1636; --el-hydro-bg: #10203a;
+  --el-anemo-bg: #10261f; --el-geo-bg: #272010; --el-dendro-bg: #18230f;
   /* itens 5★ e peças (aba Otimizar) */
   --item-bg: #120f12; --item-bg-swap: #16120c; --item-border: #5a4720; --item-border-swap: #8a6c2c;
   --item-bg-kept: #0d1430; --item-border-kept: #2f4a80; --frame-5: #c9a04a; --frame-5-bg: #2a2010;
@@ -49,7 +52,7 @@
   --line-0: #131b40; --line-1: #18204a; --line-2: #232d5c; --line-3: #2a356a;
   --text-hi: #eef1ff; --text-mid: #c3caea; --text-soft: #a7b0d6; --text-dim: #7e88b6;
   /* molduras de raridade: um fundo chapado e uma borda por estrela (5★ dourado, 4★ lilás) */
-  --rar5-bg: #2a2010; --rar5-border: #6b5524; --rar4-bg: #241f3d; --rar4-border: #4a3f7a; --rar4-accent: #7a68c0;
+  --rar5-bg: #2a2010; --rar5-border: #6b5524; --rar4-bg: #241f3d; --rar4-border: #4a3f7a; --rar4-accent: #7a68c0; --rar4-text: #b9a8ef;
   --rar3-bg: #17233a; --rar1-bg: #1a1f3d;
   /* tipografia */
   --font-display: 'Saira Condensed', 'Arial Narrow', sans-serif;

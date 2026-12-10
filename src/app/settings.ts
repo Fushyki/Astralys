@@ -5,8 +5,7 @@ import { verifyAdmin } from '../online/api';
 import { ONLINE_ENABLED } from '../online/config';
 import { toast } from './toast';
 import { modoLeveLigado, type ModoLeve } from './modoLeve';
-import { loadVaultCardFormat, saveVaultCardFormat } from '../features/rotation/persistence';
-import type { PosterFormat } from '../screens/card/PosterCard';
+import { loadVaultCardFormat, saveVaultCardFormat, type VaultCardFormat } from '../features/rotation/persistence';
 import type { CardTitle } from '../design/elements';
 
 export type CardBg = 'color' | 'plain';
@@ -69,14 +68,14 @@ interface Settings {
   /** Fundo dos cards de personagem e de recarga: com a cor do personagem ou neutro. */
   cardBg: CardBg;
   /** Formato dos cards na lista de Times. */
-  cardFormat: PosterFormat;
+  cardFormat: VaultCardFormat;
   /** Código de administrador (dono do site): libera a moderação da Comunidade. Vazio para os demais. */
   adminCode: string;
   /** O servidor confirmou o código (selo ADM e botões de moderação só aparecem com isto). */
   adminOk: boolean;
   setAdminCode: (v: string) => void;
   setCardBg: (v: CardBg) => void;
-  setCardFormat: (f: PosterFormat) => void;
+  setCardFormat: (f: VaultCardFormat) => void;
 }
 
 let adminTimer: ReturnType<typeof setTimeout> | undefined;

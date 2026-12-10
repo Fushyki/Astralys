@@ -253,8 +253,28 @@ export const RotationProjectSchema = z
         favorite: z.boolean().optional(),
         /** Compartilhado por link público na conta online (o servidor guarda `is_public`). */
         shared: z.boolean().optional(),
-        /** Textos e cor do card (título, selo, etiqueta de versão, apelido do autor e cor de destaque). */
-        card: z.object({ title: z.string().max(60), badge: z.string().max(40), tag: z.string().max(40), nick: z.string().max(30), accent: z.string().regex(/^#[0-9a-fA-F]{6}$/) }).partial().optional(),
+        /** Textos e cor do card (título, selo, etiqueta de versão, apelido do autor e cor de destaque) e as opções da Faixa. */
+        card: z
+          .object({
+            title: z.string().max(60),
+            badge: z.string().max(40),
+            tag: z.string().max(40),
+            nick: z.string().max(30),
+            accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+            /** Estilo escolhido na tela Card (ausente = Pôster). */
+            style: z.enum(['poster', 'band']),
+            /** Faixa: nome do personagem em destaque (ausente = quem dá mais dano). */
+            lead: z.string().max(60),
+            artBg: z.enum(['element', 'night']),
+            /** Faixa: número de posição e o que aparece nela (ausente = ligado). */
+            pos: z.number().int().min(1).max(99),
+            showPos: z.boolean(),
+            showWeapon: z.boolean(),
+            showSet: z.boolean(),
+            showDpr: z.boolean(),
+          })
+          .partial()
+          .optional(),
         /** Calculadora de recarga: partículas de inimigos e a configuração de cada personagem (pelo nome). */
         energy: z
           .object({

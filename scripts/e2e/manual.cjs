@@ -44,6 +44,8 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
     seen.push(await total());
   }
   check('Comum, KQM e Comum de novo: 45, 40 e 45 procs', seen.join(';') === '45 / 45;40 / 45;45 / 45', seen.join(';'));
+  const names = () => page.$$eval('.ot-mtable tbody th', (e) => e.map((x) => x.textContent).join(','));
+  check('a tabela tem ordem fixa, não pela quantidade de procs', (await names()) === 'Dano Crítico,Taxa Crítica,Proficiência,ATK%,Recarga,HP%,DEF%,ATK,HP,DEF', await names());
   await page.screenshot({ path: path.join(OUT, 'manual-comum.png'), fullPage: true });
   await page.waitForSelector('.ot-pieces > li');
   check('geram-se 5 peças', (await page.locator('.ot-pieces > li .ot-art').count()) === 5 || (await page.locator('.ot-pieces > li').count()) === 5);
@@ -52,6 +54,7 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
   check('as peças manuais sobrevivem a reabrir o projeto', (await page.locator('.ot-pieces > li').count()) === 5);
   const crit = page.locator('input[aria-label="Procs de Taxa Crítica"]');
   await crit.fill('3'); await page.waitForTimeout(300);
+  check('digitar procs não muda a ordem', (await names()) === 'Dano Crítico,Taxa Crítica,Proficiência,ATK%,Recarga,HP%,DEF%,ATK,HP,DEF');
   check('digitar os procs refaz as peças (Taxa Crítica = 3)', (await crit.inputValue()) === '3' && (await page.locator('.ot-pieces > li').count()) === 5);
   await page.locator('.ot-pieces > li').nth(2).locator('button:has-text("Editar")').click();
   await page.waitForSelector('.dz-dialog.aa');

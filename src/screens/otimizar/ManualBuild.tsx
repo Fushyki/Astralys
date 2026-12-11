@@ -27,7 +27,9 @@ const SUB_NAME: Record<SubKey, string> = {
 };
 const MAIN_NAME: Record<string, string> = { 'ATK%': 'ATK%', 'HP%': 'HP%', 'DEF%': 'DEF%', EM: 'Proficiência', ER: 'Recarga', CR: 'Taxa Crítica', CD: 'Dano Crítico', 'DMG%': 'Bônus de dano', Healing: 'Cura' };
 const SUBSTAT_OF =Object.fromEntries((SUBSTATS as readonly Substat[]).map((s) => [SUB_KEY[s], s])) as Record<SubKey, Substat>;
-const ALL_KEYS = (SUBSTATS as readonly Substat[]).map((s) => SUB_KEY[s]);
+/** Ordem fixa da tabela: as 5 primeiras ficam na coluna da esquerda, as outras 5 na da direita (não pulam de lugar com os procs). */
+const ALL_KEYS: SubKey[] = ['critDMG_', 'critRate_', 'eleMas', 'atk_', 'enerRech_', 'hp_', 'def_', 'atk', 'hp', 'def'];
+const byOrder = (a: Row, b: Row) => ALL_KEYS.indexOf(a.key) - ALL_KEYS.indexOf(b.key);
 /** Set provisório das peças manuais quando o personagem ainda não tem set: não casa com nenhum set, então não dá bônus. */
 const NO_SET = 'SemSet';
 const rar = (p: GoodArtifact): 4 | 5 => (p.rarity === 4 ? 4 : 5);
@@ -42,7 +44,7 @@ function tableRows(manual: boolean, pieces: GoodArtifact[], rolls: Rolls): Row[]
   if (manual) {
     for (const k of ALL_KEYS) add(k, 0, 0);
     for (const p of pieces) for (const s of p.substats) add(s.key as SubKey, looseProcs(s.key as SubKey, s.value, rar(p)), s.value);
-    return ALL_KEYS.map((k) => sum.get(k)!).sort((a, b) => b.procs - a.procs);
+    return ALL_KEYS.map((k) => sum.get(k)!);
   }
   for (const s of SUBSTATS as readonly Substat[]) {
     const key = SUB_KEY[s];
@@ -50,7 +52,7 @@ function tableRows(manual: boolean, pieces: GoodArtifact[], rolls: Rolls): Row[]
     const per = SUBSTAT_ROLL_VALUES[s][0] * (key.endsWith('_') ? 100 : 1);
     if (rolls[s] > 0) add(key, rolls[s], rolls[s] * per);
   }
-  return [...sum.values()].filter((r) => r.procs > 0).sort((a, b) => b.procs - a.procs);
+  return [...sum.values()].filter((r) => r.procs > 0).sort(byOrder);
 }
 
 const GOOD_OF: Record<string, string> = { 'ATK%': 'atk_', 'HP%': 'hp_', 'DEF%': 'def_', EM: 'eleMas', ER: 'enerRech_', CR: 'critRate_', CD: 'critDMG_', Healing: 'heal_' };
@@ -124,7 +126,7 @@ export function ManualBuild({ member, rolls, element, sets, onChange, focus, red
       <div className="ot-mb" data-manual="true">
         {/* São 10 substats: duas tabelas lado a lado (5 + 5) deixam o box baixo o bastante para caber na tela. */}
         <div className="ot-mtables" data-split="true">
-          {[rows.slice(0, 5), rows.slice(5)].map((part, ti, all) => (
+          {[rows.filter((r) => ALL_KEYS.indexOf(r.key) < 5), rows.filter((r) => ALL_KEYS.indexOf(r.key) >= 5)].map((part, ti, all) => (
             <table className="ot-mtable" key={ti} aria-label="Substats do build">
               <thead>
                 <tr><th scope="col">Status</th><th scope="col" className="r">Procs</th><th scope="col" className="r">Valor</th></tr>
